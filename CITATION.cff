@@ -11,6 +11,14 @@ authors:
     website: "https://antoine-olivier.com"
 repository-code: "https://github.com/antoine-olivier/counterproof"
 url: "https://github.com/antoine-olivier/counterproof"
+doi: "10.5281/zenodo.25158694"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25158694"
+    description: "Version 1.0.0 technical preprint and LaTeX source archive on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25158693"
+    description: "Concept DOI representing all versions of the Counterproof preprint on Zenodo"
 abstract: >-
   Offline-reproducible multi-ecosystem audit, reusable Lean 4 trust-gate linter,
   and UK AISI Inspect AI evaluation suite for formal specification integrity
