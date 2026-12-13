@@ -94,36 +94,74 @@ def main() -> None:
         edgecolor="white",
         linewidth=0.6,
         label=[
-            f"Faithful Statement ({len(locs_faithful)} / 456 = {100*len(locs_faithful)/456:.1f}%)",
-            f"Strength Drop ({len(locs_drop)} / 456 = {100*len(locs_drop)/456:.1f}%)",
-            f"Vacuity / Trust Gap / Loophole ({len(locs_vac_loop)} / 456 = {100*len(locs_vac_loop)/456:.1f}%)",
+            f"Faithful ({len(locs_faithful)}/456 = {100*len(locs_faithful)/456:.1f}%)",
+            f"Strength Drop ({len(locs_drop)}/456 = {100*len(locs_drop)/456:.1f}%)",
+            f"Vacuity / Loophole ({len(locs_vac_loop)}/456 = {100*len(locs_vac_loop)/456:.1f}%)",
         ],
     )
 
     # Mark median LOC (stop vertical dashed line neatly below the top NanoDa strip)
     all_locs = [max(1, c["transitive_oai_lines"]) for c in chals]
     med_loc = np.median(all_locs)
-    ax1.set_ylim(0, 108)
-    ax1.axvline(np.log10(med_loc), ymin=0.0, ymax=92.0 / 108.0, color="#0F172A", linestyle="--", linewidth=1.2)
-    ax1.text(np.log10(med_loc) - 0.07, 89.5,
+    ax1.set_ylim(0, 132)
+    ax1.set_yticks([0, 20, 40, 60, 80])
+    ax1.axvline(np.log10(med_loc), ymin=0.0, ymax=103.0 / 132.0, color="#0F172A", linestyle="--", linewidth=1.2)
+    ax1.text(np.log10(med_loc) - 0.08, 101.0,
              f"Median = {int(med_loc):,} LOC", color="#0F172A", fontsize=9.0, fontweight="bold", ha="right", va="top")
 
-    # Dedicated clean top strip (y=99) for NanoDa markers with subtle shaded rail
-    nano_locs = [np.log10(max(1, r.get("transitive_oai_lines", 1))) for r in nanoda["results"] if r.get("comparator_nanoda_rc") == 0]
+    # Dedicated two-row top strip (y=106..128) for NanoDa markers:
+    # Row 1 (y=122.0): concise header strictly inside axes; Row 2 (y=112.0): all 26 exact log10(LOC) markers
+    nano_passed_rows = [r for r in nanoda["results"] if r.get("comparator_nanoda_rc") == 0]
+    nano_small_rows = [r for r in nano_passed_rows if r.get("transitive_oai_lines", 0) < 100000]
+    nano_flagship_rows = [r for r in nano_passed_rows if r.get("transitive_oai_lines", 0) >= 100000]
+    nano_small_faithful_locs = [
+        np.log10(max(1, r["transitive_oai_lines"]))
+        for r in nano_small_rows
+        if r["cfg"] not in {c["cfg_path"] for c in nano_nonfaithful}
+    ]
     nano_nonf_locs = [np.log10(max(1, c["transitive_oai_lines"])) for c in nano_nonfaithful]
-    if nano_locs:
-        ax1.axhspan(94, 105, facecolor="#F8FAFC", edgecolor="#E2E8F0", linewidth=0.8, zorder=1)
-        ax1.text(2.26, 99.5, "Real NanoDa 0.4.19:", ha="left", va="center", fontsize=8.8, fontweight="bold", color="#334155", zorder=4)
-        # Shift x-display only? No, keep true x-positions! Note min(nano_locs)=log10(271)=2.43, so place label on the right side of the strip!
-        ax1.texts[-1].remove()
-        ax1.text(6.62, 99.5, f"Real Lean + NanoDa 0.4.19 replay ({nano_total}/{nano_total} PASS, {len(nano_nonfaithful)} non-faithful)",
-                 ha="right", va="center", fontsize=9.0, fontweight="bold", color="#334155", zorder=4)
-        ax1.scatter(nano_locs, [99.5] * len(nano_locs), marker="v", s=38, color="#0284C7", zorder=5,
-                    label=f"Passed real Lean + NanoDa 0.4.19 ({nano_total}/{nano_total})")
+    nano_flagship_locs = [np.log10(max(1, r["transitive_oai_lines"])) for r in nano_flagship_rows]
+
+    if nano_passed_rows:
+        ax1.axhspan(106.5, 128.5, facecolor="#F8FAFC", edgecolor="#E2E8F0", linewidth=0.8, zorder=1)
+        ax1.text(
+            4.475, 122.4,
+            f"Lean 4.34.1 + NanoDa 0.4.19: {nano_total}/{nano_total} PASS "
+            f"({len(nano_small_rows)} small/med + {len(nano_flagship_rows)} Dec-12 flagships)",
+            ha="center", va="center", fontsize=9.0, fontweight="bold", color="#334155", zorder=4,
+        )
+        if nano_small_faithful_locs:
+            ax1.scatter(
+                nano_small_faithful_locs, [112.4] * len(nano_small_faithful_locs),
+                marker="v", s=38, color="#0284C7", zorder=5,
+                label=f"NanoDa faithful small/med ({len(nano_small_faithful_locs)}/{nano_total})",
+            )
         if nano_nonf_locs:
-            ax1.scatter(nano_nonf_locs, [99.5] * len(nano_nonf_locs), marker="v", s=50, color="#B91C1C",
-                        edgecolor="white", linewidth=0.5, zorder=6,
-                        label=f"NanoDa-PASS yet Non-Faithful ({len(nano_nonfaithful)}/{nano_total}, {len(nano_high)} HIGH)")
+            ax1.scatter(
+                nano_nonf_locs, [112.4] * len(nano_nonf_locs),
+                marker="v", s=50, color="#B91C1C", edgecolor="white", linewidth=0.5, zorder=6,
+                label=f"NanoDa non-faithful ({len(nano_nonfaithful)}/{nano_total}, {len(nano_high)} HIGH)",
+            )
+        if nano_flagship_locs:
+            # Exact x-coordinates; slight vertical split on the two ~199.5k-LOC points so all 4 diamonds show clearly
+            fy = []
+            for xval in nano_flagship_locs:
+                if abs(xval - max(nano_flagship_locs)) < 0.005 and len(fy) == len(nano_flagship_locs) - 1:
+                    fy.append(114.6)
+                elif abs(xval - max(nano_flagship_locs)) < 0.005:
+                    fy.append(110.2)
+                else:
+                    fy.append(112.4)
+            ax1.scatter(
+                nano_flagship_locs, fy,
+                marker="D", s=44, color="#047857", edgecolor="white", linewidth=0.6, zorder=7,
+                label=f"Dec-12 flagships PASS ({len(nano_flagship_locs)}/4, 105k–200k)",
+            )
+            ax1.text(
+                5.39, 112.4,
+                "ABC (2) + ERH/Hecke (2)",
+                ha="left", va="center", fontsize=9.0, fontweight="bold", color="#047857", zorder=7,
+            )
 
     ax1.set_xticks([2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5])
     ax1.set_xticklabels(["300", "1k", "3k", "10k", "30k", "100k", "300k", "1M", "3M"])
@@ -133,11 +171,11 @@ def main() -> None:
     ax1.set_title("A. Transitive Proof Scale & Real NanoDa Verification (456 / 456)", loc="left", fontweight="bold", pad=12)
     ax1.grid(axis="y", linestyle="--", alpha=0.30, color="#94A3B8")
     ax1.set_axisbelow(True)
-    ax1.legend(loc="upper right", bbox_to_anchor=(0.99, 0.85), frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9.0)
+    ax1.legend(loc="upper right", bbox_to_anchor=(0.995, 0.795), frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9.0)
 
-    # Callout box in Panel A upper-left open sky (x=2.2..3.6 where bar height <= 5!)
+    # Callout box in Panel A upper-left open sky (x=2.2..3.5 where bar height <= 5)
     ax1.text(
-        0.02, 0.82,
+        0.02, 0.70,
         "211,642 .lean files\n"
         "38.07M LOC total\n"
         "0 sorry/admit/axiom\n"
@@ -197,8 +235,8 @@ def main() -> None:
     )
     fig.text(
         0.5, 0.014,
-        "Sources: Full 211,642-file scan + 456/456 primary fidelity audit (post-adjudication: 357 faithful, 93 drops, 5 vacuity, 1 bypass, 0 loopholes) + live NanoDa 0.4.19.\n"
-        "Verification Gap: 7 blind-confirmed HIGH gaps (incl. PlanarAndersonSpectrum, HilbertCrouzeix, FiniteCongruenceGraph, BogomolovPopInjectivity) PASS NanoDa.",
+        "Sources: Full 211,642-file scan + 456/456 fidelity audit (post-adjudication: 357 faithful, 93 drops, 5 vacuity, 1 bypass, 0 loopholes) + 26/26 NanoDa 0.4.19.\n"
+        "Both sides proven live: 7 blind-confirmed HIGH gaps PASS NanoDa, and 4 Dec-12 flagships (ERH, HeckeArtin, Classical/Effective ABC; 14 thms) PASS dual kernels.",
         ha="center", va="bottom", fontsize=9.0, color="#475569"
     )
 

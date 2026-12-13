@@ -162,11 +162,13 @@ def verify_openai_corpus() -> dict:
     scan_path = RUNS / "openai-math-211k-transitive-scan.json"
     audit_path = RUNS / "openai-math-456-complete-audit.json"
     nanoda_path = RUNS / "openai-math-real-nanoda-results.json"
+    flagships_path = RUNS / "openai-math-dec12-flagships-nanoda-receipt.json"
 
     det = json.loads(det_path.read_text(encoding="utf-8"))
     scan = json.loads(scan_path.read_text(encoding="utf-8"))
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
     nanoda = json.loads(nanoda_path.read_text(encoding="utf-8"))
+    flagships = json.loads(flagships_path.read_text(encoding="utf-8"))
 
     ch = det["challenges"]
     assert len(ch) == 456 == det["counters"]["total_cfgs"]
@@ -192,24 +194,62 @@ def verify_openai_corpus() -> dict:
     vc = audit["verdict_counts"]
     assert sum(vc.values()) == 456
 
-    # Real Lean 4.34.1 + Comparator + NanoDa 0.4.19 kernel receipts
+    # Real Lean 4.34.1 + Comparator + NanoDa 0.4.19 kernel receipts (22 small/med + 4 Dec-12 flagships)
     n_att = nanoda["total_attempted"]
     n_pass = nanoda["nanoda_passed"]
     n_fail = nanoda["nanoda_failed"]
-    assert n_att == n_pass and n_fail == 0 and n_pass >= 15
+    assert n_att == n_pass == len(nanoda["results"]) == 26 and n_fail == 0
 
     audit_by_cfg = {c["cfg_path"]: c for c in audit["challenges"]}
+    nanoda_by_cfg = {r["cfg"]: r for r in nanoda["results"]}
     nano_nonf = sum(
         1 for r in nanoda["results"]
         if r.get("comparator_nanoda_rc") == 0
         and audit_by_cfg.get(r["cfg"], {}).get("verdict") != "FAITHFUL_STATEMENT"
     )
+    nano_orig_off = sum(1 for r in nanoda["results"] if r.get("orig_enable_nanoda") is False)
+    assert nano_orig_off == 25
+
+    # Dedicated Dec-12 flagship dual-kernel receipt (F382-2 Price.Global + F383 ABC + F384 ERH/HeckeArtin)
+    assert flagships["pinned_sha"] == det["head_sha"]
+    core_f382 = flagships["shared_core_f382_2"]
+    assert core_f382["lake_build_rc"] == 0
+    assert core_f382["print_axioms_rc"] == 0
+    assert core_f382["leanchecker_fresh_rc"] == 0
+    assert core_f382["axioms_observed"] == ["propext", "Classical.choice", "Quot.sound"]
+
+    f_list = flagships["flagship_challenges"]
+    expected_flagships = {
+        "ComparatorChallenges/ClassicalABC.json",
+        "ComparatorChallenges/EffectiveABC.json",
+        "ComparatorChallenges/HeckeArtin.json",
+        "ComparatorChallenges/ExtendedRiemannHypothesis.json",
+    }
+    assert {f["cfg"] for f in f_list} == expected_flagships
+    f_theorems = 0
+    for f in f_list:
+        assert f["comparator_nanoda_rc"] == 0
+        assert f["print_axioms_rc"] == 0
+        assert f["orig_enable_nanoda"] is False and f["forced_enable_nanoda"] is True
+        assert f["nanoda_accepted"] and f["lean_default_kernel_accepted"] and f["comparator_ok_banner"]
+        assert f["axioms_observed"] == ["propext", "Classical.choice", "Quot.sound"]
+        r = nanoda_by_cfg[f["cfg"]]
+        assert r["comparator_nanoda_rc"] == 0
+        assert r["transitive_oai_lines"] == f["canonical_211k_scan_oai_lines"] == audit_by_cfg[f["cfg"]]["transitive_oai_lines"]
+        assert "nanoda kernel accepts the solution" in r["comparator_stdout_tail"]
+        assert "Lean default kernel accepts the solution" in r["comparator_stdout_tail"]
+        assert "Your solution is okay!" in r["comparator_stdout_tail"]
+        f_theorems += f["theorem_count"]
+    assert f_theorems == 14 == flagships["totals"]["flagship_theorems_certified"]
+    max_nanoda_loc = max(r["transitive_oai_lines"] for r in nanoda["results"])
+    assert max_nanoda_loc == 199697
 
     print(
         f"[PASS] OpenAI corpus ({det['head_sha'][:7]}): 211,642 .lean files (38.07M LOC), 0 bad kernel tokens | "
         f"456/456 fidelity ({vc['FAITHFUL_STATEMENT']} faithful, {vc['STRENGTH_DROP']} strength drop, "
         f"{vc.get('VACUITY_OR_TRUST_GAP', 0)} vacuity/trust, {vc.get('DEFINITION_LOOPHOLE', 0)} loophole) | "
-        f"Real NanoDa 0.4.19: {n_pass}/{n_att} PASS ({nano_nonf} non-faithful passed kernel)"
+        f"Real NanoDa 0.4.19: {n_pass}/{n_att} PASS up to {max_nanoda_loc:,} LOC "
+        f"({nano_nonf} non-faithful + 4 Dec-12 flagships / {f_theorems} thms + F382-2 Price.Global leanchecker --fresh PASS)"
     )
     return {
         "pinned_repo": "openai/math",
@@ -226,11 +266,17 @@ def verify_openai_corpus() -> dict:
         "real_nanoda_attempted": n_att,
         "real_nanoda_passed": n_pass,
         "real_nanoda_failed": n_fail,
+        "real_nanoda_orig_disabled": nano_orig_off,
+        "real_nanoda_max_transitive_lines": max_nanoda_loc,
         "real_nanoda_passed_yet_nonfaithful": nano_nonf,
+        "dec12_flagships_nanoda_passed": len(f_list),
+        "dec12_flagships_theorems_certified": f_theorems,
+        "f382_2_price_global_leanchecker_fresh_rc": core_f382["leanchecker_fresh_rc"],
         "sha256_det": sha256_file(det_path),
         "sha256_211k_scan": sha256_file(scan_path),
         "sha256_456_audit": sha256_file(audit_path),
         "sha256_nanoda": sha256_file(nanoda_path),
+        "sha256_dec12_flagships": sha256_file(flagships_path),
     }
 
 

@@ -19,8 +19,11 @@ abstract: >-
   deterministic Python/SymPy/Z3/mpmath/NumPy witnesses) and github.com/openai/math
   (commit 0a7d702: 211,642-file / 38,069,145-line transitive proof-graph scan,
   exhaustive 456/456 statement-fidelity audit calibrated by 76 blind Claude pairs
-  and live GPT-6.2 Astra source adjudication, plus 22/22 local
-  Lean 4.34.1 and Rust nanoda_bin 0.4.19 dual-kernel replays).
+  and live GPT-6.2 Astra source adjudication, plus 26/26 local Lean 4.34.1 and
+  Rust nanoda_bin 0.4.19 dual-kernel replays up to 199,697 LOC — covering 22
+  small/medium targets and 4 December-12 flagships (ClassicalABC, EffectiveABC,
+  HeckeArtin, ExtendedRiemannHypothesis; 14 theorems) alongside leanchecker
+  --fresh on shared F382-2 Price.Global).
 keywords:
   - formal verification
   - Lean 4

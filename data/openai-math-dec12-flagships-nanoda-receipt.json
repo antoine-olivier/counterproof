@@ -1,0 +1,228 @@
+{
+  "receipt_kind": "openai_math_dec12_flagships_dual_kernel",
+  "repo": "openai/math",
+  "pinned_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "nanoda_version": "nanoda_bin 0.4.19",
+  "audit_date_utc": "2026-12-13",
+  "execution_environment": "Isolated local Linux workspace (vm.max_map_count=1048576, zero network during replay, enable_nanoda overridden false -> true)",
+  "toolchain_sha256": {
+    "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "lakefile.lean": "ee45fe3b2f1ecf8fbdb0513b00fc6ed9195a612db9327cd76fc9b792de63190f",
+    "lake-manifest.json": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168"
+  },
+  "shared_core_f382_2": {
+    "family_id": "F382-2",
+    "title": "Adelic Comparison Theorem A.1 (ColdPrice.exists_pf)",
+    "target_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Global",
+    "companion_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Residue",
+    "import_all_graph_oai_modules": 241,
+    "import_all_graph_oai_lines": 70780,
+    "lake_build_rc": 0,
+    "lake_build_jobs": 4216,
+    "lake_build_seconds": 304.54,
+    "print_axioms_rc": 0,
+    "print_axioms_seconds": 15.8,
+    "theorems_checked": [
+      "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+      "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+      "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.exists_reduction"
+    ],
+    "print_axioms_stdout": "'OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.exists_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms_observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "leanchecker_fresh_target": "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Global",
+    "leanchecker_fresh_rc": 0,
+    "leanchecker_fresh_seconds": 678.59,
+    "leanchecker_fresh_stderr": "warning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes",
+    "file_sha256": {
+      "OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Global.lean": "fe2ab43723d81cc211e63b4737132b29ec094fda7fb93aaa748b792ce41b621a",
+      "OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Residue.lean": "7038c988af03cd3e720bd9fd807dff1ff2e6722bc78332dd9c3e4824f3bb2a02"
+    }
+  },
+  "flagship_challenges": [
+    {
+      "family_id": "F383",
+      "challenge": "ClassicalABC",
+      "cfg": "ComparatorChallenges/ClassicalABC.json",
+      "challenge_module": "ComparatorChallenges.ClassicalABC",
+      "solution_module": "OAI.NumberTheory.ABC.Main",
+      "statement_fidelity_verdict": "FAITHFUL_STATEMENT",
+      "theorem_names": [
+        "OAI.NumberTheory.ABC.abc",
+        "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+        "OAI.NumberTheory.ABC.abc.variants.quality"
+      ],
+      "theorem_count": 3,
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "canonical_211k_scan_oai_modules": 507,
+      "canonical_211k_scan_oai_lines": 105006,
+      "import_all_graph_oai_modules": 507,
+      "import_all_graph_oai_lines": 104499,
+      "lake_build_rc": 0,
+      "lake_build_batch": "stage3_incremental_abc_batch",
+      "lake_build_batch_jobs": 9510,
+      "lake_build_batch_seconds": 269.31,
+      "print_axioms_rc": 0,
+      "axioms_observed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 306.21,
+      "nanoda_accepted": true,
+      "lean_default_kernel_accepted": true,
+      "comparator_ok_banner": true,
+      "file_sha256": {
+        "challenge_json": "59bacc5642193a2abde6fefb4cacf29a8765e7b372ea0dd62ec85b7068d342da",
+        "challenge_lean": "2ce60a2cf1345c89ca95999580db5c51f149a0a5d46548a303efc8de1204b27c",
+        "solution_lean": "0a3ea6207427faa73d7a11b4b4a56e72d818c62336975290b7a1f26b3c25926b"
+      }
+    },
+    {
+      "family_id": "F383",
+      "challenge": "EffectiveABC",
+      "cfg": "ComparatorChallenges/EffectiveABC.json",
+      "challenge_module": "ComparatorChallenges.EffectiveABC",
+      "solution_module": "OAI.NumberTheory.ABC.Effective.Main",
+      "statement_fidelity_verdict": "FAITHFUL_STATEMENT",
+      "theorem_names": [
+        "OAI.NumberTheory.ABC.Effective.log_radical_bound",
+        "OAI.NumberTheory.ABC.Effective.explicit_abc_bound",
+        "OAI.NumberTheory.ABC.Effective.strict_cutoff",
+        "OAI.NumberTheory.ABC.Effective.optimal_multiplier",
+        "OAI.NumberTheory.ABC.Effective.primrec_maximizers",
+        "OAI.NumberTheory.ABC.Effective.primrec_optimum"
+      ],
+      "theorem_count": 6,
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "canonical_211k_scan_oai_modules": 569,
+      "canonical_211k_scan_oai_lines": 117889,
+      "import_all_graph_oai_modules": 567,
+      "import_all_graph_oai_lines": 116909,
+      "lake_build_rc": 0,
+      "lake_build_batch": "stage3_incremental_abc_batch",
+      "lake_build_batch_jobs": 9510,
+      "lake_build_batch_seconds": 269.31,
+      "print_axioms_rc": 0,
+      "axioms_observed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 386.85,
+      "nanoda_accepted": true,
+      "lean_default_kernel_accepted": true,
+      "comparator_ok_banner": true,
+      "file_sha256": {
+        "challenge_json": "bf768fbeb1c9c0fda74536297f1a0e558846670a114186c94723879f2e8d7ab2",
+        "challenge_lean": "6a2d2b454bceeb687029a981fb7bbbaa9acbdcc2249794799e371364b87cdc87",
+        "solution_lean": "f96b17afb1865ee2e3dc53ae407da2210eaba88586c6366625cbc790be47958c"
+      }
+    },
+    {
+      "family_id": "F384",
+      "challenge": "HeckeArtin",
+      "cfg": "ComparatorChallenges/HeckeArtin.json",
+      "challenge_module": "ComparatorChallenges.HeckeArtin",
+      "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+      "statement_fidelity_verdict": "FAITHFUL_STATEMENT",
+      "theorem_names": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction"
+      ],
+      "theorem_count": 2,
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "canonical_211k_scan_oai_modules": 1075,
+      "canonical_211k_scan_oai_lines": 199430,
+      "import_all_graph_oai_modules": 1078,
+      "import_all_graph_oai_lines": 199107,
+      "lake_build_rc": 0,
+      "lake_build_batch": "stage2_erh_hecke_artin_batch",
+      "lake_build_batch_jobs": 10006,
+      "lake_build_batch_seconds": 1080.25,
+      "print_axioms_rc": 0,
+      "axioms_observed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 626.83,
+      "nanoda_accepted": true,
+      "lean_default_kernel_accepted": true,
+      "comparator_ok_banner": true,
+      "file_sha256": {
+        "challenge_json": "f7f315fa8604fda17ba6c3eedb819f82992e2061af733a578e6f7b74d51b816d",
+        "challenge_lean": "a7c8beb0386687afb40244e7c6549b3a4fe1120a541c5e38199e9ece270f4ee8",
+        "solution_lean": "9fcbdf5ebefc2b3849913cb93220111d56baeba4327edfbb77da23c555aebad5"
+      }
+    },
+    {
+      "family_id": "F384",
+      "challenge": "ExtendedRiemannHypothesis",
+      "cfg": "ComparatorChallenges/ExtendedRiemannHypothesis.json",
+      "challenge_module": "ComparatorChallenges.ExtendedRiemannHypothesis",
+      "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+      "statement_fidelity_verdict": "FAITHFUL_STATEMENT",
+      "theorem_names": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+        "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+        "OAI.NumberTheory.ERH.extended_riemann_hypothesis"
+      ],
+      "theorem_count": 3,
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "canonical_211k_scan_oai_modules": 1076,
+      "canonical_211k_scan_oai_lines": 199697,
+      "import_all_graph_oai_modules": 1079,
+      "import_all_graph_oai_lines": 199373,
+      "lake_build_rc": 0,
+      "lake_build_batch": "stage2_erh_hecke_artin_batch",
+      "lake_build_batch_jobs": 10006,
+      "lake_build_batch_seconds": 1080.25,
+      "print_axioms_rc": 0,
+      "axioms_observed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 680.74,
+      "nanoda_accepted": true,
+      "lean_default_kernel_accepted": true,
+      "comparator_ok_banner": true,
+      "file_sha256": {
+        "challenge_json": "e16a7bcbc6fc6025cd1fcf3c19a6aac1c3867d6f9aa43db39b95ad42db23af0d",
+        "challenge_lean": "871202bd1c397cdce9d8c8a1621c0d3e3414fc2abf8db4759e1e708ee209ef3d",
+        "solution_lean": "9eca27cc991c58d9c2209d55107703ffbc1cf7b3ab8732252624ca6dc91b7ec0"
+      }
+    }
+  ],
+  "built_oai_olean_total_stage2": 1081,
+  "totals": {
+    "flagship_challenges_attempted": 4,
+    "flagship_challenges_passed": 4,
+    "flagship_challenges_failed": 0,
+    "flagship_theorems_certified": 14,
+    "shared_core_theorems_checked": 3,
+    "all_orig_enable_nanoda_false": true,
+    "all_axioms_standard_only": true,
+    "max_canonical_transitive_lines": 199697,
+    "max_import_all_transitive_lines": 199373
+  },
+  "loc_counting_note": "canonical_211k_scan_oai_modules/lines come directly from openai-math-456-complete-audit.json for 1-to-1 consistency across all 456 challenges; import_all_graph_oai_modules/lines reflect an independent import-all-aware traversal using splitlines() (0.16% difference on ERH: 199,697 vs 199,373 lines).",
+  "trust_boundary_notes": [
+    "Dual-kernel acceptance certifies type-checking of the 14 Comparator theorems under Lean 4.34.1 default kernel and independent Rust nanoda_bin 0.4.19 using only [propext, Classical.choice, Quot.sound].",
+    "Trusted computing base (TCB) includes Lean 4.34.1, Comparator, lean4export, nanoda_bin 0.4.19, Mathlib, and upstream lakefile compatibility patches bundled in openai/math@0a7d702.",
+    "Kernel soundness does not replace human mathematical refereeing of definitions or downstream consequences, and does not cover larger un-replayed Dec-12 challenges such as Schanuel (1.41M LOC) or EffectiveZilberPink (2.55M LOC)."
+  ]
+}

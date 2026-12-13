@@ -16,7 +16,7 @@ This v2.0.0 audit examines `google-deepmind/formal-papers-2026` at `704d409` and
 ### 2. OpenAI `openai/math` Across 38 Million Lines, 456 Challenges, and Kernel Replay
 
 - **Spotless proof base:** Static checks scanned 211,642 Lean files totaling 38069145 lines across all 210,925 `OAI` proof modules. They found 0 real `admit` tactics, 0 `sorry`, 0 custom axioms, 0 `unsafe`, 0 `native_decide`, and only 3 compiler rewrites.
-- **Live dual-kernel replay:** Exactly 454 of 456 configs disable NanoDa, an independent second checker written in Rust for mathematical proofs. We replayed 22 challenges via Comparator, a wrapper tool that checks whether a proof matches the official problem statement, with NanoDa forced on. All 22 passed with standard axioms, yet 13 carry non-faithful statements including 7 high-severity drops.
+- **Live dual-kernel replay:** Exactly 454 of 456 configs disable NanoDa, an independent Rust checker for mathematical proofs. We replayed 26 challenges with NanoDa forced on via Comparator, a statement-matching wrapper. All 26 passed with standard axioms up to 199,697 lines, spanning 22 small targets and 4 December-12 flagships. Yet 13 of 22 small targets drop statement strength, including 7 high-severity cases.
 - **All 456 challenges audited:** Primary review rated 353 faithful, 95 strength drops, 6 vacuity gaps, and 2 suspected loopholes. After 76 blind Claude pairs and live Astra rulings, the ledger holds 357 faithful, 93 strength drops, 5 vacuity gaps, 1 metatheoretic bypass, and 0 loopholes.
 - **Shuffled blind calibration:** On 15 suspects mixed with 15 random controls, blind Claude Opus 5.5 confirmed 15 of 15 suspects and 15 of 15 controls. Exact four-class match reached 29 of 30 with kappa 0.935.
 
@@ -44,10 +44,12 @@ In v1.0.0, OpenAI proof modules were not compiled locally and static scans cover
 
 #### A.2 Live Local Lean 4.34.1, Axiom Check, and `nanoda_bin 0.4.19` Replay
 
-Exactly `454` of `456` configurations disable or omit `enable_nanoda`: `444` set `false`, `10` omit it, and only `2` set `true`. Those `2` are `ArtinParabolicIntersections` and `TraceIdealTransportSupport`. We overrode `enable_nanoda` to `true` locally and replayed **22 challenges** ordered from smallest proof graph upward, spanning `271` to `3,471` lines. Exactly `21` of `22` originally had NanoDa disabled.
+Exactly `454` of `456` configurations disable or omit `enable_nanoda`: `444` set `false`, `10` omit it, and `2` set `true`. Those `2` are `ArtinParabolicIntersections` and `TraceIdealTransportSupport`. We forced `enable_nanoda` to `true` locally and replayed **26 challenges** in two cohorts, where `25` originally disabled NanoDa.
 
-- **Kernel soundness result:** All **`22 / 22`** challenges passed `lake build`, `#print axioms`, Lean's default kernel, and independent Rust kernel `nanoda_bin 0.4.19` with `0` failures. Every theorem depended solely on `[propext, Classical.choice, Quot.sound]`.
-- **The Verification Gap proven live:** Exactly **`13 / 22`** dual-kernel-verified proofs carry non-faithful statements. Seven are `HIGH`-severity gaps independently confirmed blind by Anthropic Claude Opus 5.5:
+The first cohort covers `22` small targets ordered upward from `271` to `3,471` lines. The second covers `4` December-12 flagships spanning `105,006` to `199,697` canonical lines, plus a standalone `leanchecker --fresh` replay of their shared `F382-2` core `Price.Global`.
+
+- **Kernel soundness across both cohorts:** All **`26 / 26`** challenges passed `lake build`, `#print axioms`, Lean's default kernel, and independent Rust kernel `nanoda_bin 0.4.19` with `0` failures. Every exported theorem depended solely on `[propext, Classical.choice, Quot.sound]`, and `Price.Global` passed `leanchecker --fresh` with exit code `0` in `678.59 s`.
+- **The Verification Gap proven live:** Exactly **`13 / 26`** dual-kernel-verified proofs, all inside the `22` small-to-medium replays, carry non-faithful statements. Seven are `HIGH`-severity gaps independently confirmed blind by Anthropic Claude Opus 5.5:
 
 | Challenge and original NanoDa flag | Transitive LOC | Dual-kernel replay status | Blind-confirmed fidelity gap across Neon and Opus 5.5 |
 |---|---:|---|---|
@@ -58,6 +60,18 @@ Exactly `454` of `456` configurations disable or omit `enable_nanoda`: `444` set
 | `TraceIdealTransportSupport`, `true` | 1,150 | `PASS` in 159.0 s, standard axioms | Proves closed-ideal transport lemma only; omits the advertised `A tensor W tensor K` classification theorem. |
 | `CartierChartCompactnessSupport`, `false` | 1,633 | `PASS` in 104.0 s, standard axioms | Imports statement predicates from solution `OAI.*`; proves compact image of continuous map, listed in `formalization.yaml`. |
 | `BogomolovPopInjectivity`, `false` | 3,344 | `PASS` in 126.8 s, standard axioms | Sole challenge for Family 009; proves graph injectivity only, omitting field-isomorphism surjectivity and reconstruction. |
+
+Across the four December-12 flagships rated `FAITHFUL_STATEMENT`, dual-kernel replay also passes cleanly up to `199,697` canonical lines across `14` Comparator theorems and shared core `F382-2`:
+
+| December-12 target and original flag | Transitive LOC | Live kernel replay | Certified theorems and faithful scope |
+|---|---:|---|---|
+| `F382-2` `Price.Global`, shared core | 70,780 | `leanchecker --fresh` `PASS` in 678.59 s | Shared Adelic Comparison core `ColdPrice.exists_pf`, `localProductFormula`, and `exists_reduction`; standard axioms only. |
+| `ClassicalABC`, `false` | 105,006 | `NanoDa 0.4.19` `PASS` in 306.21 s | 3 faithful theorems: `abc`, `lt_constant_mul`, and `quality`; `507` transitive `OAI` modules. |
+| `EffectiveABC`, `false` | 117,889 | `NanoDa 0.4.19` `PASS` in 386.85 s | 6 faithful theorems: `log_radical_bound`, `explicit_abc_bound`, `strict_cutoff`, `optimal_multiplier`, `primrec_maximizers`, `primrec_optimum`. |
+| `HeckeArtin`, `false` | 199,430 | `NanoDa 0.4.19` `PASS` in 626.83 s | 2 faithful theorems: `exists_heckeLFunction` and `exists_artinLFunction`; `1,075` canonical `OAI` modules. |
+| `ExtendedRiemannHypothesis`, `false` | 199,697 | `NanoDa 0.4.19` `PASS` in 680.74 s | 3 faithful theorems: `riemannHypothesis`, `generalized_riemann_hypothesis`, and `extended_riemann_hypothesis`; `1,076` canonical `OAI` modules. |
+
+Canonical line counts above match the repository-wide 211k scanner in `openai-math-456-complete-audit.json` for uniform comparison. An independent `import all`-aware traversal recorded `199,373` lines across `1,079` modules for `ExtendedRiemannHypothesis`, a `0.16 percent` convention difference detailed inside `data/openai-math-dec12-flagships-nanoda-receipt.json`. Dual-kernel acceptance proves formal type-checking under standard axioms inside Lean 4.34.1 and `nanoda_bin 0.4.19`, not human mathematical refereeing of downstream claims.
 
 ---
 
@@ -148,7 +162,7 @@ GPT-6.2 Astra regraded our four v1.0 threats: `T1`, `T2`, and `T4` moved to `PAR
 1. **R1 — Denominators and selected strata:** The six DeepMind strata and 40 unflagged papers are structured cohorts, not corpus-wide probability estimates. Exact denominators stay separate: `10 / 148` lexical flags, `71 / 138` major errata with drift, `71 / 133` without drift, `4 / 40` missed errata, and `0` observed false refutations.
 2. **R2 — Distinct audit dimensions:** Statement fidelity, proof foundations, author disclosure, and catalog indexing are reported separately rather than merged into one error score. Catalog omissions are never interpreted as concealment.
 3. **R3 — Enriched cross-checks and agreement:** Cohen's kappa measures cross-family agreement, not external human truth. Suspect-enriched batches report suspects and random controls separately. Astra performed informed adjudication after seeing rationales rather than a blind third vote.
-4. **R4 — Scoped kernel replay versus static scans:** Live Lean 4.34.1 and NanoDa 0.4.19 replay covers `22 / 456` challenges up to `3,471` lines, not all `456`. The remaining `434` rely on the `38.07M`-line static scan and statement audit. Exact symbolic witnesses stay separated from numerical checks, and Astra inspected pinned sources without locally re-running our Lean toolchain or witness bundle.
+4. **R4 — Scoped kernel replay:** Live Lean 4.34.1 and NanoDa 0.4.19 replay covers `26 / 456` challenges up to `199,697` lines, plus `F382-2 Price.Global`. The remaining `430`, including `Schanuel` at `1.41M` lines and `EffectiveZilberPink` at `2.55M` lines, rely on static scans and statement audits. Symbolic witnesses stay separated from numerical checks, and Astra inspected pinned sources without locally re-running our Lean toolchain.
 
 ---
 
@@ -171,7 +185,8 @@ python reproduce.py
 | [DeepMind 40 blind Verified audits](data/dm-verified-clean-20-opus.json) | `20` clean and `20` megatheorem-hit unflagged papers by Opus 5.5 | `34` faithful, `4` missed, `2` README errors |
 | [OpenAI 211k-file transitive scan](data/openai-math-211k-transitive-scan.json) | `211,642` `.lean` files and `38,069,145` lines at `0a7d702` | `0` real `admit`, `sorry`, or `axiom` in `OAI/` |
 | [OpenAI 456/456 exhaustive audit](data/openai-math-456-complete-audit.json) | `456/456` ComparatorChallenges primary statement-fidelity ledger | Paired with `76` unique blind Claude pairs |
-| [Live Lean 4.34.1 and NanoDa 0.4.19 log](data/openai-math-real-nanoda-results.json) | `22/22` `lake build`, `#print axioms`, `comparator`, and `nanoda_bin 0.4.19` | `13/22` non-faithful passed dual kernels |
+| [Live Lean 4.34.1 and NanoDa 0.4.19 log](data/openai-math-real-nanoda-results.json) | `26/26` `lake build`, `#print axioms`, `comparator`, and `nanoda_bin 0.4.19` | `13/26` non-faithful small targets and `4/4` Dec-12 flagships passed |
+| [December-12 flagships dual-kernel receipt](data/openai-math-dec12-flagships-nanoda-receipt.json) | `4` Dec-12 flagships with `14` theorems plus `F382-2 Price.Global` `leanchecker --fresh` | All `4` originally disabled NanoDa; standard axioms only |
 | [GPT-6.2 Astra v2.0 adjudication](data/adjudication-astra-monument.json) | 4 live-source rulings, `T1`–`T4` regrade, and `R1`–`R4` boundaries | Extends v1.0 `tiebreaker-3rd-family.json` |
 | [DeepMind Figure 1](figures/fig1_deepmind_6strata_and_verified.png) | 6 complete strata and 40 blind `Verified` audits at 300 DPI | Visually inspected via PNG review |
 | [OpenAI Figure 2](figures/fig2_openai_456_and_nanoda.png) | `38.07M`-line distribution, `456/456` split, and live NanoDa passes | Visually inspected via PNG review |
@@ -184,4 +199,4 @@ This independent research audit was directed by **Antoine Olivier**, Independent
 - **Gemini 4 Neon:** Built deterministic fetchers, static scanners, and all 13 offline Python witness scripts totaling `168` witnesses. Executed primary-pass audits across 6 complete DeepMind strata and all `456/456` OpenAI challenges.
 - **Anthropic Claude Opus 5.5 and Fable 5.2:** Executed strictly blind cross-family audits restricted to raw arXiv LaTeX and pinned Lean snapshots. Covered `80` unique DeepMind strict-refute pairs, `40` unflagged `Verified` papers, and `76` unique OpenAI pairs including the shuffled 30-challenge batch.
 - **OpenAI GPT-6.2 Astra via Antinuous:** Executed two rounds of live-source third-family adjudication and hostile methodological review against pinned GitHub commits `704d409`, `0a7d702`, and `mathlib4@d13f23b7`.
-- **Deterministic and kernel verification:** All `168` mathematical witnesses, census totals, agreement scores, and SHA-256 receipts replay offline without AI calls via `reproduce.py`. Twenty-two OpenAI challenges were compiled and checked locally under Lean 4.34.1 and independent Rust kernel `nanoda_bin 0.4.19`.
+- **Deterministic and kernel verification:** All `168` mathematical witnesses, census totals, agreement scores, and SHA-256 receipts replay offline without AI calls via `reproduce.py`. Twenty-six OpenAI challenges up to `199,697` lines, plus the shared `F382-2 Price.Global` core via `leanchecker --fresh`, were compiled and checked locally under Lean 4.34.1 and independent Rust kernel `nanoda_bin 0.4.19`.
