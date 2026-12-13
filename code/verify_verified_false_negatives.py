@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Counterproof-Formal (v2.0) — Deterministic Witness Suite for DeepMind `Verified` False-Negative Audit.
+Counterproof (v2.0) — Deterministic Witness Suite for DeepMind `Verified` False-Negative Audit.
 
 Reproduces all 8 concrete mathematical discrepancies uncovered by our blind Claude Opus 5.5 audit
 of 40 non-refuted (`Verified`) papers from `google-deepmind/formal-papers-2026@704d409` (20 clean

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Counterproof-Formal v2.0.0 — 1-Command Offline Reproducibility & Verification Suite.
+Counterproof v2.0.0 — 1-Command Offline Reproducibility & Verification Suite.
 
 Zero network calls. Zero LLM calls.
 Replays all 168 deterministic Python/SymPy/Z3/mpmath/NumPy witnesses (163 unique arXiv papers
@@ -396,7 +396,7 @@ def verify_cross_family() -> dict:
 
 def main() -> int:
     t_start = time.perf_counter()
-    print("=== COUNTERPROOF-FORMAL v2.0.0 OFFLINE REPRODUCIBILITY SUITE ===")
+    print("=== COUNTERPROOF v2.0.0 OFFLINE REPRODUCIBILITY SUITE ===")
 
     witness_specs = [
         ("verify_pilot_12.py", 12),
@@ -426,7 +426,7 @@ def main() -> int:
         figures[png.name] = {"bytes": png.stat().st_size, "sha256": sha256_file(png)}
 
     receipt = {
-        "suite": "Counterproof-Formal",
+        "suite": "Counterproof",
         "version": "2.0.0",
         "offline_only": True,
         "total_deterministic_witnesses_passed": total_witnesses,

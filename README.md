@@ -1,6 +1,6 @@
-# Counterproof-Formal
+# Counterproof
 
-[![Offline Verification](https://github.com/antoine-olivier/counterproof-formal/actions/workflows/verify.yml/badge.svg)](https://github.com/antoine-olivier/counterproof-formal/actions/workflows/verify.yml)
+[![Offline Verification](https://github.com/antoine-olivier/counterproof/actions/workflows/verify.yml/badge.svg)](https://github.com/antoine-olivier/counterproof/actions/workflows/verify.yml)
 [![Dual License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSE)
 [![Author Record](https://img.shields.io/badge/ORCID-0009--0009--9710--3682-A6CE39.svg)](https://orcid.org/0009-0009-9710-3682)
 

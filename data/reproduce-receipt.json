@@ -1,100 +1,100 @@
 {
-  "suite": "Counterproof-Formal",
+  "suite": "Counterproof",
   "version": "2.0.0",
   "offline_only": true,
   "total_deterministic_witnesses_passed": 168,
   "total_unique_arxiv_papers_with_witnesses": 163,
-  "total_elapsed_seconds": 66.957,
+  "total_elapsed_seconds": 68.866,
   "witnesses": [
     {
       "script": "verify_pilot_12.py",
       "sha256": "b3b697ff5deae1d07b9d5f228eb3bd0395af3855ae0cdc90c2b0c0adac58c7d7",
       "verified_papers": 12,
-      "elapsed_seconds": 4.275,
+      "elapsed_seconds": 4.425,
       "exit_code": 0
     },
     {
       "script": "verify_cslg_part1.py",
       "sha256": "b88783900d9fa154ac398452673d584fb45460263aecdf30e1644b265fc24df1",
       "verified_papers": 12,
-      "elapsed_seconds": 4.134,
+      "elapsed_seconds": 4.314,
       "exit_code": 0
     },
     {
       "script": "verify_cslg_part2.py",
       "sha256": "8960a1a67e20fbe4cbad07b3e6107b0c241f7316a9e5a29b3714ec421182ed89",
       "verified_papers": 11,
-      "elapsed_seconds": 4.762,
+      "elapsed_seconds": 4.57,
       "exit_code": 0
     },
     {
       "script": "verify_quantph_part1.py",
       "sha256": "c054de99ca0a7f5e6b9e851196a86ee69526bba6dacab64938b0d57740173750",
       "verified_papers": 11,
-      "elapsed_seconds": 5.092,
+      "elapsed_seconds": 5.034,
       "exit_code": 0
     },
     {
       "script": "verify_quantph_part2.py",
       "sha256": "99dc08b138452dc29d9c39b3210a93db108627afb356364f4ade94269c572035",
       "verified_papers": 11,
-      "elapsed_seconds": 14.457,
+      "elapsed_seconds": 14.777,
       "exit_code": 0
     },
     {
       "script": "verify_csds_15.py",
       "sha256": "660afeeaf2523b3919b2a66fbf16dd82f641cebaa750d4d7c5dfac0eb3c46a46",
       "verified_papers": 15,
-      "elapsed_seconds": 2.945,
+      "elapsed_seconds": 2.799,
       "exit_code": 0
     },
     {
       "script": "verify_csit_19.py",
       "sha256": "ea29d72746e7f2ba86b52b725ea2e55216ad87305a86cef8ad014d775d568311",
       "verified_papers": 19,
-      "elapsed_seconds": 7.308,
+      "elapsed_seconds": 7.719,
       "exit_code": 0
     },
     {
       "script": "verify_cslo_19.py",
       "sha256": "b8f13b0f85103ba2d3a0ff4093eab2e001a43f060b901b0f0710994397c32d0d",
       "verified_papers": 19,
-      "elapsed_seconds": 2.902,
+      "elapsed_seconds": 2.892,
       "exit_code": 0
     },
     {
       "script": "verify_mathoc_part1.py",
       "sha256": "329d390c8e40446427b2d9c471aa063cd8711ada277ee5cc6d64235ed443f89e",
       "verified_papers": 13,
-      "elapsed_seconds": 3.514,
+      "elapsed_seconds": 3.6,
       "exit_code": 0
     },
     {
       "script": "verify_mathoc_part2.py",
       "sha256": "2ff34eb6f21515204e04d6abd5860b337e8b513c0f4631c2212c6d26d55c3579",
       "verified_papers": 13,
-      "elapsed_seconds": 5.679,
+      "elapsed_seconds": 5.783,
       "exit_code": 0
     },
     {
       "script": "verify_mathoc_part3.py",
       "sha256": "80d651de608821fa9b6dd0b15f4e8b6f3ecd83f9af0aac2afb50cd56d169d779",
       "verified_papers": 12,
-      "elapsed_seconds": 5.297,
+      "elapsed_seconds": 5.361,
       "exit_code": 0
     },
     {
       "script": "verify_mathoc_part4.py",
       "sha256": "50fb5f5cc510f6fda261f279aec2cad3b15eb76faf59dd1fc0e612e48a96b4d9",
       "verified_papers": 12,
-      "elapsed_seconds": 3.749,
+      "elapsed_seconds": 4.223,
       "exit_code": 0
     },
     {
       "script": "verify_verified_false_negatives.py",
-      "sha256": "8cc8d94eb966dd4ebb8fe26ded72ebb632abdf806624795ddafa40fb97ad5d9a",
+      "sha256": "c18e4ca7f71c044e5a27cc5c4c08c3189d2e5bd8ae4d354890587dba6de565df",
       "verified_papers": 8,
-      "elapsed_seconds": 2.809,
+      "elapsed_seconds": 3.321,
       "exit_code": 0
     }
   ],

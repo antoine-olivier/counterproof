@@ -1,4 +1,4 @@
-# Counterproof-Formal: Auditing the Verification Gap in Frontier AI Mathematics
+# Counterproof: Auditing the Verification Gap in Frontier AI Mathematics
 
 We audited DeepMind and OpenAI's two largest 2026 collections of machine-checked math. DeepMind covers nearly five thousand papers, with zero false flags in one hundred and forty-eight checks, yet forty unchecked papers hid errors. OpenAI spans over thirty-eight million lines across four hundred and fifty-six challenges with clean code, yet many proofs weaken claims. Passing a checker proves logic, not paper match.
 

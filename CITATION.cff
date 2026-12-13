@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Counterproof-Formal: Auditing the Verification Gap in Frontier AI Mathematics"
+title: "Counterproof: Auditing the Verification Gap in Frontier AI Mathematics"
 message: "If you use these datasets, offline witness verifiers, kernel replay logs, or audit findings, please cite this repository."
 type: dataset
 authors:
@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0009-9710-3682"
     affiliation: "Independent Researcher"
     website: "https://antoine-olivier.com"
-repository-code: "https://github.com/antoine-olivier/counterproof-formal"
-url: "https://github.com/antoine-olivier/counterproof-formal"
+repository-code: "https://github.com/antoine-olivier/counterproof"
+url: "https://github.com/antoine-olivier/counterproof"
 abstract: >-
   Offline-reproducible multi-family audit of the two largest 2026 AI-formalized
   mathematics repositories: google-deepmind/formal-papers-2026 (commit 704d409:
