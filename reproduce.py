@@ -194,21 +194,36 @@ def verify_openai_corpus() -> dict:
     vc = audit["verdict_counts"]
     assert sum(vc.values()) == 456
 
-    # Real Lean 4.34.1 + Comparator + NanoDa 0.4.19 kernel receipts (22 small/med + 4 Dec-12 flagships)
+    # Real Lean 4.34.1 + Comparator + NanoDa 0.4.19 kernel receipts (35 built small/med + 2 timeouts + 4 Dec-12 flagships)
     n_att = nanoda["total_attempted"]
     n_pass = nanoda["nanoda_passed"]
     n_fail = nanoda["nanoda_failed"]
-    assert n_att == n_pass == len(nanoda["results"]) == 26 and n_fail == 0
+    n_built = sum(1 for r in nanoda["results"] if r.get("lake_build_rc") == 0)
+    n_timeouts = sum(1 for r in nanoda["results"] if r.get("lake_build_rc") == -1)
+    assert n_att == n_built + n_timeouts == len(nanoda["results"]) == 41
+    assert n_built == n_pass == 39 and n_timeouts == 2 and n_fail == 0
 
     audit_by_cfg = {c["cfg_path"]: c for c in audit["challenges"]}
     nanoda_by_cfg = {r["cfg"]: r for r in nanoda["results"]}
+
+    # Kernel proof that NavierStokesVelocity.lean:454 sorry (TapeCodes.half) is dead
+    ns_row = nanoda_by_cfg["ComparatorChallenges/NavierStokesVelocity.json"]
+    assert ns_row["comparator_nanoda_rc"] == 0
+    ns_ax = ns_row.get("print_axioms", {}).get("stdout", "")
+    assert "sorryAx" not in ns_ax and "propext" in ns_ax
+
+    passed_rows = [r for r in nanoda["results"] if r.get("comparator_nanoda_rc") == 0]
+    nano_orig_off = sum(1 for r in passed_rows if r.get("orig_enable_nanoda") is not True)
+    assert nano_orig_off == 38
     nano_nonf = sum(
-        1 for r in nanoda["results"]
-        if r.get("comparator_nanoda_rc") == 0
-        and audit_by_cfg.get(r["cfg"], {}).get("verdict") != "FAITHFUL_STATEMENT"
+        1 for r in passed_rows
+        if audit_by_cfg.get(r["cfg"], {}).get("verdict") != "FAITHFUL_STATEMENT"
     )
-    nano_orig_off = sum(1 for r in nanoda["results"] if r.get("orig_enable_nanoda") is False)
-    assert nano_orig_off == 25
+    nano_nonf_post = sum(
+        1 for r in passed_rows
+        if audit_by_cfg.get(r["cfg"], {}).get("verdict") != "FAITHFUL_STATEMENT"
+        and audit_by_cfg.get(r["cfg"], {}).get("challenge") != "DirectCrouzeix"
+    )
 
     # Dedicated Dec-12 flagship dual-kernel receipt (F382-2 Price.Global + F383 ABC + F384 ERH/HeckeArtin)
     assert flagships["pinned_sha"] == det["head_sha"]
@@ -241,15 +256,15 @@ def verify_openai_corpus() -> dict:
         assert "Your solution is okay!" in r["comparator_stdout_tail"]
         f_theorems += f["theorem_count"]
     assert f_theorems == 14 == flagships["totals"]["flagship_theorems_certified"]
-    max_nanoda_loc = max(r["transitive_oai_lines"] for r in nanoda["results"])
-    assert max_nanoda_loc == 199697
+    nano_max_loc = max(r["transitive_oai_lines"] for r in passed_rows)
+    assert nano_max_loc == 199697
 
     print(
         f"[PASS] OpenAI corpus ({det['head_sha'][:7]}): 211,642 .lean files (38.07M LOC), 0 bad kernel tokens | "
         f"456/456 fidelity ({vc['FAITHFUL_STATEMENT']} faithful, {vc['STRENGTH_DROP']} strength drop, "
         f"{vc.get('VACUITY_OR_TRUST_GAP', 0)} vacuity/trust, {vc.get('DEFINITION_LOOPHOLE', 0)} loophole) | "
-        f"Real NanoDa 0.4.19: {n_pass}/{n_att} PASS up to {max_nanoda_loc:,} LOC "
-        f"({nano_nonf} non-faithful + 4 Dec-12 flagships / {f_theorems} thms + F382-2 Price.Global leanchecker --fresh PASS)"
+        f"Real NanoDa 0.4.19: {n_pass}/{n_built} built PASS up to {nano_max_loc:,} LOC ({n_timeouts} build timeouts, 0 kernel fail; "
+        f"{nano_nonf_post} post-adj non-faithful + 4 Dec-12 flagships / {f_theorems} thms + F382-2 Price.Global leanchecker --fresh PASS)"
     )
     return {
         "pinned_repo": "openai/math",
@@ -264,11 +279,15 @@ def verify_openai_corpus() -> dict:
         "nanoda_off_in_repo": 454,
         "exhaustive_456_verdicts": vc,
         "real_nanoda_attempted": n_att,
+        "real_nanoda_built": n_built,
+        "real_nanoda_build_timeouts": n_timeouts,
         "real_nanoda_passed": n_pass,
         "real_nanoda_failed": n_fail,
         "real_nanoda_orig_disabled": nano_orig_off,
-        "real_nanoda_max_transitive_lines": max_nanoda_loc,
-        "real_nanoda_passed_yet_nonfaithful": nano_nonf,
+        "real_nanoda_max_transitive_lines": nano_max_loc,
+        "real_nanoda_passed_yet_nonfaithful_primary": nano_nonf,
+        "real_nanoda_passed_yet_nonfaithful_post_adjudication": nano_nonf_post,
+        "navier_stokes_sorry_dead_kernel_proved": True,
         "dec12_flagships_nanoda_passed": len(f_list),
         "dec12_flagships_theorems_certified": f_theorems,
         "f382_2_price_global_leanchecker_fresh_rc": core_f382["leanchecker_fresh_rc"],
@@ -490,7 +509,8 @@ def main() -> int:
     print(
         f"\nALL CHECKS PASSED ({total_witnesses}/168 deterministic witnesses across 163 unique arXiv papers, "
         f"4,829 DeepMind papers, 211,642 OpenAI Lean files / 456 challenges, "
-        f"{oai_corpus['real_nanoda_passed']}/{oai_corpus['real_nanoda_attempted']} real NanoDa 0.4.19 PASS) "
+        f"{oai_corpus['real_nanoda_passed']}/{oai_corpus['real_nanoda_built']} built real NanoDa 0.4.19 PASS, "
+        f"{oai_corpus['real_nanoda_build_timeouts']} build timeouts, 0 kernel fail) "
         f"in {receipt['total_elapsed_seconds']:.2f}s."
     )
     print(f"Sealed receipt written to: data/{receipt_path.name}")
