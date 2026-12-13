@@ -1,0 +1,684 @@
+{
+  "target": "OAI.Optimization.Tropical.TruffetCounterexample",
+  "nanoda_version": "nanoda_bin 0.4.19",
+  "lean_version": "4.34.1",
+  "seed": 20261213,
+  "wall_seconds": 18.42,
+  "summary": {
+    "malformed_value_swap": {
+      "total": 30,
+      "accepted": 0,
+      "rejected": 30,
+      "parse_errors": 0,
+      "sample_msg": "thread 'main' (364) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    "neutral_alpha_rename": {
+      "total": 15,
+      "accepted": 15,
+      "rejected": 0,
+      "parse_errors": 0,
+      "sample_msg": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "structural_type_to_prop": {
+      "total": 8,
+      "accepted": 0,
+      "rejected": 8,
+      "parse_errors": 0,
+      "sample_msg": "alled `Result::unwrap()` on an `Err` value: \"Theorem type for OAI.TruffetV4Counterexample.output_backsubstitution._simp_1_2 must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    "structural_drop_dep": {
+      "total": 7,
+      "accepted": 0,
+      "rejected": 7,
+      "parse_errors": 0,
+      "sample_msg": "thread 'main' (418) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, Int.leastOfBdd._proof_5\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    "smuggled_axiom_replace": {
+      "total": 10,
+      "accepted": 0,
+      "rejected": 10,
+      "parse_errors": 0,
+      "sample_msg": "Error: export file declares unpermitted axiom \"Mathlib.Meta.NormNum.isNat_eq_true\""
+    }
+  },
+  "results": [
+    {
+      "id": "mal_val_00",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.58,
+      "msg_tail": "thread 'main' (364) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_01",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.17,
+      "msg_tail": "thread 'main' (367) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_02",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.09,
+      "msg_tail": "thread 'main' (365) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_03",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.92,
+      "msg_tail": "thread 'main' (366) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_04",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.11,
+      "msg_tail": "thread 'main' (369) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_05",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.0,
+      "msg_tail": "thread 'main' (368) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_06",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.98,
+      "msg_tail": "thread 'main' (371) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_07",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.99,
+      "msg_tail": "thread 'main' (370) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_08",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.08,
+      "msg_tail": "thread 'main' (372) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_09",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.07,
+      "msg_tail": "thread 'main' (373) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_10",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.93,
+      "msg_tail": "thread 'main' (375) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_11",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.08,
+      "msg_tail": "thread 'main' (377) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_12",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.84,
+      "msg_tail": "thread 'main' (378) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_13",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.15,
+      "msg_tail": "thread 'main' (376) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_14",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.01,
+      "msg_tail": "thread 'main' (374) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_15",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.91,
+      "msg_tail": "thread 'main' (379) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_16",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.89,
+      "msg_tail": "thread 'main' (380) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_17",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.35,
+      "msg_tail": "thread 'main' (381) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_18",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.27,
+      "msg_tail": "thread 'main' (385) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_19",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.04,
+      "msg_tail": "thread 'main' (386) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_20",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.1,
+      "msg_tail": "thread 'main' (382) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_21",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.22,
+      "msg_tail": "thread 'main' (383) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_22",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.25,
+      "msg_tail": "thread 'main' (384) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_23",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.24,
+      "msg_tail": "thread 'main' (387) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_24",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.88,
+      "msg_tail": "thread 'main' (389) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_25",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.84,
+      "msg_tail": "thread 'main' (390) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_26",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.06,
+      "msg_tail": "thread 'main' (391) panicked at src/tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_27",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.19,
+      "msg_tail": "thread 'main' (392) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_28",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.04,
+      "msg_tail": "thread 'main' (393) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "mal_val_29",
+      "category": "malformed_value_swap",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.06,
+      "msg_tail": "thread 'main' (394) panicked at src/tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "neut_ren_00",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 2.19,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_01",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 1.97,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_02",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 1.92,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_03",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 1.86,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_04",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 1.96,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_05",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 2.01,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_06",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 1.96,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_07",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 2.08,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_08",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 2.04,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_09",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 2.01,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_10",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 2.0,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_11",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 1.9,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_12",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 1.92,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_13",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 1.85,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "neut_ren_14",
+      "category": "neutral_alpha_rename",
+      "rc": 0,
+      "accepted": true,
+      "parse_error": false,
+      "seconds": 2.07,
+      "msg_tail": "Checked 8072 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    {
+      "id": "str_prop_00",
+      "category": "structural_type_to_prop",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.14,
+      "msg_tail": "alled `Result::unwrap()` on an `Err` value: \"Theorem type for OAI.TruffetV4Counterexample.output_backsubstitution._simp_1_2 must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_prop_01",
+      "category": "structural_type_to_prop",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.92,
+      "msg_tail": "alled `Result::unwrap()` on an `Err` value: \"Theorem type for OAI.TruffetV4Counterexample.output_backsubstitution._simp_1_1 must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_prop_02",
+      "category": "structural_type_to_prop",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.99,
+      "msg_tail": ":90:45:\ncalled `Result::unwrap()` on an `Err` value: \"Theorem type for OAI.TruffetV4Counterexample.better_feasible_and_cost must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_prop_03",
+      "category": "structural_type_to_prop",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.96,
+      "msg_tail": "13) panicked at src/tc.rs:90:45:\ncalled `Result::unwrap()` on an `Err` value: \"Theorem type for WithBot.coe_le_zero._simp_1 must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_prop_04",
+      "category": "structural_type_to_prop",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.91,
+      "msg_tail": "main' (414) panicked at src/tc.rs:90:45:\ncalled `Result::unwrap()` on an `Err` value: \"Theorem type for WithBot.coe_le_zero must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_prop_05",
+      "category": "structural_type_to_prop",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.93,
+      "msg_tail": "eorem type for _private.OAI.Optimization.Tropical.TruffetCounterexample.0.OAI.TruffetV4Counterexample.coeff_one_add_neg_one must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_prop_06",
+      "category": "structural_type_to_prop",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.88,
+      "msg_tail": "cked at src/tc.rs:90:45:\ncalled `Result::unwrap()` on an `Err` value: \"Theorem type for Mathlib.Meta.NormNum.isInt_le_false must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_prop_07",
+      "category": "structural_type_to_prop",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.1,
+      "msg_tail": "icked at src/tc.rs:90:45:\ncalled `Result::unwrap()` on an `Err` value: \"Theorem type for Mathlib.Meta.NormNum.isInt_lt_true must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_drop_00",
+      "category": "structural_drop_dep",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.76,
+      "msg_tail": "thread 'main' (418) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, Int.leastOfBdd._proof_5\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_drop_01",
+      "category": "structural_drop_dep",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.9,
+      "msg_tail": "thread 'main' (419) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, Int.leastOfBdd._proof_2\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_drop_02",
+      "category": "structural_drop_dep",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.92,
+      "msg_tail": "thread 'main' (420) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, OrderIso.le_symm_apply\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_drop_03",
+      "category": "structural_drop_dep",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.88,
+      "msg_tail": "thread 'main' (421) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, le_neg\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_drop_04",
+      "category": "structural_drop_dep",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 2.05,
+      "msg_tail": "thread 'main' (422) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, Int.greatestOfBdd._proof_4\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_drop_05",
+      "category": "structural_drop_dep",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.92,
+      "msg_tail": "thread 'main' (423) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, Int.greatestOfBdd._proof_5\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "str_drop_06",
+      "category": "structural_drop_dep",
+      "rc": 101,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 1.84,
+      "msg_tail": "thread 'main' (424) panicked at src/tc.rs:230:13:\ndeclaration not found in infer_const, AddCommGroupWithOne.natCast_zero\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    },
+    {
+      "id": "smug_ax_00",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.48,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 53\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_01",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.37,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 53\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_02",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.53,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 53\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_03",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.44,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 54\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_04",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.37,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 53\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_05",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.39,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 53\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_06",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.28,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 54\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_07",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.35,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 53\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_08",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.31,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 53\n\nrun with `-h` or `--help` for help"
+    },
+    {
+      "id": "smug_ax_09",
+      "category": "smuggled_axiom_replace",
+      "rc": 1,
+      "accepted": false,
+      "parse_error": false,
+      "seconds": 0.28,
+      "msg_tail": "Error: no variant of enum ExportJsonVal found in flattened data at line 1 column 52\n\nrun with `-h` or `--help` for help"
+    }
+  ],
+  "totals": {
+    "total_mutants": 70,
+    "hostile_total": 55,
+    "hostile_rejected": 55,
+    "neutral_total": 15,
+    "neutral_accepted": 15,
+    "parse_errors": 0
+  }
+}

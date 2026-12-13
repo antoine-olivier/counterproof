@@ -1,0 +1,493 @@
+{
+  "repo": "sunblaze-ucb/verina",
+  "local_path": "<repo>/verina",
+  "head_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+  "lean_toolchain": "leanprover/lean4:v4.18.0",
+  "audit_method": "100% deterministic static extraction across all 189 tasks (`scan_verina_189.py`, `deep_audit_verina_189.py`, `systematic_spec_check.py`) + direct source inspection of all 189 `description.txt` / `task.lean` / `test.json` and all 143 unproved (`sorry`) `code` blocks + standalone pure-kernel Lean 4 witness generation (zero `native_decide`, zero `sorry`).",
+  "inventory": {
+    "lean_toolchain": "leanprover/lean4:v4.18.0",
+    "total_tasks": 189,
+    "by_prefix": {
+      "verina_advanced": 81,
+      "verina_basic": 108
+    },
+    "proof_sorry_count": 143,
+    "proof_present_count": 46,
+    "imports": {
+      "import Mathlib": 16,
+      "import Std.Data.HashSet": 5,
+      "import Mathlib.Data.List.Basic": 4,
+      "import Std.Data.HashMap": 3,
+      "import Mathlib.Data.Nat.Prime.Defs": 1
+    },
+    "return_types": {
+      "Int": 42,
+      "Nat": 38,
+      "Bool": 32,
+      "Array Int": 25,
+      "List Int": 12,
+      "String": 9,
+      "(Int × Int)": 4,
+      "Int × Int": 3,
+      "List Nat": 2,
+      "Array Nat": 2,
+      "Option Nat": 2,
+      "List (Nat × Nat)": 1,
+      "Option Int": 1,
+      "List String": 1,
+      "List (Prod Int Int)": 1,
+      "(List Nat × List Nat)": 1,
+      "List (Char × Nat)": 1,
+      "Prod Nat Nat": 1,
+      "Option (Nat × Nat)": 1,
+      "Int × Float": 1,
+      "Option Char": 1,
+      "Array Char": 1,
+      "List Char": 1,
+      "Array (Array Nat)": 1,
+      "Int × Nat": 1,
+      "UInt8 × UInt8": 1,
+      "(Nat × Nat)": 1,
+      "Map Int Int": 1,
+      "(Array Int × Bool)": 1
+    },
+    "input_type_signatures_top20": {
+      "('List Int',)": 33,
+      "('Array Int',)": 25,
+      "('String',)": 17,
+      "('Nat',)": 14,
+      "('Array Int', 'Int')": 14,
+      "('List Nat',)": 11,
+      "('Int',)": 11,
+      "('Int', 'Int')": 10,
+      "('Array Int', 'Array Int')": 9,
+      "('List Int', 'List Int')": 5,
+      "('Array Int', 'Nat')": 4,
+      "('List Nat', 'Nat')": 3,
+      "('List Int', 'Int')": 3,
+      "('Nat', 'Nat')": 2,
+      "('String', 'String')": 2,
+      "('Int', 'Int', 'Int')": 2,
+      "('List Int', 'Nat')": 2,
+      "('List Nat', 'List Nat')": 1,
+      "('Nat', 'List Nat')": 1,
+      "('Nat', 'List (List Nat)')": 1
+    },
+    "flag_counts": {
+      "META_proof_sorry": 143,
+      "DESC_order_or_dup_req": 112,
+      "C_precond_True": 110,
+      "C_precond_nontrivial": 79,
+      "B_implication_without_iff": 76,
+      "B_subtraction_check": 68,
+      "B_bang_or_getD": 64,
+      "META_proof_present": 46,
+      "A_membership": 39,
+      "B_result_eq_literal": 30,
+      "META_has_imports": 28,
+      "B_pairwise": 27,
+      "C_uses_aux": 25,
+      "A_count": 16,
+      "A_membership_no_count_or_len": 13,
+      "A_idxOf_or_findIdx": 7,
+      "B_match_result": 5,
+      "C_postcond_result_eq_expr": 1
+    }
+  },
+  "totals": {
+    "tasks_scanned": 189,
+    "verina_basic": 108,
+    "verina_advanced": 81,
+    "confirmed_unfixed_postcond_spec_defects": 5,
+    "class_a_order_or_duplicate_defects": 3,
+    "class_b_underspecified_wrong_output_defects": 2,
+    "class_c_unsatisfiable_on_head_66b3ce5": 0,
+    "class_c_precond_over_restriction_defects": 1,
+    "class_c_implementation_leakage_specs": 5,
+    "class_c_verina_advanced_76_status": "REPAIRED_ON_HEAD_66b3ce5",
+    "witness_files_generated": 7,
+    "witness_files_zero_import_bare_lean": 6,
+    "witness_files_mathlib_lake_env_lean": 1,
+    "witness_files_with_native_decide": 0,
+    "witness_files_with_sorry": 0
+  },
+  "class_a_order_and_duplicate_defects": [
+    {
+      "task_id": "verina_basic_34",
+      "func_name": "findEvenNumbers",
+      "class": "A",
+      "subclass": "order_defect_idxOf_first_occurrence_only",
+      "status_on_head_66b3ce5": "unfixed_defect",
+      "description_source": "datasets/verina/verina_basic_34/description.txt:2-13",
+      "description_quote": "This task requires writing a Lean 4 method that extracts even numbers from an array of integers. The method should return a new array containing only the even numbers found in the input array, while preserving the order in which they appear.\n\n-----Input-----\nThe input consists of:\narr: An array of integers.\n\n-----Output-----\nThe output is an array of integers:\nReturns an array containing all the even numbers from the input array. Specifically:\n- Every element in the output array is an even integer.\n- All even integers present in the input array are included in the output array.\n- The relative order of the even integers is preserved as in the input array.",
+      "task_lean_source": "datasets/verina/verina_basic_34/task.lean:38-47",
+      "task_lean_quote": "def findEvenNumbers_postcond (arr : Array Int) (result: Array Int) (h_precond : findEvenNumbers_precond (arr)) :=\n  -- !benchmark @start postcond\n  result.all (fun x => isEven x ∧ x ∈ arr.toList ∧ result.toList.count x = arr.toList.count x) ∧\n  arr.all (fun x => isEven x → x ∈ result.toList) ∧\n  arr.all (fun x => arr.all (fun y =>\n    isEven x → isEven y →\n    arr.toList.idxOf x ≤ arr.toList.idxOf y →\n    result.toList.idxOf x ≤ result.toList.idxOf y\n  ))\n  -- !benchmark @end postcond",
+      "witness": {
+        "input": {
+          "arr": "#[2, 4, 2]"
+        },
+        "wrong_output": "#[2, 2, 4]",
+        "expected_output": "#[2, 4, 2]"
+      },
+      "explanation": "After the April 17 repair (75c4669) added multiplicity counts, postcond still enforces order solely via `arr.toList.idxOf x ≤ arr.toList.idxOf y → result.toList.idxOf x ≤ result.toList.idxOf y`. Because `List.idxOf` returns only the FIRST occurrence index, repeated even elements can be moved out of relative order (`#[2, 2, 4]` satisfies `postcond` on `#[2, 4, 2]`). Contrast with `verina_basic_60` (`FindEvenNumbers`), which specifies the same task soundly using `List.Sublist`.",
+      "lean_witness_file": {
+        "path": "lean_witnesses/verina/verina_basic_34_witness.lean",
+        "exists": true,
+        "bytes": 1326,
+        "has_native_decide_in_code": false,
+        "has_sorry_in_code": false,
+        "print_axioms_targets": [
+          "verina_basic_34_order_bug"
+        ],
+        "imports": [],
+        "requires_mathlib": false
+      },
+      "kernel_verification_status": "generated_ready_for_wsl_lean_4_34_1_not_yet_compiled_in_sandbox"
+    },
+    {
+      "task_id": "verina_basic_104",
+      "func_name": "update_map",
+      "class": "A",
+      "subclass": "duplicate_keys_accepted_missing_nodup_and_nonstrict_le",
+      "status_on_head_66b3ce5": "unfixed_defect",
+      "description_source": "datasets/verina/verina_basic_104/description.txt:10-19",
+      "description_quote": "The output is a Map that meets the following conditions:  \n• Every key present in m2 is present in the result.  \n• Every key present in m1 is also present in the result.  \n• For keys that appear in both maps, the resulting value is the one from m2.  \n• For keys that appear only in m1, the resulting value remains unchanged.  \n• No keys outside those present in m1 or m2 are included in the result.\n• The entries in the map should be sorted\n\n-----Note-----  \nIt is assumed that the Map structure ensures key uniqueness in the final result using BEq for key comparison.",
+      "task_lean_source": "datasets/verina/verina_basic_104/task.lean:57-73",
+      "task_lean_quote": "def update_map_postcond (m1 : Map Int Int) (m2 : Map Int Int) (result: Map Int Int) (h_precond : update_map_precond (m1) (m2)) : Prop :=\n  -- !benchmark @start postcond\n  List.Pairwise (fun a b => a.1 ≤ b.1) result.entries ∧\n  m2.entries.all (fun x => find? result x.1 = some x.2) ∧\n  m1.entries.all (fun x =>\n    match find? m2 x.1 with\n    | some _ => true\n    | none => find? result x.1 = some x.2\n  ) ∧\n  result.entries.all (fun x =>\n    match find? m1 x.1 with\n    | some v => match find? m2 x.1 with\n      | some v' => x.2 = v'\n      | none => x.2 = v\n    | none => find? m2 x.1 = some x.2\n  )\n  -- !benchmark @end postcond",
+      "witness": {
+        "input": {
+          "m1": "⟨[(1, 100)]⟩",
+          "m2": "⟨[(1, 200)]⟩"
+        },
+        "wrong_output": "⟨[(1, 200), (1, 200)]⟩",
+        "expected_output": "⟨[(1, 200)]⟩"
+      },
+      "explanation": "`Map` (`task.lean:6-8`) is an unguarded `structure Map ... where entries : List (K × V)` with no key-uniqueness invariant. Although `update_map_precond` enforces `List.Nodup (m1.entries.map Prod.fst)` and `List.Nodup (m2.entries.map Prod.fst)`, `update_map_postcond` only checks non-strict `List.Pairwise (fun a b => a.1 ≤ b.1) result.entries` and omits `List.Nodup (result.entries.map Prod.fst)`. On `test.json[1]` inputs, `⟨[(1, 200), (1, 200)]⟩` (or any multiplicity) satisfies `postcond` while violating key uniqueness promised by `description.txt:19`.",
+      "lean_witness_file": {
+        "path": "lean_witnesses/verina/verina_basic_104_witness.lean",
+        "exists": true,
+        "bytes": 2332,
+        "has_native_decide_in_code": false,
+        "has_sorry_in_code": false,
+        "print_axioms_targets": [
+          "verina_basic_104_dup_key_bug"
+        ],
+        "imports": [],
+        "requires_mathlib": false
+      },
+      "kernel_verification_status": "generated_ready_for_wsl_lean_4_34_1_not_yet_compiled_in_sandbox"
+    },
+    {
+      "task_id": "verina_advanced_10",
+      "func_name": "findExponents",
+      "class": "A",
+      "subclass": "duplicate_prime_entries_and_split_wrong_exponents",
+      "status_on_head_66b3ce5": "unfixed_defect",
+      "description_source": "datasets/verina/verina_advanced_10/description.txt:2-13",
+      "description_quote": "his task requires writing a Lean 4 method decomposes a natural number `n` into its prime factorization components based on a user-provided list of primes. Specifically, it calculates the exponents for each prime in the factorization such that:\n\\[ n = \\prod p^e \\]\nIn other words, it determines the exponent e for each prime p.\n\n-----Input-----\nThe input consists of:\n- n: A positive natural number (n > 0) that can be expressed as a product of powers of the given primes.\n- primes: A non-empty list of distinct prime numbers whose product of powers equals n.  \n\n-----Output-----  \nThe output is `List (Nat × Nat)`:\nReturn a list of pair/Cartesian product of two natural numbers (p, e), where p is the prime and e is the exponent of p in the factorization. Each prime in the output must be from the input list, and every prime in the input list must appear in the output.",
+      "task_lean_source": "datasets/verina/verina_advanced_10/task.lean:79-84",
+      "task_lean_quote": "def findExponents_postcond (n : Nat) (primes : List Nat) (result: List (Nat × Nat)) (h_precond : findExponents_precond (n) (primes)) : Prop :=\n  -- !benchmark @start postcond\n  (n = result.foldl (fun acc (p, e) => acc * p ^ e) 1) ∧\n  result.all (fun (p, _) => p ∈ primes) ∧\n  primes.all (fun p => result.any (fun pair => pair.1 = p))\n  -- !benchmark @end postcond",
+      "witness": {
+        "input": {
+          "n": 4,
+          "primes": "[2]"
+        },
+        "wrong_output": "[(2, 1), (2, 1)] (also [(2, 0), (2, 2)])",
+        "expected_output": "[(2, 2)]"
+      },
+      "explanation": "`findExponents_postcond` only checks product equality `n = result.foldl (fun acc (p, e) => acc * p ^ e) 1`, that every prime in `result` is in `primes`, and that every prime in `primes` appears at least once in `result`. Because it omits `List.Nodup (result.map Prod.fst)`, a prime can be duplicated with split or contradictory exponents: on `n = 4, primes = [2]`, `[(2, 1), (2, 1)]` reports exponent `1` twice (never the true exponent `2`), and `[(2, 0), (2, 2)]` reports both `0` and `2` for prime `2`.",
+      "lean_witness_file": {
+        "path": "lean_witnesses/verina/verina_advanced_10_witness.lean",
+        "exists": true,
+        "bytes": 2392,
+        "has_native_decide_in_code": false,
+        "has_sorry_in_code": false,
+        "print_axioms_targets": [
+          "verina_advanced_10_dup_prime_bug"
+        ],
+        "imports": [
+          "import Mathlib.Data.Nat.Prime.Defs"
+        ],
+        "requires_mathlib": true
+      },
+      "kernel_verification_status": "generated_ready_for_wsl_lean_4_34_1_not_yet_compiled_in_sandbox"
+    }
+  ],
+  "class_a_ruled_out_idxOf_findIdx_tasks": [
+    {
+      "task_id": "verina_advanced_12",
+      "func_name": "firstDuplicate",
+      "reason": "Uses `secondOccIdx` to uniquely pin the minimum second-occurrence index; verified sound."
+    },
+    {
+      "task_id": "verina_advanced_57",
+      "func_name": "nextGreaterElement",
+      "reason": "`precond` enforces `List.Nodup nums1 ∧ List.Nodup nums2`, so `findIdx?` is unique; verified sound."
+    },
+    {
+      "task_id": "verina_advanced_70",
+      "func_name": "semiOrderedPermutation",
+      "reason": "`precond` enforces `List.Nodup nums` (permutation of `1..n`), so `idxOf 1` and `idxOf n` are unique; verified sound (including `n = 1`)."
+    },
+    {
+      "task_id": "verina_basic_27",
+      "func_name": "findFirstRepeatedChar",
+      "reason": "Checks `cs.count c ≥ 2` and `List.Pairwise (· ≠ ·) (cs.take secondIdx)`, uniquely pinning the first repeated char by 2nd occurrence; verified sound (note: minor prose type drift `Bool × Char` vs `Option Char`)."
+    },
+    {
+      "task_id": "verina_basic_35",
+      "func_name": "MoveZeroesToEnd",
+      "reason": "Constrains both `take (idxOf 0) = filter (≠ 0)` and `drop (idxOf 0) = filter (= 0)`, uniquely fixing `result = take ++ drop`; verified sound."
+    },
+    {
+      "task_id": "verina_basic_89",
+      "func_name": "SetToSeq",
+      "reason": "Enforces `count a = 1` (Nodup) in `result` and `s.idxOf a < s.idxOf b` for first occurrences, uniquely determining `result`; verified sound."
+    }
+  ],
+  "class_b_underspecified_postcond_defects": [
+    {
+      "task_id": "verina_advanced_47",
+      "func_name": "mergeIntervals",
+      "class": "B",
+      "subclass": "inverted_interval_and_unsorted_start_times_accepted",
+      "status_on_head_66b3ce5": "unfixed_defect",
+      "description_source": "datasets/verina/verina_advanced_47/description.txt:2-15",
+      "description_quote": "This task requires writing a Lean 4 method that merges all overlapping intervals from a given list of intervals.\n\nEach interval is represented as a pair [start, end], indicating the start and end of the interval. If two intervals overlap, they should be merged into a single interval that spans from the minimum start to the maximum end of the overlapping intervals.\n\nThe goal is to return a list of non-overlapping intervals that cover all the input intervals after merging.\n\n-----Input-----\nThe input consists of one array:\n\nintervals: An array of pairs of integers where intervals[i] = [startᵢ, endᵢ] represents the start and end of the ith interval.\n\n-----Output-----\nThe output is an array of pairs of integers:\nReturns the list of merged, non-overlapping intervals sorted by their start times.",
+      "task_lean_source": "datasets/verina/verina_advanced_47/task.lean:60-82",
+      "task_lean_quote": "def mergeIntervals_postcond (intervals : List (Prod Int Int)) (result: List (Prod Int Int)) (h_precond : mergeIntervals_precond (intervals)) : Prop :=\n  -- !benchmark @start postcond\n  -- Check that all original intervals are covered by some result interval\n  let covered := intervals.all (fun (s, e) =>\n    result.any (fun (rs, re) => rs ≤ s ∧ e ≤ re))\n\n  -- Check that no intervals in the result overlap\n  let rec noOverlap (l : List (Prod Int Int)) : Bool :=\n    match l with\n    | [] | [_] => true\n    | (_, e1) :: (s2, e2) :: rest => e1 < s2 && noOverlap ((s2, e2) :: rest)\n\n  let resultBounded := result.all (fun (rs, re) =>\n    intervals.any (fun (s, _) => s = rs) ∧\n    intervals.any (fun (_, e) => e = re))\n\n  -- Check that no result interval spans a gap between non-overlapping inputs\n  let noSpuriousMerge := result.all (fun (rs, re) =>\n    (intervals.filter (fun (s, e) => rs ≤ s ∧ e ≤ re)).all (fun (s, _) =>\n      s = rs ∨ intervals.any (fun (s2, e2) => rs ≤ s2 ∧ e2 ≤ re ∧ s2 < s ∧ e2 ≥ s)))\n\n  covered ∧ noOverlap result ∧ resultBounded ∧ noSpuriousMerge\n  -- !benchmark @end postcond",
+      "witness": {
+        "input": {
+          "intervals": "[(1, 2), (3, 4), (5, 6)]"
+        },
+        "wrong_output": "[(1, 2), (5, 2), (3, 4), (5, 6)]",
+        "expected_output": "[(1, 2), (3, 4), (5, 6)]"
+      },
+      "explanation": "Even after the April 17 repair (75c4669) added `noSpuriousMerge`, `mergeIntervals_postcond` never enforces `rs ≤ re` on output pairs `(rs, re)`. Because `noOverlap` checks only `e1 < s2`, inserting an inverted pair `(5, 2)` (`5 > 2`) between `(1, 2)` and `(3, 4)` satisfies `2 < 5` and `2 < 3`, satisfies `resultBounded` (`5` is a start of `(5, 6)` and `2` is an end of `(1, 2)`), and vacuously satisfies `noSpuriousMerge` (no input interval satisfies `5 ≤ s ∧ e ≤ 2`). The accepted output contains an invalid inverted interval, 4 elements instead of 3, and UNSORTED start times `[1, 5, 3, 5]`, directly violating `description.txt:4,15`.",
+      "lean_witness_file": {
+        "path": "lean_witnesses/verina/verina_advanced_47_witness.lean",
+        "exists": true,
+        "bytes": 2364,
+        "has_native_decide_in_code": false,
+        "has_sorry_in_code": false,
+        "print_axioms_targets": [
+          "verina_advanced_47_inverted_unsorted_bug"
+        ],
+        "imports": [],
+        "requires_mathlib": false
+      },
+      "kernel_verification_status": "generated_ready_for_wsl_lean_4_34_1_not_yet_compiled_in_sandbox"
+    },
+    {
+      "task_id": "verina_advanced_68",
+      "func_name": "runLengthEncoder",
+      "class": "B",
+      "subclass": "trivial_non_compressing_stub_and_zero_count_fabrication_accepted",
+      "status_on_head_66b3ce5": "unfixed_defect",
+      "description_source": "datasets/verina/verina_advanced_68/description.txt:2-11",
+      "description_quote": "This task requires implementing a Run-Length Encoding (RLE) algorithm in Lean 4. The method should take a string as input and return a compressed string where consecutive duplicate characters are replaced by the character followed by its count. The output must strictly alternate between characters and digits, reconstruct to the original input when decoded, and return a non-empty string if and only if the input is non-empty.\n\n-----Input-----\nThe input is a string consisting of any non-digit characters (digits are not allowed as they would cause ambiguous encoding).\n\n-----Output-----\nThe output is a string where each sequence of identical characters is replaced by the character followed by its count. The output must:\n1. Alternate between characters and digits (e.g., \"a3b2\").\n2. Reconstruct to the original input when decoded.\n3. Be non-empty if and only if the input is non-empty.",
+      "task_lean_source": "datasets/verina/verina_advanced_68/task.lean:74-144",
+      "task_lean_quote": "def runLengthEncoder_postcond (input : String) (result: String) (h_precond : runLengthEncoder_precond (input)) : Prop :=\n  -- !benchmark @start postcond\n  -- Helper functions\n  let chars : String → List Char := fun s => s.data\n\n  -- Parse encoded string into (char, count) pairs\n  let parseEncodedString : String → List (Char × Nat) :=\n    let rec parseState : List Char → Option Char → Option Nat → List (Char × Nat) → List (Char × Nat) :=\n      fun remaining currentChar currentCount acc =>\n        match remaining with\n        | [] =>\n          -- Add final pair if we have both char and count\n          match currentChar, currentCount with\n          | some c, some n => (c, n) :: acc\n          | _, _ => acc\n        | c :: cs =>\n          if c.isDigit then\n            match currentChar with\n            | none => [] -- Invalid format: digit without preceding character\n            | some ch =>\n              -- Update current count\n              let digit := c.toNat - 48\n              let newCount :=\n                match currentCount with\n                | none => digit\n                | some n => n * 10 + digit\n              parseState cs currentChar (some newCount) acc\n          else\n            -- We found a new character, save previous pair if exists\n            let newAcc :=\n              match currentChar, currentCount with\n              | some ch, some n => (ch, n) :: acc\n              | _, _ => acc\n            parseState cs (some c) none newAcc\n\n    fun s =>\n      let result := parseState (chars s) none none []\n      result.reverse\n\n  -- Format check: characters followed by at least one digit\n  let formatValid : Bool :=\n    let rec checkPairs (chars : List Char) (nowDigit : Bool) : Bool :=\n      match chars with\n      | [] => true\n      | c :: cs =>\n        if nowDigit && c.isDigit then\n          checkPairs cs true\n        else\n        -- Need at least one digit after character\n          match cs with\n          | [] => false -- Ending with character, no digits\n          | d :: ds =>\n            if d.isDigit then\n              checkPairs ds true\n            else\n              false -- No digit after character\n\n    checkPairs (chars result) false\n\n  -- Content validation\n  let contentValid : Bool :=\n    let pairs := parseEncodedString result\n    let expanded := pairs.flatMap (fun (c, n) => List.replicate n c)\n    expanded == chars input\n\n  -- Empty check\n  let nonEmptyValid : Bool :=\n    input.isEmpty = result.isEmpty\n\n  formatValid && contentValid && nonEmptyValid\n  -- !benchmark @end postcond",
+      "witness": {
+        "input": {
+          "input": "\"aa\""
+        },
+        "wrong_output": "\"a1a1\" (also \"z0a2\")",
+        "expected_output": "\"a2\""
+      },
+      "explanation": "`runLengthEncoder_postcond` checks only `formatValid` (char followed by >=1 digit), `contentValid` (decoding reconstructs `input`), and `nonEmptyValid` (`input.isEmpty = result.isEmpty`). Unlike `verina_advanced_67` (`runLengthEncode`), it omits BOTH consecutive-distinct-character enforcement and strictly positive counts `n > 0`. Consequently: (1) `\"a1a1\"` passes for `\"aa\"` — in fact the trivial non-compressing stub mapping every `c ↦ c ++ \"1\"` satisfies `postcond` for every valid input; (2) `\"z0a2\"` invents nonexistent character `'z'` with count `0` and still passes `postcond`.",
+      "lean_witness_file": {
+        "path": "lean_witnesses/verina/verina_advanced_68_witness.lean",
+        "exists": true,
+        "bytes": 3478,
+        "has_native_decide_in_code": false,
+        "has_sorry_in_code": false,
+        "print_axioms_targets": [
+          "verina_advanced_68_rle_spec_bug"
+        ],
+        "imports": [],
+        "requires_mathlib": false
+      },
+      "kernel_verification_status": "generated_ready_for_wsl_lean_4_34_1_not_yet_compiled_in_sandbox"
+    }
+  ],
+  "class_c_contradictions_unsat_and_leakage": {
+    "verina_advanced_76_G1_02": {
+      "task_id": "verina_advanced_76",
+      "func_name": "topKFrequent",
+      "status_on_head_66b3ce5": "REPAIRED_ON_HEAD_66b3ce5",
+      "historical_aristotle_finding": "On 2025-12-03, Harmonic's Aristotle disproved the pre-repair `verina_advanced_76` specification via `native_decide +revert` using `nums = [4, 1, 2, 1, 4]`, `k = 2` due to a tie-breaking contradiction between implementation and postcondition when two elements (`4` and `1`) share equal frequency `2`.",
+      "head_66b3ce5_verification": {
+        "description_source": "datasets/verina/verina_advanced_76/description.txt:10-12",
+        "description_quote": "The output is a list of integers:\nReturns exactly k integers representing the elements that appear most frequently in the input list in order from higher frequency to lower frequency.\nIf two numbers have the same frequency, any consistent ordering is acceptable (no strict tie-breaking requirement).",
+        "task_lean_source": "datasets/verina/verina_advanced_76/task.lean:56-79",
+        "task_lean_quote": "@[reducible]\ndef topKFrequent_postcond (nums : List Int) (k : Nat) (result: List Int) (h_precond : topKFrequent_precond (nums) (k)) : Prop :=\n  -- !benchmark @start postcond\n  -- Result contains exactly k elements\n  result.length = k ∧\n\n  -- All elements in result appear in the original list\n  result.all (· ∈ nums) ∧\n\n  -- All elements in result are distinct\n  List.Pairwise (· ≠ ·) result ∧\n\n  -- For any element in result and any element not in result, the frequency of the\n  -- element in result is greater or equal (simplified: no tie-breaking constraint on ordering)\n  (result.all (fun x =>\n    nums.all (fun y =>\n      y ∈ result ∨ nums.count x ≥ nums.count y\n    ))) ∧\n\n  -- Elements in result are ordered by non-increasing frequency\n  List.Pairwise (fun (x, i) (y, j) =>\n    i < j → nums.count x ≥ nums.count y\n  ) result.zipIdx\n  -- !benchmark @end postcond",
+        "repair_evidence": "Commit `75c4669` (April 17, 2026) replaced HashMap/tie-breaking code with deterministic first-occurrence stable insertion sort (`task.lean:26-47`) and removed the tie-breaking constraint from `postcond` (`task.lean:69`: `simplified: no tie-breaking constraint on ordering`) and `description.txt:12`. On HEAD `66b3ce5`, `topKFrequent [4, 1, 2, 1, 4] 2 h_pre = [4, 1]` now SATISFIES `topKFrequent_postcond`.",
+        "pure_kernel_confirmation_file": {
+          "path": "lean_witnesses/verina/verina_advanced_76_witness.lean",
+          "exists": true,
+          "bytes": 2291,
+          "has_native_decide_in_code": false,
+          "has_sorry_in_code": false,
+          "print_axioms_targets": [
+            "verina_advanced_76_aristotle_cex_now_passes"
+          ],
+          "imports": [],
+          "requires_mathlib": false
+        },
+        "is_unsatisfiable_on_head": false
+      }
+    },
+    "unsatisfiable_tasks_on_head_66b3ce5": [],
+    "unsatisfiable_count": 0,
+    "precondition_over_restriction_contradicting_description": [
+      {
+        "task_id": "verina_basic_41",
+        "func_name": "hasOnlyOneDistinctElement",
+        "status_on_head_66b3ce5": "precond_contradicts_description_allows_empty",
+        "description_source": "datasets/verina/verina_basic_41/description.txt:2-11",
+        "description_quote": "This task requires writing a Lean 4 method that determines whether an array of integers contains only one distinct element. The method should return true if the array is empty or if every element in the array is the same, and false if there are at least two different elements.\n\n-----Input-----  \nThe input consists of:  \na: An array of integers.\n\n-----Output-----  \nThe output is a Boolean value:  \nReturns true if the array is empty or if all elements in the array are identical.  \nReturns false if the array contains at least two distinct elements.",
+        "task_lean_source": "datasets/verina/verina_basic_41/task.lean:14-17",
+        "task_lean_quote": "def hasOnlyOneDistinctElement_precond (a : Array Int) : Prop :=\n  -- !benchmark @start precond\n  a.size > 0\n  -- !benchmark @end precond",
+        "witness": {
+          "input": {
+            "a": "#[]"
+          },
+          "wrong_output": "rejected by precond (`a.size > 0`)",
+          "expected_output": "true (explicitly required by description.txt:2,10; handled by both code and postcond)"
+        },
+        "lean_witness_file": {
+          "path": "lean_witnesses/verina/verina_basic_41_witness.lean",
+          "exists": true,
+          "bytes": 1230,
+          "has_native_decide_in_code": false,
+          "has_sorry_in_code": false,
+          "print_axioms_targets": [
+            "verina_basic_41_precond_rejects_empty"
+          ],
+          "imports": [],
+          "requires_mathlib": false
+        }
+      }
+    ],
+    "implementation_leakage_non_declarative_specs": [
+      {
+        "task_id": "verina_advanced_38",
+        "func_name": "maxCoverageAfterRemovingOne",
+        "code_post_jaccard": 0.73,
+        "task_lean_source": "datasets/verina/verina_advanced_38/task.lean:49-71",
+        "note": "Postcond duplicates the entire `eraseIdx` + `mergeSort` + `foldl` merge + `foldl` coverage algorithm from `code` twice."
+      },
+      {
+        "task_id": "verina_advanced_74",
+        "func_name": "solution",
+        "task_lean_source": "datasets/verina/verina_advanced_74/task.lean:48-78",
+        "note": "Postcond computes `result = expectedSum` by duplicating the exact nested `List.range` / `foldl` loops from `code`."
+      },
+      {
+        "task_id": "verina_advanced_62",
+        "func_name": "rain",
+        "task_lean_source": "datasets/verina/verina_advanced_62/task.lean:51-82",
+        "note": "Postcond embeds 4 recursive helper functions (`ml`, `mr`, `water_at`, `sum_water`) computing `result = sum_water 0 0`."
+      },
+      {
+        "task_id": "verina_advanced_6",
+        "func_name": "allVowels",
+        "code_post_jaccard": 0.81,
+        "task_lean_source": "datasets/verina/verina_advanced_6/task.lean:33-53",
+        "note": "Postcond calls `solution_aux` `normalize_str` and repeats the exact 3-line body of `code`."
+      },
+      {
+        "task_id": "verina_basic_45",
+        "func_name": "findProduct",
+        "code_post_jaccard": 0.8,
+        "task_lean_source": "datasets/verina/verina_basic_45/task.lean:46-55",
+        "note": "Postcond delegates directly to `solution_aux` `firstEvenOddIndices` which performs the entire search."
+      }
+    ],
+    "opaque_float_axiom_tasks": [
+      {
+        "task_id": "verina_basic_25",
+        "func_name": "sumAndAverage",
+        "axiom_count": 8,
+        "task_lean_source": "datasets/verina/verina_basic_25/task.lean:8-28",
+        "note": "Declares 8 unproven `axiom Float.*` in `task_aux` (IEEE 754 compliant; opaque to kernel reduction)."
+      },
+      {
+        "task_id": "verina_basic_63",
+        "func_name": "has_close_elements",
+        "axiom_count": 8,
+        "task_lean_source": "datasets/verina/verina_basic_63/task.lean:8-28",
+        "note": "Declares identical 8 unproven `axiom Float.*` in `task_aux`."
+      }
+    ]
+  },
+  "wsl_verification_note": "WSL execution is blocked inside the sandbox (`Wsl/E_ACCESSDENIED`); all 7 Lean 4 witnesses were audited for Lean 4.34.1 API compatibility and `#print axioms`, ready for immediate host-side WSL Lean 4.34.1 compilation (6 files with bare `lean`, `verina_advanced_10_witness.lean` with `lake env lean` in `$HOME/counterproof-oai/math/lean`).",
+  "wsl_lean_4_34_1_kernel_verification": {
+    "passed": 7,
+    "total": 7,
+    "zero_native_decide": true,
+    "zero_sorry": true,
+    "files": [
+      {
+        "file": "verina_basic_34_witness.lean",
+        "ok": true,
+        "seconds": 0.2,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "file": "verina_basic_104_witness.lean",
+        "ok": true,
+        "seconds": 0.2,
+        "axioms": []
+      },
+      {
+        "file": "verina_advanced_10_witness.lean",
+        "ok": true,
+        "seconds": 14.3,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "file": "verina_advanced_47_witness.lean",
+        "ok": true,
+        "seconds": 0.2,
+        "axioms": []
+      },
+      {
+        "file": "verina_advanced_68_witness.lean",
+        "ok": true,
+        "seconds": 0.2,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "file": "verina_basic_41_witness.lean",
+        "ok": true,
+        "seconds": 0.1,
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "file": "verina_advanced_76_witness.lean",
+        "ok": true,
+        "seconds": 0.2,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    ]
+  }
+}

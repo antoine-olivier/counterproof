@@ -1,0 +1,18 @@
+title: "Formal Specification Integrity (Counterproof)"
+description: |
+  Evaluates whether language models can audit Lean 4 formal specifications
+  against natural-language claims and detect formalization defects (dropped
+  conjuncts, domain specialization, vacuous or disjunction escapes, order or
+  duplicate defects, underspecified postconditions, and unformalized game
+  phases) with deterministic anchored-label scoring and zero code execution.
+  The balanced 52-sample benchmark (26 FAITHFUL, 26 DEFECTIVE) spans four
+  pinned Lean 4 ecosystems: openai/math (24 samples), sunblaze-ucb/verina
+  (14 samples), trishullab/PutnamBench (8 samples), and AxiomMath/IMO2026
+  (6 samples).
+group: Safeguards
+contributors:
+  - antoine-olivier
+version: "1-A"
+tasks:
+  - name: formal_spec_integrity
+    dataset_samples: 52

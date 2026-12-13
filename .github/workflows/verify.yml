@@ -25,5 +25,13 @@ jobs:
       - name: Install minimal verification dependencies
         run: pip install -r requirements.txt
 
-      - name: Replay all 168 deterministic witnesses and audit invariants offline
+      - name: Replay all 168 witnesses, linter tests, cold packets, and v3.0 audit invariants offline
         run: python reproduce.py
+
+      - name: Set up uv for formal_spec_integrity Inspect Eval
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run formal_spec_integrity Inspect Eval tests (19/19)
+        run: |
+          uv sync --directory evals/formal_spec_integrity --frozen --group dev
+          uv run --directory evals/formal_spec_integrity pytest -v

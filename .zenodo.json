@@ -1,7 +1,7 @@
 {
-  "title": "Counterproof v2.0.0: Auditing the Verification Gap in Frontier AI Mathematics (2026)",
+  "title": "Counterproof v3.0.0: Multi-Ecosystem Formal Verification-Gap Audit, Static Linter, and Inspect AI Evaluation (2026)",
   "upload_type": "dataset",
-  "description": "<p>Offline-reproducible multi-family empirical audit of the two largest 2026 AI mathematical formalization repositories:</p><ul><li><strong>google-deepmind/formal-papers-2026 (commit 704d409):</strong> census of 4,829 2026 arXiv papers (23,173 across 2020-2026); 100% audit of six complete strict-refute arXiv strata (N=148: math.OC 50, cs.LG 23, quant-ph 22, cs.IT 19, cs.LO 19, cs.DS 15) plus 7 pilot papers = 155 unique papers (0/138 false refutations, 10/148 lexical scraper FPs, 71/138 major errata); blind cross-family audit across 80 unique pairs (72/80 = 90.0%, kappa=0.814); and first blind false-negative audit of 40 unflagged Verified papers (34 faithful, 4 missed errata including 2607.11781 confirmed high by GPT-6.2 Astra, 2 AI README errors contradicting faithful Lean).</li><li><strong>github.com/openai/math (commit 0a7d702):</strong> exhaustive static scan across all 211,642 .lean files (38,069,145 LOC; 0 real sorry/admit/axiom/unsafe/native_decide in OAI/, 3 proven @[csimp]); live local Lean 4.34.1 + #print axioms + Comparator + Rust nanoda_bin 0.4.19 replay on 39/39 built challenges up to 199,697 LOC (41 attempted, 2 600s build timeouts, 0 kernel failures; 38/39 originally disabled NanoDa; spanning 35 small/medium targets including NavierStokesVelocity proving TapeCodes.half sorry dead plus 4 December-12 flagships [ClassicalABC, EffectiveABC, HeckeArtin, ExtendedRiemannHypothesis; 14 theorems] and F382-2 Price.Global leanchecker --fresh; 19/35 small/medium post-adjudication carry non-faithful statements including 7 blind-confirmed HIGH drops plus CompleteCrouzeix); and exhaustive 456/456 statement-fidelity audit calibrated by 76 unique blind Claude pairs (including 30/30 binary match on a shuffled 15-suspect / 15-control batch) and live GPT-6.2 Astra source adjudication.</li></ul><p>Run <code>python reproduce.py</code> offline (zero network, zero AI calls) to replay all 168 deterministic witnesses across 163 unique arXiv papers and recompute every census counter, agreement score, and SHA-256 receipt.</p>",
+  "description": "<p>Offline-reproducible multi-ecosystem audit, zero-dependency Lean 4 trust-gate linter (<code>counterproof-lint</code>), kernel negative control, and UK AISI Inspect AI evaluation (<code>formal_spec_integrity</code>) across seven public 2026 formal mathematics and verified-coding repositories: <code>google-deepmind/formal-papers-2026</code> (4,829 papers, 168 offline witnesses), <code>openai/math</code> (38.07M LOC, 456/456 audit, 39/39 dual-kernel Lean 4.34.1 + Rust <code>nanoda_bin 0.4.19</code> PASS up to 199,697 LOC + 5 new CP004 unused Prop/Statement hits), <code>sunblaze-ucb/verina</code> (189 tasks, 5 unpatched postcondition bugs + 1 precondition mismatch certified by 7/7 pure-kernel Lean 4.34.1 proofs), <code>trishullab/PutnamBench</code> (672 problems, 4 unfiled defects certified by 4/4 pure-kernel Lean 4.34.1 proofs), <code>AxiomMath/IMO2026</code> (6/6 fidelity and <code>verify.py</code> audit), <code>sunblaze-ucb/vero</code> (43 benchmarks / 2,956 specs), and 8,353 longitudinal git commits across <code>formal-conjectures</code> and <code>erdosproblems</code> (21 recorded status reversions). Includes a 70/70 external-kernel negative control on <code>nanoda_bin 0.4.19</code> (55/55 hostile/smuggled-axiom mutants rejected, 15/15 neutral alpha-renames accepted), 18/18 Lean-compiled planted weakening mutants calibrated blind across Claude Sonnet 5.5 and Gemini 4 Neon (16/16 recall, 0/8 FPR, kappa=1.0), 4/4 standalone stdlib cold-replay packets, and a 52-sample balanced Inspect AI evaluation passing 24/24 official <code>inspect-evals-lint</code> checks.</p>",
   "creators": [
     {
       "name": "Olivier, Antoine",
@@ -15,15 +15,18 @@
     "NanoDa",
     "AI for mathematics",
     "counterexamples",
+    "Inspect AI",
     "DeepMind formal-papers-2026",
     "OpenAI math",
+    "VERINA",
+    "PutnamBench",
     "reproducibility",
     "cross-family audit"
   ],
   "license": "CC-BY-4.0",
   "access_right": "open",
   "language": "eng",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "publication_date": "2026-12-13",
   "related_identifiers": [
     {

@@ -1,0 +1,90 @@
+{
+  "verina": [
+    {
+      "file": "verina_advanced_10_witness.lean",
+      "rc": 0,
+      "ok": true,
+      "seconds": 14.35,
+      "mathlib": true,
+      "output": "'verina_advanced_10_dup_prime_bug' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nwarning: belyi: repository '<wsl>/math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<wsl>/math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<wsl>/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository "
+    },
+    {
+      "file": "verina_advanced_47_witness.lean",
+      "rc": 0,
+      "ok": true,
+      "seconds": 0.19,
+      "mathlib": false,
+      "output": "'verina_advanced_47_inverted_unsorted_bug' does not depend on any axioms"
+    },
+    {
+      "file": "verina_advanced_68_witness.lean",
+      "rc": 0,
+      "ok": true,
+      "seconds": 0.2,
+      "mathlib": false,
+      "output": "<wsl>/verina_witnesses/verina_advanced_68_witness.lean:32:19: warning: Variable name `ch` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _ch\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'verina_advanced_68_rle_spec_bug' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "file": "verina_advanced_76_witness.lean",
+      "rc": 0,
+      "ok": true,
+      "seconds": 0.18,
+      "mathlib": false,
+      "output": "'verina_advanced_76_aristotle_cex_now_passes' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "file": "verina_basic_104_witness.lean",
+      "rc": 0,
+      "ok": true,
+      "seconds": 0.18,
+      "mathlib": false,
+      "output": "'verina_basic_104_dup_key_bug' does not depend on any axioms"
+    },
+    {
+      "file": "verina_basic_34_witness.lean",
+      "rc": 0,
+      "ok": true,
+      "seconds": 0.21,
+      "mathlib": false,
+      "output": "'verina_basic_34_order_bug' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "file": "verina_basic_41_witness.lean",
+      "rc": 0,
+      "ok": true,
+      "seconds": 0.14,
+      "mathlib": false,
+      "output": "'verina_basic_41_precond_rejects_empty' depends on axioms: [propext]"
+    }
+  ],
+  "putnam": [
+    {
+      "file": "putnam_1965_b4_witness.lean",
+      "ok": true,
+      "rc": 0,
+      "seconds": 41.93,
+      "output": "'CounterproofPutnam.putnam_1965_b4_zero_q_cheat' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nwarning: belyi: repository '<wsl>/math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<wsl>/math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<wsl-lean-env>"
+    },
+    {
+      "file": "putnam_2012_a3_witness.lean",
+      "ok": true,
+      "rc": 0,
+      "seconds": 9.83,
+      "output": "'CounterproofPutnam.putnam_2012_a3_leftlim_tautology' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nwarning: belyi: repository '<wsl>/math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<wsl>/math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<wsl-lean-env>"
+    },
+    {
+      "file": "putnam_1967_a5_witness.lean",
+      "ok": true,
+      "rc": 0,
+      "seconds": 41.52,
+      "output": "'CounterproofPutnam.putnam_1967_a5_infinite_area_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nwarning: belyi: repository '<wsl>/math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<wsl>/math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<wsl-lean-env>"
+    },
+    {
+      "file": "putnam_2012_b5_witness.lean",
+      "ok": true,
+      "rc": 0,
+      "seconds": 10.59,
+      "output": "'CounterproofPutnam.putnam_2012_b5_unattained_sup' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nwarning: belyi: repository '<wsl>/math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<wsl>/math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<wsl-lean-env>"
+    }
+  ]
+}

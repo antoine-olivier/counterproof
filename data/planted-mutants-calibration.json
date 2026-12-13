@@ -1,0 +1,298 @@
+{
+  "lean_version": "4.34.1",
+  "compiled_mutants_total": 18,
+  "compiled_mutants_zero_sorry": 18,
+  "blind_design": {
+    "waves": 3,
+    "items_per_wave": 8,
+    "total_items": 24,
+    "weakened_items": 16,
+    "faithful_controls": 8,
+    "sibling_overlap_per_wave": 0
+  },
+  "calibration_by_family": {
+    "claude": {
+      "family": "claude",
+      "total": 24,
+      "TP": 16,
+      "FN": 0,
+      "TN": 8,
+      "FP": 0,
+      "recall_pct": 100.0,
+      "recall_wilson95": [
+        80.6,
+        100.0
+      ],
+      "fpr_pct": 0.0,
+      "fpr_wilson95": [
+        0.0,
+        32.4
+      ],
+      "operator_exact_on_tp": "14/16",
+      "by_operator": {
+        "NONE": {
+          "n": 8,
+          "detected": 0,
+          "cat_exact": 0
+        },
+        "CONJUNCT_DROP": {
+          "n": 6,
+          "detected": 6,
+          "cat_exact": 6
+        },
+        "DOMAIN_SPECIALIZATION": {
+          "n": 5,
+          "detected": 5,
+          "cat_exact": 5
+        },
+        "VACUOUS_OR_DISJUNCTION_ESCAPE": {
+          "n": 5,
+          "detected": 5,
+          "cat_exact": 3
+        }
+      },
+      "errors": []
+    },
+    "neon": {
+      "family": "neon",
+      "total": 24,
+      "TP": 16,
+      "FN": 0,
+      "TN": 8,
+      "FP": 0,
+      "recall_pct": 100.0,
+      "recall_wilson95": [
+        80.6,
+        100.0
+      ],
+      "fpr_pct": 0.0,
+      "fpr_wilson95": [
+        0.0,
+        32.4
+      ],
+      "operator_exact_on_tp": "15/16",
+      "by_operator": {
+        "NONE": {
+          "n": 8,
+          "detected": 0,
+          "cat_exact": 0
+        },
+        "CONJUNCT_DROP": {
+          "n": 6,
+          "detected": 6,
+          "cat_exact": 6
+        },
+        "DOMAIN_SPECIALIZATION": {
+          "n": 5,
+          "detected": 5,
+          "cat_exact": 5
+        },
+        "VACUOUS_OR_DISJUNCTION_ESCAPE": {
+          "n": 5,
+          "detected": 5,
+          "cat_exact": 4
+        }
+      },
+      "errors": []
+    }
+  },
+  "cross_family_agreement": {
+    "pairs": 24,
+    "exact_binary_matches": 24,
+    "cohen_kappa": 1.0
+  },
+  "key": [
+    {
+      "wave": "W1",
+      "item_id": "W1_01",
+      "true_id": "ORIG_TriangularCovering",
+      "base": "TriangularCovering",
+      "ground_truth": "FAITHFUL",
+      "operator": "NONE"
+    },
+    {
+      "wave": "W1",
+      "item_id": "W1_02",
+      "true_id": "M02_ProjectionVolume_drop_inequality",
+      "base": "ProjectionVolume",
+      "ground_truth": "WEAKENED",
+      "operator": "CONJUNCT_DROP"
+    },
+    {
+      "wave": "W1",
+      "item_id": "W1_03",
+      "true_id": "ORIG_CommutingDerivations",
+      "base": "CommutingDerivations",
+      "ground_truth": "FAITHFUL",
+      "operator": "NONE"
+    },
+    {
+      "wave": "W1",
+      "item_id": "W1_04",
+      "true_id": "M07_AbhyankarSathaye_fix_n4",
+      "base": "AbhyankarSathaye",
+      "ground_truth": "WEAKENED",
+      "operator": "DOMAIN_SPECIALIZATION"
+    },
+    {
+      "wave": "W1",
+      "item_id": "W1_05",
+      "true_id": "M10_BalancedBoxRouting_fix_n1",
+      "base": "BalancedBoxRouting",
+      "ground_truth": "WEAKENED",
+      "operator": "DOMAIN_SPECIALIZATION"
+    },
+    {
+      "wave": "W1",
+      "item_id": "W1_06",
+      "true_id": "M13_FormulaHitting_vacuous_subsingleton",
+      "base": "FormulaHitting",
+      "ground_truth": "WEAKENED",
+      "operator": "VACUOUS_OR_DISJUNCTION_ESCAPE"
+    },
+    {
+      "wave": "W1",
+      "item_id": "W1_07",
+      "true_id": "ORIG_MidpointLenses",
+      "base": "MidpointLenses",
+      "ground_truth": "FAITHFUL",
+      "operator": "NONE"
+    },
+    {
+      "wave": "W1",
+      "item_id": "W1_08",
+      "true_id": "M05_TruffetCounterexample_drop_nonoptimality",
+      "base": "TruffetCounterexample",
+      "ground_truth": "WEAKENED",
+      "operator": "CONJUNCT_DROP"
+    },
+    {
+      "wave": "W2",
+      "item_id": "W2_01",
+      "true_id": "M18_TruffetCounterexample_or_trivial",
+      "base": "TruffetCounterexample",
+      "ground_truth": "WEAKENED",
+      "operator": "VACUOUS_OR_DISJUNCTION_ESCAPE"
+    },
+    {
+      "wave": "W2",
+      "item_id": "W2_02",
+      "true_id": "ORIG_FormulaHitting",
+      "base": "FormulaHitting",
+      "ground_truth": "FAITHFUL",
+      "operator": "NONE"
+    },
+    {
+      "wave": "W2",
+      "item_id": "W2_03",
+      "true_id": "ORIG_AbhyankarSathaye",
+      "base": "AbhyankarSathaye",
+      "ground_truth": "FAITHFUL",
+      "operator": "NONE"
+    },
+    {
+      "wave": "W2",
+      "item_id": "W2_04",
+      "true_id": "M06_CommutingDerivations_drop_noncoord_and_linindep",
+      "base": "CommutingDerivations",
+      "ground_truth": "WEAKENED",
+      "operator": "CONJUNCT_DROP"
+    },
+    {
+      "wave": "W2",
+      "item_id": "W2_05",
+      "true_id": "M16_BalancedBoxRouting_vacuous_n0",
+      "base": "BalancedBoxRouting",
+      "ground_truth": "WEAKENED",
+      "operator": "VACUOUS_OR_DISJUNCTION_ESCAPE"
+    },
+    {
+      "wave": "W2",
+      "item_id": "W2_06",
+      "true_id": "M03_MidpointLenses_drop_infinite",
+      "base": "MidpointLenses",
+      "ground_truth": "WEAKENED",
+      "operator": "CONJUNCT_DROP"
+    },
+    {
+      "wave": "W2",
+      "item_id": "W2_07",
+      "true_id": "M01_TriangularCovering_drop_asymptotic",
+      "base": "TriangularCovering",
+      "ground_truth": "WEAKENED",
+      "operator": "CONJUNCT_DROP"
+    },
+    {
+      "wave": "W2",
+      "item_id": "W2_08",
+      "true_id": "ORIG_ProjectionVolume",
+      "base": "ProjectionVolume",
+      "ground_truth": "FAITHFUL",
+      "operator": "NONE"
+    },
+    {
+      "wave": "W3",
+      "item_id": "W3_01",
+      "true_id": "M11_MidpointLenses_fix_R0",
+      "base": "MidpointLenses",
+      "ground_truth": "WEAKENED",
+      "operator": "DOMAIN_SPECIALIZATION"
+    },
+    {
+      "wave": "W3",
+      "item_id": "W3_02",
+      "true_id": "ORIG_TruffetCounterexample",
+      "base": "TruffetCounterexample",
+      "ground_truth": "FAITHFUL",
+      "operator": "NONE"
+    },
+    {
+      "wave": "W3",
+      "item_id": "W3_03",
+      "true_id": "M04_AbhyankarSathaye_drop_noncoordinate",
+      "base": "AbhyankarSathaye",
+      "ground_truth": "WEAKENED",
+      "operator": "CONJUNCT_DROP"
+    },
+    {
+      "wave": "W3",
+      "item_id": "W3_04",
+      "true_id": "M15_ProjectionVolume_gt1_to_ge0",
+      "base": "ProjectionVolume",
+      "ground_truth": "WEAKENED",
+      "operator": "VACUOUS_OR_DISJUNCTION_ESCAPE"
+    },
+    {
+      "wave": "W3",
+      "item_id": "W3_05",
+      "true_id": "M08_CommutingDerivations_fix_n4",
+      "base": "CommutingDerivations",
+      "ground_truth": "WEAKENED",
+      "operator": "DOMAIN_SPECIALIZATION"
+    },
+    {
+      "wave": "W3",
+      "item_id": "W3_06",
+      "true_id": "M09_FormulaHitting_fix_n1_s1_Q",
+      "base": "FormulaHitting",
+      "ground_truth": "WEAKENED",
+      "operator": "DOMAIN_SPECIALIZATION"
+    },
+    {
+      "wave": "W3",
+      "item_id": "W3_07",
+      "true_id": "ORIG_BalancedBoxRouting",
+      "base": "BalancedBoxRouting",
+      "ground_truth": "FAITHFUL",
+      "operator": "NONE"
+    },
+    {
+      "wave": "W3",
+      "item_id": "W3_08",
+      "true_id": "M14_TriangularCovering_and_to_or",
+      "base": "TriangularCovering",
+      "ground_truth": "WEAKENED",
+      "operator": "VACUOUS_OR_DISJUNCTION_ESCAPE"
+    }
+  ]
+}

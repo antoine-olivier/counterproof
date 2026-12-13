@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formal-spec-integrity"
+version = "0.1.0"
+description = "Balanced Lean 4 formal specification integrity benchmark (52 samples across openai/math, sunblaze-ucb/verina, trishullab/PutnamBench, and AxiomMath/IMO2026) for Inspect AI."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Antoine Olivier" }]
+requires-python = ">=3.11"
+dependencies = [
+    "inspect_ai>=0.3.262",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-inspect-evals",
+]
+
+[project.urls]
+Homepage = "https://antoine-olivier.com"
+Repository = "https://github.com/antoine-olivier/counterproof"
+
+[project.entry-points.inspect_ai]
+formal_spec_integrity = "formal_spec_integrity"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["formal_spec_integrity*"]
+
+[tool.setuptools.package-data]
+formal_spec_integrity = ["eval.yaml", "data/*.jsonl", "data/*.sha256"]
+
+[tool.inspect-evals-lint]
+preset = "single-eval"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

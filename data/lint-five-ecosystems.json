@@ -1,0 +1,57 @@
+{
+  "tool": "counterproof-lint 0.1.0",
+  "ecosystems": {
+    "openai/math@0a7d702 (ComparatorChallenges)": {
+      "lean_files": 715,
+      "lines": 149413,
+      "configs": 456,
+      "seconds": 10.0,
+      "CP001_TRUE": 2,
+      "CP001_FALSE": 444,
+      "CP001_ABSENT": 10,
+      "CP002_challenges": 631,
+      "CP002_OAI_LowSpace_csimp": 3,
+      "CP002_OAI_real_admit": 0,
+      "CP003_circular_imports": 4,
+      "CP004_unused_defs": 201,
+      "notable_new_cp004_hits": [
+        "CylinderCovering.lean:347 RegularTriangularCounterexampleStatement (dropped from fourPaperMain)",
+        "GaussianFiniteEntropy.lean:95 MainStatement (unused)",
+        "KMedianThreshold.lean:51 Correct (unused)",
+        "IndividualStrongInfiniteness.lean:26 UnrestrictedDiagonalization (unused)",
+        "IrrationalRotation.lean:685 TriangularLawProperties (unused)"
+      ]
+    },
+    "sunblaze-ucb/verina@66b3ce5": {
+      "lean_files": 189,
+      "seconds": 1.27,
+      "CP002": {
+        "sorry": 144,
+        "axiom": 16
+      },
+      "note": "16 custom Float axioms across verina_basic_25 and verina_basic_63; 144 sorry placeholders."
+    },
+    "sunblaze-ucb/vero@0a7325d": {
+      "lean_files": 640,
+      "lines": 66818,
+      "CP002_total": 104,
+      "note": "84 axioms + 21 opaques across 43 benchmarks; 215/2956 specs ignore `_impl`."
+    },
+    "AxiomMath/IMO2026@c5a6a08": {
+      "lean_files": 12,
+      "seconds": 0.58,
+      "CP002": {
+        "sorry": 15
+      },
+      "note": "15 sorry in problem.lean placeholders; 0 trust escapes in Q1..Q6/solution.lean."
+    },
+    "trishullab/PutnamBench@5fb50bb": {
+      "lean_files": 672,
+      "seconds": 1.16,
+      "CP002": {
+        "sorry": 1018
+      },
+      "note": "1018 sorry placeholders (672 theorem bodies + 346 solution abbrevs); 0 axioms/unsafe/native_decide."
+    }
+  }
+}
