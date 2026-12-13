@@ -9,7 +9,7 @@ description = "Balanced Lean 4 formal specification integrity benchmark (52 samp
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Antoine Olivier" }]
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "inspect_ai>=0.3.262",
 ]
