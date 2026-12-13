@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Counterproof v3.0 — Figure 4: Multi-Ecosystem Audit, Dual-Kernel Negative Control (C2-04),
+Counterproof v1.0.0 — Figure 4: Multi-Ecosystem Audit, Dual-Kernel Negative Control (C2-04),
 and Kernel-Calibrated Blind Auditor Sensitivity (C2-05).
 
 All font sizes >= 9.0 pt; 300 DPI; zero network access.
@@ -39,14 +39,14 @@ ax_a = fig.add_subplot(gs[:, 0])
 ax_a.set_xlim(0, 10)
 ax_a.set_ylim(0, 7.6)
 ax_a.axis("off")
-ax_a.set_title("A. Multi-Ecosystem Audit Across 7 Public 2026 Formal Repositories", loc="left", fontweight="bold", pad=10, color="#0f172a")
+ax_a.set_title("A. Multi-Ecosystem Audit Across 8 Public 2026 Formal Repositories (7 Units)", loc="left", fontweight="bold", pad=10, color="#0f172a")
 
 rows = [
-    ("google-deepmind/formal-papers-2026", "4,829 papers · 168 offline witnesses", "105/148 errata + 4/40 missed in Verified", "#1d4ed8"),
-    ("openai/math (0a7d702)", "38.07M LOC · 456/456 audited", "39/39 NanoDa PASS · 7 HIGH + 5 new CP004", "#0f766e"),
-    ("sunblaze-ucb/verina (66b3ce5)", "189 Lean 4 code-verif specs", "5 unpatched bugs + 1 precond (7/7 kernel)", "#b91c1c"),
-    ("trishullab/PutnamBench (5fb50bb)", "672 Lean 4 math problems", "4 unfiled bugs certified (4/4 kernel)", "#c2410c"),
-    ("AxiomMath/IMO2026 (c5a6a08)", "6 problems · Lean v4.31.0", "4/6 faithful · Q3 Phase-2 gap · cached API", "#7c3aed"),
+    ("google-deepmind/formal-papers-2026", "4,829 papers · 168 offline witnesses", "71 major · 62 minor · 0 false refutes · 4/40 missed", "#1d4ed8"),
+    ("openai/math (0a7d702)", "38.07M LOC · 456/456 audited", "39/41 NanoDa PASS · 99/456 non-faithful · 5 CP004", "#0f766e"),
+    ("sunblaze-ucb/verina (66b3ce5)", "189 Lean 4 code-verif specs", "5 postcond + 1 precond bugs (7/7 Lean kernel)", "#b91c1c"),
+    ("trishullab/PutnamBench (5fb50bb)", "672 Lean 4 math problems", "4 newly filed bugs certified (4/4 Lean kernel)", "#c2410c"),
+    ("AxiomMath/IMO2026 (c5a6a08)", "6 problems · Lean v4.31.0", "4+1 faithful · Q3 disclosed shortcut · cached API", "#7c3aed"),
     ("sunblaze-ucb/vero (0a7325d)", "43 repos · 2,956 specs", "84 axioms · 21 opaques · 215 _impl-free", "#475569"),
     ("formal-conjectures + erdosproblems", "8,353 git commits (C1-05)", "21 status reversions · 90 cross-ref edits", "#0369a1"),
 ]
@@ -142,7 +142,7 @@ ax_c.spines["right"].set_visible(False)
 ax_c.grid(axis="y", linestyle="--", alpha=0.35)
 ax_c.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=9.0)
 
-fig.suptitle("Counterproof v3.0 — Multi-Ecosystem Audit, External Kernel Negative Control, and Blind Calibration",
+fig.suptitle("Counterproof v1.0.0 — Multi-Ecosystem Audit, External Kernel Negative Control, and Blind Calibration",
              fontsize=12.2, fontweight="bold", color="#0f172a", y=0.98)
 
 fig.subplots_adjust(left=0.025, right=0.98, top=0.88, bottom=0.08)

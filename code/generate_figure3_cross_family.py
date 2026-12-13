@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Generate Figure 3 (v2.0): Cross-Family Blind Agreement & Calibration Matrix
+Generate Figure 3 (v1.0.0): Cross-Family Blind Agreement & Calibration Matrix
   Panel A: Blind Cross-Family Agreement (Gemini 4 Neon vs Blind Anthropic Claude) across ALL Cohorts
-           (DeepMind 80 unique pairs across 6 strata + pilot; OpenAI 77 unique pairs incl. mixed calibration)
+           (DeepMind 80 unique pairs across 6 strata + pilot; OpenAI 76 unique pairs incl. mixed calibration)
   Panel B: Confusion & Calibration Summary (DeepMind 80-pair matrix + OpenAI Wave-2 Shuffled 30-Challenge
            Blind Sensitivity/Specificity Calibration, or Top-20 + Heavy-15 if Wave-2 not yet present)
 

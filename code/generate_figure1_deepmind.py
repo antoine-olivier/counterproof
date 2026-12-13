@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate Figure 1 (v2.0): Corpus 1 (DeepMind formal-papers-2026@704d409)
+Generate Figure 1 (v1.0.0): Corpus 1 (DeepMind formal-papers-2026@704d409)
   Panel A: 100% Audit of 6 Complete arXiv Strict-Refute Strata (N = 148, 0 False Refutations)
   Panel B: Blind False-Negative Audit of Unflagged `Verified` Papers (N = 40, Claude Opus 5.5 + Lean Check)
 

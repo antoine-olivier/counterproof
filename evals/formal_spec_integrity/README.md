@@ -64,6 +64,17 @@ Scoring is purely deterministic (`spec_integrity_scorer`) with zero sandbox exec
   - `false_positive_rate`: Error / false-alarm rate (`1 - specificity`) on `FAITHFUL` samples (`NaN` if absent).
   - `balanced_accuracy`: Macro-average `0.5 * (defect_recall + (1 - false_positive_rate))` (`NaN` if either class is absent).
 
+## Local Open-Weight Baselines
+
+Two locally hosted open-weight models (`llama-server`, `Q4_K_M`, RTX 3070, `temperature=0`, `max_tokens=2048`, `reasoning_effort=none`) were evaluated across all 52 samples to verify end-to-end executability and establish non-saturated baselines:
+
+| Model (`Q4_K_M`) | Defective (`TP/FN/U_D`) | Faithful (`TN/FP/U_F`) | Full Acc. | Parsed Acc. | Parsed Lit. FPR | Faithful Fail | Per-Source Acc. (`OAI / Ver / PB / IMO`) |
+| --- | :---: | :---: | ---: | ---: | ---: | ---: | --- |
+| `gemma4:E4B` | `23 / 3 / 0` | `12 / 14 / 0` | 67.3% | 67.3% (52/52) | 53.8% (14/26) | 53.8% (14/26) | `21/24` · `6/14` · `4/8` · `4/6` |
+| `qwen3.5:9B` | `17 / 5 / 4` | `10 / 8 / 8` | 51.9% | 67.5% (27/40) | 44.4% (8/18) | 61.5% (16/26) | `19/24` · `4/14` · `2/8` · `2/6` |
+
+Because the classes are balanced (`26` / `26`), `Full Acc.` equals `balanced_accuracy`. Under Inspect AI's full-set punitive convention, unparsed truncations (`12 / 52` for `qwen3.5:9B` at `max_tokens=2048`) count as `INCORRECT`; separating parsed literal FPR (`FP / (TN + FP)`) from faithful-class failure (`(FP + U_F) / 26`, full-set literal FPR `8/26 = 30.8%` for Qwen) shows that both models match at ~67% accuracy on parsed outputs while exhibiting elevated literal false-alarm rates (`44%`–`54%`).
+
 ## Verification
 
 ```bash
@@ -73,4 +84,4 @@ uvx inspect-evals-lint --preset single-eval --all
 
 ## Author and License
 
-Maintained by Antoine Olivier (Independent Researcher, <https://antoine-olivier.com>). Released under the MIT License.
+Maintained by Antoine Olivier (Independent Researcher, <https://antoine-olivier.com>, `antoineolivier@keplercircle.org`). Released under the MIT License.

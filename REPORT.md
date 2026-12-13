@@ -1,37 +1,37 @@
-# Counterproof: Auditing the Verification Gap in Formal AI
+# Counterproof: Auditing the Verification Gap Across Eight Formal AI Repositories
 
-We audited seven public collections of machine-checked mathematics and verified code, built a reusable proof linter, and packaged an Inspect evaluation suite. Proof kernels stayed sound across every built check, yet weakened statements, missing postconditions, and loose verifier settings created real defects across multiple repositories. Passing a proof checker proves internal logic, not faithful match to the intended problem.
+We audited eight public collections of machine-checked mathematics and verified code, built a reusable proof linter, and packaged an Inspect evaluation suite. Proof kernels stayed sound across every built check, yet weakened statements, missing postconditions, and loose verifier settings created real defects across multiple repositories. Passing a proof checker proves internal logic, not faithful match to the intended problem.
 
 ## Key Findings at Exact Scale
 
-This v3.0.0 release extends our audit across seven repositories. It adds a zero-dependency linter with SARIF alert output, kernel negative controls, mutant calibration, and a 52-sample Inspect AI evaluation suite. Mechanical checks stay separate from semantic audits.
+This v1.0.0 release audits eight Lean 4 repositories across seven units. It ships a zero-dependency linter, kernel negative controls, mutant calibration, and a 52-sample Inspect suite with two local baselines. Mechanical checks stay separate from semantic audits.
 
 ### 1. DeepMind `formal-papers-2026`
 
-- **Six complete fields:** Across 4829 indexed papers, 570 carry strict refutation keywords, with 148 across six complete fields.
+- **Six selected fields:** Across 4829 indexed papers, 570 carry refutation keywords, with 148 across six selected fields.
 - **Zero false flags:** Ten of 148 flags are scraper errors. Among 138 real flags, 71 are major, 62 minor, 5 drifts, and 0 false refutations.
-- **Blind agreement:** Across 80 papers, blind Claude matched Gemini 4 Neon on 72 verdicts, giving 90.0 percent agreement and kappa 0.814.
-- **Unflagged audit:** Blind Opus 5.5 audited 40 unflagged papers against Lean, a formal proof checker. Thirty-four are faithful, 4 hide missed errata including `2607.11781`, and 2 carry README errors.
+- **Blind agreement:** Across 80 papers, blind Claude matched Neon on 72 verdicts, giving 90.0 percent agreement and kappa 0.814.
+- **Unflagged audit:** Blind Opus audited 40 unflagged papers against Lean, a proof checker. Thirty-four are faithful, 4 hide missed errata including `2607.11781`, and 2 carry README errors.
 
 ### 2. OpenAI `openai/math`
 
-- **Spotless proof base:** Scans of 211,642 Lean files totaling 38069145 lines found 0 real `admit`, `sorry`, custom axioms, `unsafe`, or `native_decide`, and 3 compiler rewrites.
-- **Live dual-kernel replay:** Exactly 454 of 456 configs disable NanoDa, an independent Rust proof checker. Replaying 41 challenges passed all 39 built proofs up to 199,697 lines, yet 19 of 35 small-to-medium proofs weaken claims.
-- **All 456 challenges audited:** Revised counts hold 357 faithful, 93 strength drops, 5 vacuity gaps, 1 metatheoretic bypass, and 0 loopholes. On 30 shuffled blind items, Opus 5.5 scored 29 of 30 with kappa 0.935.
+- **Spotless proof base:** Scans of 211,642 Lean files totaling 38069145 lines found 0 real `admit`, `sorry`, custom axioms, `unsafe`, or `native_decide` in `OAI/`. One dead `sorry` sits in a template alongside 3 compiler rewrites.
+- **Live dual-kernel replay:** Exactly 454 of 456 configs disable NanoDa, an independent Rust checker. Replaying 41 attempted targets passed all 39 built proofs up to 199,697 lines, yet 19 of 35 small proofs weaken claims.
+- **All 456 challenges audited:** Revised counts hold 357 faithful, 94 strength drops, 4 vacuity gaps, 1 metatheoretic bypass, and 0 loopholes. Blind Opus matched 62 of 76 verdicts at kappa 0.697, and 29 of 30 shuffled items at kappa 0.935.
 
-### 3. Five Additional Ecosystems, Linter, Calibration, and Eval
+### 3. Six Additional Repositories, Linter, Calibration, and Eval
 
-- **UC Berkeley `verina` and `vero`:** Across 189 `verina` tasks, 0 remain unsatisfiable, yet 5 postconditions accept wrong outputs and 1 precondition fails its contract. All 7 pure-kernel Lean 4.34.1 witnesses pass. Across 43 `vero` benchmarks, scans count 84 axioms, 21 opaques, and 215 unused-implementation specs.
-- **PutnamBench, IMO 2026, and git registries:** Across 672 `PutnamBench` files, 4 unfiled defects carry pure-kernel Lean proofs. In `AxiomMath/IMO2026`, Q3 uses a greedy shortcut and `verify.py` queries cached cloud verdicts. Across 8,353 registry commits, 192 flips move open to solved with 21 reversions.
-- **Tooling, calibration, and eval:** `counterproof_lint.py` matches OpenAI counters in 10.0 seconds and caught 5 unused statements. `nanoda_bin 0.4.19` rejected 55 of 55 hostile mutants and accepted 15 of 15 neutral renames. On 18 compiled mutants, blind Claude and Neon hit 16 of 16 recall and 0 of 8 false positives. `evals/formal_spec_integrity` passes 19 of 19 pytest and 24 of 24 official linter checks.
+- **UC Berkeley `verina` and `vero`:** Across 189 `verina` tasks, 0 match unsatisfiable patterns, yet 5 postconditions and 1 precondition fail, filed as `verina#29`. Seven Lean 4.34.1 witnesses pass. Across 43 `vero` benchmarks, scans count 84 axioms, 21 opaques, and 215 unused-implementation specs.
+- **PutnamBench, IMO 2026, and registries:** Across 672 `PutnamBench` files, 4 newly filed defects in `PutnamBench#378` carry Lean proofs. In `AxiomMath/IMO2026`, filed as `IMO2026#3`, Q3 uses a disclosed shortcut and `verify.py` defaults to cached remote checks. Across 8,353 commits, 192 flips move open to solved with 21 reversions.
+- **Tooling, calibration, and eval:** `counterproof_lint.py` matches OpenAI counters in 10.0 seconds and flags 5 unused statements. Checker `nanoda_bin 0.4.19` rejected 55 hostile mutants and accepted 15 neutral renames. Blind auditors hit 16 of 16 recall on 18 mutants. Package `evals/formal_spec_integrity` passes 19 pytest and 24 linter checks; baselines score 67.3 percent for `gemma4:E4B` and 67.5 percent parsed for `qwen3.5:9B`.
 
 ## Full Evidence, Figures, and Verification Details
 
 ### Visual Summary of Measured Results
 
-![Multi-ecosystem audit across 7 repositories, NanoDa negative control, and blind kernel calibration](figures/fig4_multi_ecosystem.png)
+![Multi-ecosystem audit across 8 repositories (7 units), NanoDa negative control, and blind kernel calibration](figures/fig4_multi_ecosystem.png)
 
-![DeepMind six complete strata and blind Verified false-negative audit](figures/fig1_deepmind_6strata_and_verified.png)
+![DeepMind six selected strata and blind Verified false-negative audit](figures/fig1_deepmind_6strata_and_verified.png)
 
 ![OpenAI 211k-file scan, 456-challenge fidelity audit, and live NanoDa replay](figures/fig2_openai_456_and_nanoda.png)
 
@@ -41,7 +41,7 @@ This v3.0.0 release extends our audit across seven repositories. It adds a zero-
 
 ### Pillar A: Real Lean 4.34.1 + Rust NanoDa 0.4.19 Replay and 38.07M-LOC Scan
 
-In v1.0.0, OpenAI proof modules were not compiled locally and static scans covered only top-level files. In v2.0.0, we cloned `openai/math` at commit `0a7d702ba75db81ba09de7600adeefcd637588c1` into a local Linux Lean 4.34.1 environment. That environment provides prebuilt Mathlib caches, `comparator`, `lean4export`, and `nanoda_bin 0.4.19`.
+To move beyond top-level static scans, we cloned `openai/math` at commit `0a7d702ba75db81ba09de7600adeefcd637588c1` into a local Linux Lean 4.34.1 environment. That environment provides prebuilt Mathlib caches, `comparator`, `lean4export 3.1.0`, and `nanoda_bin 0.4.19`.
 
 #### A.1 Exhaustive 211,642-File Transitive Proof-Graph Scan
 
@@ -72,11 +72,11 @@ Across the four December-12 flagships rated `FAITHFUL_STATEMENT`, dual-kernel re
 
 | December-12 target and original flag | Transitive LOC | Live kernel replay | Certified theorems and faithful scope |
 |---|---:|---|---|
-| `F382-2` `Price.Global`, shared core | 70,780 | `leanchecker --fresh` `PASS` in 678.59 s | Shared Adelic Comparison core `ColdPrice.exists_pf`, `localProductFormula`, and `exists_reduction`; standard axioms only. |
-| `ClassicalABC`, `false` | 105,006 | `NanoDa 0.4.19` `PASS` in 306.21 s | 3 faithful theorems: `abc`, `lt_constant_mul`, and `quality`; `507` transitive `OAI` modules. |
-| `EffectiveABC`, `false` | 117,889 | `NanoDa 0.4.19` `PASS` in 386.85 s | 6 faithful theorems: `log_radical_bound`, `explicit_abc_bound`, `strict_cutoff`, `optimal_multiplier`, `primrec_maximizers`, `primrec_optimum`. |
-| `HeckeArtin`, `false` | 199,430 | `NanoDa 0.4.19` `PASS` in 626.83 s | 2 faithful theorems: `exists_heckeLFunction` and `exists_artinLFunction`; `1,075` canonical `OAI` modules. |
-| `ExtendedRiemannHypothesis`, `false` | 199,697 | `NanoDa 0.4.19` `PASS` in 680.74 s | 3 faithful theorems: `riemannHypothesis`, `generalized_riemann_hypothesis`, and `extended_riemann_hypothesis`; `1,076` canonical `OAI` modules. |
+| `F382-2` `Price.Global`, shared core | 70,780 | Lean-only `leanchecker --fresh` `PASS` in 678.59 s | Shared Adelic Comparison Theorem A.1 core `ColdPrice.exists_pf`, `localProductFormula`, and `exists_reduction`; standard axioms only. |
+| `ClassicalABC`, `false` | 105,006 | `NanoDa 0.4.19` `PASS` in 306.21 s | 3 formalized ABC targets: `abc`, `lt_constant_mul`, and `quality`; `507` transitive `OAI` modules. |
+| `EffectiveABC`, `false` | 117,889 | `NanoDa 0.4.19` `PASS` in 386.85 s | 6 formalized effective-ABC targets: `log_radical_bound`, `explicit_abc_bound`, `strict_cutoff`, `optimal_multiplier`, `primrec_maximizers`, `primrec_optimum`. |
+| `HeckeArtin`, `false` | 199,430 | `NanoDa 0.4.19` `PASS` in 626.83 s | 2 formalized Hecke/Artin L-function targets: `exists_heckeLFunction` and `exists_artinLFunction`; `1,075` canonical `OAI` modules. |
+| `ExtendedRiemannHypothesis`, `false` | 199,697 | `NanoDa 0.4.19` `PASS` in 680.74 s | 3 formalized RH, GRH, and ERH targets inside `openai/math`'s conditional framework (`1,076` canonical `OAI` modules; not unconditional human-refereed classical proofs). |
 
 Canonical line counts above match the repository-wide 211k scanner in `openai-math-456-complete-audit.json` for uniform comparison. An independent `import all`-aware traversal recorded `199,373` lines across `1,079` modules for `ExtendedRiemannHypothesis`, a `0.16 percent` convention difference detailed inside `data/openai-math-dec12-flagships-nanoda-receipt.json`. Dual-kernel acceptance proves formal type-checking under standard axioms inside Lean 4.34.1 and `nanoda_bin 0.4.19`, not human mathematical refereeing of downstream claims.
 
@@ -118,7 +118,7 @@ We then fetched and read the Lean 4 source files at `704d409` for all flagged ca
 
 | arXiv ID and group | Blind Opus and Lean-source finding verified offline |
 |---|---|
-| `2607.11781`, clean | **Claim-level false negative, confirmed `HIGH` by Astra:** `WCL.tex:276-280` Eq. 12 masks after full inversion `D_k C^-1 b_k`. Exact 2x2 rational witness `C=[[3,1],[1,2]]`, `b=(1,0)` yields `x_paper = 2/5` and `J = -8/25` versus optimal `x_opt = 1/3` and `J = -1/3`, with excess `1/75` and 20 percent coordinate error. `MaskedWMMSE.lean:218-246` proves only idempotence on Eq. 12 and proves KKT optimality on `activeMaskedWMMSEUpdate` without disclosing their inequivalence. Proposition 1 for disjoint visibility regions survives. |
+| `2607.11781`, clean | **Claim-level false negative, confirmed `HIGH` by Astra:** `WCL.tex:276-280` Eq. 12 masks after full inversion `D_k C^-1 b_k`. For `M=2, K=2, mu=omega=u=1`, channels `h_0=(1,0), h_1=(1,1)`, active set `I_0={0}`, objective `J(w) = w^T C w - 2 b_0^T w` with `C=[[3,1],[1,2]]` (`det C = 5`) and `b_0=(1,0)` yields `w_p = (2/5, 0)` and `J = -8/25` versus constrained active-block KKT minimizer `w* = (1/3, 0)` and `J = -1/3`, with exact excess `1/75` and 20 percent active-coordinate error. `MaskedWMMSE.lean:218-246,275-285` proves optimality on `activeMaskedWMMSEUpdate` without disclosing its inequivalence to Eq. 12. Proposition 1 for disjoint visibility regions survives. |
 | `2603.11898`, mega-hit | **Missed erratum and boundary inconsistency:** Load-bearing Lemma 7 at `main.tex:810-815` fails on `P={1,2,3}` with `3 > 1` and closed `x=y=2` giving `2 > 1`. The README repaired it with half-open `(y, inf)` yet kept the paper unflagged. |
 | `2604.16833`, mega-hit | **Missed erratum, low:** Printed Lemma 3.1 at `GEN_CON_H.tex:586-619` gives `Y(1,0,-1/2) = 0 != 2` and `Y(2,4,-1/4) = 25/4 != 23/4`. Main Hankel bounds survive. |
 | `2602.17900`, mega-hit | **Missed erratum, low:** Under simultaneous Keccak reading, the `P1024-v2` chi layer collides `(0,0,0,0)` and `(1,0,1,0)` with image size `12/16`, contradicting permutation wording. |
@@ -135,9 +135,9 @@ We then fetched and read the Lean 4 source files at `704d409` for all flagged ca
 
 Every one of the `456` Comparator configurations was audited against `challenges/*.lean`, `mains/*.lean`, `overview.tex`, `CONTENTS.md`, and `formalization.yaml`:
 
-- **Frozen primary pass:** Across all `456` configs, primary review logged `353` `FAITHFUL_STATEMENT`, `95` `STRENGTH_DROP`, `6` `VACUITY_OR_TRUST_GAP`, and `2` `DEFINITION_LOOPHOLE`. The `95` strength drops split into `23` high, `37` medium, and `35` low severity.
-- **Post-adjudication revised ledger:** After `76` unique blind Claude pairs and live GPT-6.2 Astra source adjudication, the revised ledger holds **`357` `FAITHFUL_STATEMENT`**, **`93` `STRENGTH_DROP`**, **`5` `VACUITY_OR_TRUST_GAP`**, **`1` `METATHEORETIC_PROOF_BYPASS`**, and **`0` `DEFINITION_LOOPHOLE`**.
-- **Catalog indexing split:** Matching named targets in `formalization.yaml` gives `216` fully cataloged configs, `13` partial, and `227` uncataloged. Line `1136-1142` explicitly marks scope as `"Partial progress."`. Pre-adjudication faithful rates are `188 / 229` inside `formalization.yaml` versus `165 / 227` outside.
+- **Frozen primary pass:** Across all `456` configs, primary review logged `353` `FAITHFUL_STATEMENT`, `95` `STRENGTH_DROP`, `6` `VACUITY_OR_TRUST_GAP`, and `2` `DEFINITION_LOOPHOLE`, or `103 / 456 = 22.6 percent` non-faithful. The `95` strength drops split into `23` high, `37` medium, and `35` low severity.
+- **Exact row-level post-adjudication revised ledger:** Across `76` unique blind Claude pairs, agreement reached `62 / 76 = 81.6 percent` with `kappa = 0.697`. Live GPT-6.2 Astra adjudication reclassified five targets: `MemoryPrecision`, `DirectCrouzeix`, `UniformKServer`, and `ContinuumCoulombHardness` moved to faithful; `PartitionConsistency` moved to metatheoretic bypass. The revised ledger holds **`357` `FAITHFUL_STATEMENT`**, **`94` `STRENGTH_DROP`** — `23` high, `36` medium, `35` low — **`4` `VACUITY_OR_TRUST_GAP`**, **`1` `METATHEORETIC_PROOF_BYPASS`**, and **`0` `DEFINITION_LOOPHOLE`**, or `99 / 456` non-faithful.
+- **Catalog indexing split:** Matching named targets in `formalization.yaml` gives `216` fully cataloged configs, `13` partial — `229` total cataloged — and `227` uncataloged. Line `1136-1142` explicitly marks scope as `"Partial progress."`. Pre-adjudication non-faithful rates are `41 / 229 = 17.9 percent` inside `formalization.yaml` versus `62 / 227 = 27.3 percent` outside. Post-adjudication revised non-faithful rates are **`39 / 229 = 17.0 percent`** with `37` drops inside versus **`60 / 227 = 26.4 percent`** with `57` drops outside.
 - **Stronger uncataloged companions:** At least `9` families catalog a weaker milestone while omitting a stronger companion in `ComparatorChallenges/`. Examples include `BinaryMatching` vs `MatchingFPRAS`, `Laughlin` vs `LaughlinGap`, `SignedFiniteBand` vs `DiskMaximal`, `ThorpWeightedCompatibility` vs `ThorpRouting`, `PlanarFalconer` vs `FalconerAllDimensions`, `RadialTransition` vs `RadialDensityInterval`, `MatchingEntropy` vs `MatchingEntropyBounds`, `KaplanskyQuasitrace` vs `KaplanskyStableFiniteness`, and `InfiniteMatroid` vs `InfiniteMatroidCorollaries`.
 
 #### C.2 Blind Cross-Family Calibration Across `76` Unique OpenAI Pairs
@@ -164,15 +164,15 @@ OpenAI **GPT-6.2 Astra** inspected raw pinned files live on GitHub and arXiv. It
 
 ---
 
-### Pillar D: Multi-Ecosystem Expansion Beyond DeepMind and OpenAI — v3.0.0
+### Pillar D: Multi-Ecosystem Expansion Beyond DeepMind and OpenAI
 
-To test whether the verification gap extends beyond two flagship labs, we audited five additional public Lean 4 ecosystems. Every audit pins an exact 40-character commit, avoids open pull-request duplicates, and certifies defects under pure-kernel Lean 4.34.1.
+To test whether the verification gap extends beyond two flagship labs, we audited six additional public Lean 4 repositories across five audit units. Every audit pins a 40-character commit hash, checks open pull requests, and certifies standalone defects under pure-kernel Lean 4.34.1.
 
-#### D.1 UC Berkeley `sunblaze-ucb/verina` at `66b3ce5` and `vero` at `0a7325d`
+#### D.1 UC Berkeley `sunblaze-ucb/verina` and `sunblaze-ucb/vero`
 
-We scanned all `189` tasks in `sunblaze-ucb/verina`, comprising `108` basic and `81` advanced tasks on Lean `v4.18.0`. After the April 17 repair at `75c4669`, `0 / 189` tasks remain unsatisfiable. In particular, `verina_advanced_76`, previously refuted with `native_decide +revert`, now passes on `[4, 1, 2, 1, 4]` with `k = 2`. We verified that repair without `native_decide` in `lean_witnesses/verina/verina_advanced_76_witness.lean`.
+We scanned all `189` tasks in `sunblaze-ucb/verina` at `66b3ce5014edafb20cb26b87c681e7f31847249f`, comprising `108` basic and `81` advanced tasks on Lean `v4.18.0`. Targeted pattern scanning found `0 / 189` recurrences of the known unsatisfiable specification patterns after the April 17 repair at `75c4669`. In particular, `verina_advanced_76`, previously refuted with `native_decide +revert`, now passes on `[4, 1, 2, 1, 4]` with `k = 2`, verified without `native_decide` in `lean_witnesses/verina/verina_advanced_76_witness.lean`.
 
-However, **5 postconditions still admit provably wrong outputs** and **1 precondition contradicts its prose contract**. All `7 / 7` standalone witnesses in `lean_witnesses/verina/` pass Lean 4.34.1 pure kernel checking with `0` `native_decide` and `0` `sorry`:
+However, **5 postconditions admit provably wrong outputs** and **1 precondition contradicts its prose contract**, disclosed in `verina#29`. All `7 / 7` standalone witnesses in `lean_witnesses/verina/` cover `5` postconditions, `1` precondition, and `1` repaired `verina_advanced_76` control. Every witness passes Lean 4.34.1 pure kernel checking with `0` `native_decide` and `0` `sorry`; Rust NanoDa was not run on these standalone files:
 
 | Task and source lines | Certified counterexample: input to accepted wrong output | Root cause and axioms |
 |---|---|---|
@@ -181,31 +181,33 @@ However, **5 postconditions still admit provably wrong outputs** and **1 precond
 | `verina_advanced_10`, `task.lean:79-84` | `n = 4, primes = [2]` → `[(2, 1), (2, 1)]` | Missing `Nodup` on prime keys allows split exponents; standard axioms. |
 | `verina_advanced_47`, `task.lean:60-82` | `[(1,2),(3,4),(5,6)]` → `[(1,2),(5,2),(3,4),(5,6)]` | Missing `rs ≤ re` admits inverted pair `(5, 2)` and unsorted starts; `0` axioms. |
 | `verina_advanced_68`, `task.lean:74-144` | `"aa"` → `"a1a1"` and `"z0a2"`, expected `"a2"` | Omits consecutive distinctness and `count > 0`; trivial non-compressing stub passes every input. |
-| `verina_basic_41`, `task.lean:14-17` | `#[]` rejected by `precond := a.size > 0` | Contradicts `description.txt:2,10` requiring `true` on empty array; `[propext]`. |
+| `verina_basic_41`, `task.lean:14-17` | `#[]` rejected by `precond := a.size > 0` | Contradicts `description.txt:2,10` requiring `true` on empty array; `0` axioms. |
 
-Across `sunblaze-ucb/vero`, covering `640` Lean files, `66,818` lines, `43` benchmarks, and `2,956` frozen `spec_*` definitions, `counterproof-lint` counted `84` `axiom` and `21` `opaque` declarations. They cluster in six benchmarks: `DedekindReals` at 24, `VerifiedBitmasks` at 23, `Flocq` at 20, `piggybank` at 11 axioms and 5 opaques, `Huffman` at 6, and `verdict` at 11 opaques.
+Across `sunblaze-ucb/vero` at `0a7325df9e9e6dbc275c0ad483b3d1cbe38d9b09`, we scanned `640` Lean files, `66,818` lines, `43` benchmarks, and `2,956` frozen `spec_*` definitions. `counterproof-lint` counted `84` custom `axiom` declarations across five benchmarks: `DedekindReals` 24, `VerifiedBitmasks` 23, `Flocq` 20, `piggybank` 11, and `Huffman` 6. It also counted `21` `opaque` declarations — `verdict` 11, `piggybank` 5, and `5` in remaining benchmarks — totaling `105` declarations. Vero's grader enforces an axiom allowlist and documents its own formal audit in `arXiv:2608.13522`, so raw counts serve as an audit inventory rather than automatic violations.
 
-Exactly `215 / 2,956`, or `7.3 percent`, of `vero` specs take `_impl` without referencing `impl`. Examples include `137 / 191` lemmas in `Arithmetic` and `30 / 119` helper lemmas in `verdict`. In `benchmarks/base58/Base58/Spec/Codec.lean:149-150`, `spec_decode_int_invalid_char` strictly narrows Python `keis/base58` by rejecting trailing whitespace `'1 '`.
+Exactly `215 / 2,956`, or `7.3 percent`, of `vero` specs bind `(_impl : RepoImpl)` without referencing `impl`, which may include intentional implementation-independent lemmas. In `benchmarks/base58/Base58/Spec/Codec.lean:149-150`, `spec_decode_int_invalid_char` differs from Python `keis/base58` by rejecting trailing whitespace `'1 '`.
 
-#### D.2 `trishullab/PutnamBench` at `5fb50bb` and `AxiomMath/IMO2026` at `c5a6a08`
+#### D.2 `trishullab/PutnamBench` and `AxiomMath/IMO2026`
 
-We scanned all `672` Lean 4 files in `trishullab/PutnamBench`, omitted from the ICML 2026 Table 1 audit `Shashi456/atp-checkers`. Static checks found `0` unauthorized axioms or escapes outside `1,018` standard `sorry` placeholders. We replicated `5` defects already covered by open pull requests `#362`, `#364`, `#369`, `#370`, and `#372`. We also certified **4 unfiled defects** in `lean_witnesses/putnam/`, all `4 / 4` pure-kernel Lean 4.34.1 PASS with `0` `native_decide` and `0` `sorry`:
+We scanned all `672` Lean 4 files in `trishullab/PutnamBench` at `5fb50bbcdc24954889e571005dee91c199384360`, omitted from the ICML 2026 Table 1 audit `Shashi456/atp-checkers`. Static checks found `0` unauthorized axioms alongside `1,018` unsolved theorem and solution-stub `sorry` placeholders. We replicated `5` defects already covered by open pull requests `#362`, `#364`, `#369`, `#370`, and `#372`.
+
+We also certified **4 defects absent from open issues or pull requests on December 13**, disclosed in `PutnamBench#378`. All `4 / 4` witnesses in `lean_witnesses/putnam/` pass pure-kernel Lean 4.34.1 with `0` `native_decide` and `0` `sorry`:
 
 - **`putnam_1965_b4.lean:18`:** Setting `p := fun _ _ => 0` and `q := fun _ _ => 0` vacuously discharges the rational-recurrence conjunct via `absurd rfl hq`.
 - **`putnam_2012_a3.lean:26`:** The existential `∃ y : ℝ, leftLim ... 1 = y` is a tautology `⟨_, rfl⟩` because `Function.leftLim` is total, dropping Putnam condition iii.
 - **`putnam_2012_b5.lean:12`:** The statement uses unattained `sSup` instead of attained `max` via `IsGreatest`, certified on `-(1 / (1 + t^2))` whose supremum `0` is unattained.
 - **`putnam_1967_a5.lean:10`:** Checking `(MeasureTheory.volume R).toReal > Real.pi / 4` silently excludes `Set.univ` and every infinite-area convex region because `ENNReal.toReal ⊤ = 0`.
 
-On `AxiomMath/IMO2026`, line-by-line review against official IMO 2026 statements verified `4 / 6` faithful on `Q1`, `Q2`, `Q5`, and `Q6`. Problem `Q4` uses an exact similarity-invariant angle abstraction. Problem `Q3` applies a moderate specification shortcut at `IMO2026/Q3/problem.lean:20-27`, replacing Phase 2 turn-based claiming with hardcoded greedy `firstPlayerShare`, as acknowledged in `formalization.yaml:171-181`.
+On `AxiomMath/IMO2026` at `c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2`, disclosed in `IMO2026#3`, line-by-line review verified `4 / 6` directly faithful on `Q1`, `Q2`, `Q5`, and `Q6`. Problem `Q4` is faithful via an exact similarity-invariant angle abstraction. Problem `Q3` applies a disclosed greedy reduction at `IMO2026/Q3/problem.lean:20-27`, replacing Phase 2 turn-based claiming with hardcoded `firstPlayerShare`, as acknowledged in `formalization.yaml:171-181`.
 
-All `6` solution files contain `0` static trust escapes. However, `lean-toolchain` pins `leanprover/lean4:v4.31.0`, predating Lean FRO kernel bug-hunt fixes in `v4.33.1`. In `verify.py:8-30`, the script calls Axiom's remote Axle API with cached responses enabled, `use_def_eq=True`, `verify_negation=False`, `ignore_imports=True`, and no `enable_nanoda`. No local Comparator script or receipt is committed despite `README.md:67`.
+All `6` solution files contain `0` static trust escapes. While Axiom's documentation notes local Comparator checks and a `--no-cache` flag, `verify.py:8-30` defaults to cached remote Axle checks without `enable_nanoda`. Those defaults set `use_def_eq=True`, `verify_negation=False`, and `ignore_imports=True`, with no committed Comparator receipt. Meanwhile, `lean-toolchain` pins `leanprover/lean4:v4.31.0` from June 13, 2026, predating kernel fixes in `v4.33.1` on August 21, 2026, with no known impact on these solutions.
 
 #### D.3 Longitudinal Git Outcome-Switching Registry Audit `C1-05`
 
-We audited `8,353` commits across `google-deepmind/formal-conjectures` at `8d74a57a` with `3,927` commits and `2,236` Lean files, plus `teorth/erdosproblems` at `94ee21c8` with `4,426` commits and `1,221` problems:
+We audited `8,353` commits across `google-deepmind/formal-conjectures` at `8d74a57aadafa82413b97f04af34c2b363427eef` with `3,927` commits and `2,236` Lean files, plus `teorth/erdosproblems` at `94ee21c86da70595f52f97b8e50eab170d969d01` with `4,426` commits and `1,221` problems:
 
 - `teorth/erdosproblems` records `192` flips from `open` to solved, proved, or disproved across `176` unique problems, plus `54` open Lean targets. It logs **`21` status reversions or downgrades**, including `#488`, `#1033`, `#125`, `#987`, `#635`, and `#1147`, and `90` cross-referenced problems with both status flips and `formal-conjectures` statement edits.
-- In `formal-conjectures`, `25 / 25` inspected historical solve-plus-fix commits repaired genuine vacuous or misstated edge cases, including `#488`, `#274`, `#480`, `#694`, `#318`, `#40`, `Poincare`, and `Falconer`. Recent top-80 transitions maintained strong hygiene: `61` pure status flips, `31` pure negations, and `1` clean split keeping `erdos_857.variants.asymptotic` open.
+- In `formal-conjectures`, `25 / 25` inspected historical solve-plus-fix commits repaired genuine vacuous or misstated edge cases, including `#488`, `#274`, `#480`, `#694`, `#318`, `#40`, `Poincare`, and `Falconer`. The `80` most recent status-transition commits touched `105` Lean files in total. Those transitions split into `61` pure status flips, `31` pure negations on disproved conjectures, `1` clean split keeping `erdos_857.variants.asymptotic` open, and `12` auxiliary non-theorem edits.
 
 ---
 
@@ -215,7 +217,7 @@ We audited `8,353` commits across `google-deepmind/formal-conjectures` at `8d74a
 
 `counterproof_lint.py` uses Python 3.13 stdlib only, emits JSON and SARIF 2.1.0, and passes `12 / 12` unit tests in `code/test_counterproof_lint.py`. It implements an exact Lean 4 lexer and four deterministic rules. They cover `CP001` for `enable_nanoda`, `CP002` for 8 trust escapes, `CP003` for circular imports, and `CP004` for unused local definitions.
 
-Scanning `openai/math@0a7d702` `ComparatorChallenges/` covers `715` files, `149,413` lines, and `456` configs in `10.0 s`. It matches every published v2.0.0 counter to the exact digit: `444` false, `10` absent, `2` true, `3` `csimp` at lines `73, 69, 129`, `0` real `admit`, and `4` circular imports. Rule `CP004` also surfaced **5 newly documented unused `Prop` or statement definitions**, notably `CylinderCovering.lean:347 RegularTriangularCounterexampleStatement` omitted from `fourPaperMain` and `GaussianFiniteEntropy.lean:95 MainStatement`.
+Scanning `openai/math@0a7d702` `ComparatorChallenges/` covers `715` files, `149,413` lines, and `456` configs in `10.0 s`. It matches every published static counter to the exact digit: `444` false, `10` absent, `2` true, `3` `csimp` at lines `73, 69, 129`, `0` real `admit`, and `4` circular imports. Rule `CP004` also flagged **5 newly documented unused statement-definition leads** where nonuse serves as a review lead rather than an automatic bug: `CylinderCovering.lean:347 RegularTriangularCounterexampleStatement` omitted from `fourPaperMain`, `GaussianFiniteEntropy.lean:95 MainStatement`, `KMedianThreshold.lean:51 Correct`, `IndividualStrongInfiniteness.lean:26 UnrestrictedDiagonalization`, and `IrrationalRotation.lean:685 TriangularLawProperties`.
 
 #### E.2 External Kernel Negative Control `C2-04` on `nanoda_bin 0.4.19`
 
@@ -229,38 +231,53 @@ To confirm that our `39 / 39` `nanoda_bin 0.4.19` passes reflect real typechecki
 
 #### E.3 Kernel-Compiled Planted Mutant Calibration `C2-05` and Cold Packets `C2-01`
 
-To calibrate blind auditor recall beyond inter-family kappa under `R3`, we built **18 weakened-statement mutants** from 6 built `FAITHFUL_STATEMENT` OpenAI challenges. We used three operators: `CONJUNCT_DROP`, `DOMAIN_SPECIALIZATION`, and `VACUOUS_OR_DISJUNCTION_ESCAPE`. All **`18 / 18` compiled zero-sorry in Lean 4.34.1** under standard axioms proving `Original ⇒ Mutant`.
+To calibrate blind auditor sensitivity beyond inter-family kappa under `R3`, we built **18 weakened-statement mutants** from 6 built `FAITHFUL_STATEMENT` OpenAI parent challenges across three operators: `CONJUNCT_DROP`, `DOMAIN_SPECIALIZATION`, and `VACUOUS_OR_DISJUNCTION_ESCAPE`. All **`18 / 18` compiled zero-sorry in Lean 4.34.1** under standard axioms proving `Original ⇒ Mutant`. That implication certifies soundness of the weakening, while strict logical non-equivalence was inspected per mutant.
 
-We evaluated **3 independent, zero-sibling-overlap blind waves** totaling `24` anonymized items: `16` mutants plus `8` intact controls in `data/planted-mutants-calibration.json`:
+We evaluated **3 independent, zero-sibling-overlap blind waves** totaling `24` anonymized items — `16` mutants plus `8` intact controls, with `2` mutants reserved for wave balance — in `data/planted-mutants-calibration.json`:
 
-- **Anthropic Claude Sonnet 5.5, blind:** `16 / 16` recall at `100.0 percent`, 95% Wilson CI `[80.6%, 100.0%]`, `0 / 8` FPR `[0.0%, 32.4%]`, `14 / 16` exact operators.
-- **Gemini 4 Neon, blind:** `16 / 16` recall at `100.0 percent`, CI `[80.6%, 100.0%]`, `0 / 8` FPR `[0.0%, 32.4%]`, `15 / 16` exact operators.
-- **Cross-family agreement:** `24 / 24` with `kappa = 1.000`. Synthetic mutants are cleaner than subtle real omissions, so `16 / 16` is an upper bound on recall; `counterproof_lint.py` caught `CylinderCovering.RegularTriangularCounterexampleStatement` where LLM passes did not.
-- **Cold-replay packets in `cold_packets/`:** Four exact-arithmetic v2.0.0 defects—`2607.11781`, `2603.11898`, `2608.01870`, and `2609.00532`—live in standalone stdlib scripts of `<= 38` lines with `17`-line READMEs. Each replays via `python -I witness.py` in `< 0.06 s` with `4 / 4` SHA-256 verification.
+- **Anthropic Claude Sonnet 5.5, blind:** `16 / 16` recall at `100.0 percent`, descriptive 95% Wilson CI `[80.6%, 100.0%]` across clustered parents, `0 / 8` FPR `[0.0%, 32.4%]`, `14 / 16` exact operators.
+- **Gemini 4 Neon, blind:** `16 / 16` recall at `100.0 percent`, descriptive CI `[80.6%, 100.0%]`, `0 / 8` FPR `[0.0%, 32.4%]`, `15 / 16` exact operators.
+- **Cross-family agreement:** `24 / 24` with `kappa = 1.000`. Synthetic mutants are cleaner than subtle real omissions, so `16 / 16` is not a population recall bound; `counterproof_lint.py` caught `CylinderCovering.RegularTriangularCounterexampleStatement` where LLM passes did not.
+- **Cold-replay packets in `cold_packets/`:** Four exact-arithmetic DeepMind defects—`2607.11781`, `2603.11898`, `2608.01870`, and `2609.00532`—live in standalone stdlib scripts of `<= 38` lines with `17`-line READMEs. Each replays via `python -I witness.py` in `< 0.06 s` with `4 / 4` SHA-256 verification.
 
-#### E.4 UK AISI Inspect Evals Register Package `evals/formal_spec_integrity/`
+#### E.4 UK AISI Inspect Evals Register Package `evals/formal_spec_integrity/` and Local Baselines
 
-We packaged `formal_spec_integrity` in the official Inspect Evals `single-eval` layout with `pyproject.toml`, `src/formal_spec_integrity/`, `eval.yaml`, `README.md`, and `tests/test_formal_spec_integrity.py`. It bundles **52 balanced, pinned-commit samples**—`26 FAITHFUL` and `26 DEFECTIVE`—verified fail-closed by SHA-256 checksum. Samples span `4` Lean ecosystems: `openai/math` 24, `sunblaze-ucb/verina` 14, `trishullab/PutnamBench` 8, and `AxiomMath/IMO2026` 6.
+We packaged `formal_spec_integrity` in the official Inspect Evals `single-eval` layout with `pyproject.toml`, `src/formal_spec_integrity/`, `eval.yaml`, `README.md`, and `tests/test_formal_spec_integrity.py`. It bundles **52 balanced, pinned-commit samples** — `26 FAITHFUL` and `26 DEFECTIVE` — verified fail-closed by SHA-256 `5e246841dc2c76f8474d8bcea19a3014516244b060cc181cce7e2155afda2019`. Samples span `4` Lean ecosystems with explicit class balance: `openai/math` `24` as `16D / 8F`, `sunblaze-ucb/verina` `14` as `5D / 9F`, `trishullab/PutnamBench` `8` as `4D / 4F`, and `AxiomMath/IMO2026` `6` as `1D / 5F`.
 
-Scoring uses anchored regex verdict parsing under `IEBP015`, epoch-safe custom metrics under `IEBP014`—`accuracy`, `defect_recall`, `false_positive_rate`, `balanced_accuracy`—zero LLM judge, and zero host code execution under `IESC002`. Local verification passed **`19 / 19` pytest tests**, including E2E `mockllm/model`, and **`24 / 24` official `inspect-evals-lint` checks**.
+Scoring uses anchored regex verdict parsing under `IEBP015`, epoch-safe custom metrics under `IEBP014` — `accuracy`, `defect_recall`, `false_positive_rate`, `balanced_accuracy` — zero LLM judge, and zero host execution of model-generated code under `IESC002`. Local and Ubuntu CI runs pass **`19 / 19` pytest tests**, including E2E `mockllm/model`, and **`24 / 24` official `inspect-evals-lint` checks**.
+
+To verify executability and establish open-weight baselines, we ran all `52` samples locally via CUDA. Inference used `llama-server` with `Q4_K_M` on an RTX 3070 at `temperature=0`, `max_tokens=2048`, and `reasoning_effort=none`:
+
+| Model `Q4_K_M` | Defective `TP/FN/U_D` | Faithful `TN/FP/U_F` | Full Acc. | Parsed Acc. | Parsed Lit. FPR | Faithful Fail | Per-Source Acc. `OAI / Ver / PB / IMO` |
+|---|---|---|---:|---:|---:|---:|---|
+| `gemma4:E4B` | `23 / 3 / 0` | `12 / 14 / 0` | 67.3% | 67.3% `52/52` | 53.8% `14/26` | 53.8% `14/26` | `21/24` · `6/14` · `4/8` · `4/6` |
+| `qwen3.5:9B` | `17 / 5 / 4` | `10 / 8 / 8` | 51.9% | 67.5% `27/40` | 44.4% `8/18` | 61.5% `16/26` | `19/24` · `4/14` · `2/8` · `2/6` |
+
+Because the dataset is `26 / 26` balanced, full accuracy equals `balanced_accuracy`. We separate parsed literal FPR, defined as `FP / (TN + FP)`, from Inspect AI's punitive faithful-class failure rate `(FP + U_F) / 26`. Qwen's full-set literal FPR is `8 / 26 = 30.8 percent`. Both open-weight models match around `67 percent` accuracy on parsed outputs while showing `44`–`54 percent` parsed literal false alarms.
 
 ---
 
-### Methodological Boundaries and Open Threats — v3.0.0
+### Related Work, Methodological Boundaries, and Open Threats
 
-Five explicit boundaries govern v3.0.0:
+Recent autoformalization benchmarks evaluate semantic equivalence between informal claims and candidate formalizations. Liu and colleagues at ICLR 2025 Spotlight introduced bi-directional equivalence `BEq` and `Con-NF`, while Poiroux and colleagues at EMNLP 2025, `2025.emnlp-main.907`, proposed `BEq+` and `ProofNetVerif`. At repository scale, UC Berkeley Sunblaze Lab's `Vero`, `arXiv:2608.13522`, pairs Lean software synthesis with an axiom allowlist and formal specification audit.
 
-1. **R1 — Denominators and selected strata:** The six DeepMind strata and 40 unflagged papers are structured cohorts, not corpus-wide probability estimates. Exact denominators stay separate: `10 / 148` lexical flags, `71 / 138` major errata with drift, `71 / 133` without drift, `4 / 40` missed errata, and `0` observed false refutations.
-2. **R2 — Distinct audit dimensions:** Statement fidelity, proof foundations, author disclosure, and catalog indexing are reported separately rather than merged into one error score. Catalog omissions are never interpreted as concealment.
-3. **R3 — Calibration bounds and external closure `T3`:** Cohen's kappa measures agreement: `0.814` on DeepMind, `0.935` on OpenAI, and `1.000` on planted mutants, where `16 / 16` recall is an upper bound. External human closure `T3` stays `OPEN` until upstream pull requests for `verina`, `PutnamBench`, `IMO2026`, and the Inspect Register receive third-party rulings.
-4. **R4 — Scoped OpenAI kernel replay and sharing ceiling:** Live Lean 4.34.1 and NanoDa 0.4.19 verified `39 / 456` built OpenAI challenges up to `199,697` lines plus `F382-2 Price.Global`. Our `70 / 70` negative control backs those passes. Global transitive `OAI.*` sharing across all `456` challenges measured `53,218,983 / 37,917,704 = 1.40x`, below the `2.0x` threshold, leaving `417` challenges on static scans and statement audits.
+Counterproof complements these studies by auditing eight pinned 2026 Lean 4 repositories across seven units. It combines forced external Rust kernel replay with negative controls, standalone pure-kernel counterexamples, static linting, and an Inspect AI evaluation suite.
+
+Five explicit boundaries govern Counterproof `v1.0.0`:
+
+1. **R1 — Denominators and selected strata:** The six DeepMind strata — `148 / 570` keyword entries — and 40 unflagged papers are structured cohorts, not corpus-wide probability estimates. Exact denominators stay separate: `10 / 148` lexical flags, `71 / 138` major errata with drift, `71 / 133` without drift, `4 / 40` missed errata, and `0 / 138` observed false non-lexical refutations.
+2. **R2 — Distinct audit dimensions:** Statement fidelity, proof foundations, author disclosure, and catalog indexing are reported separately rather than merged into one score or cross-lab ranking. Catalog omissions are never interpreted as concealment.
+3. **R3 — Calibration limits and external closure `T3`:** Inter-family Cohen's kappa measures model consistency, not independent human ground truth. Measured values are `0.814` on DeepMind `N = 80`, `0.697` on full OpenAI `N = 76`, `0.935` on shuffled Wave-2 `n = 30`, and `1.000` on planted mutants `n = 24`; `16 / 16` synthetic recall is not a population recall bound. External human closure `T3` stays `OPEN` until upstream disclosures `verina#29`, `PutnamBench#378`, `IMO2026#3`, and the Inspect Register submission receive third-party rulings.
+4. **R4 — Scoped OpenAI replay:** Live Lean 4.34.1 and NanoDa 0.4.19 verified `39 / 41` attempted targets up to `199,697` lines, plus Lean-only `Price.Global`. Our `70 / 70` negative control backs those `39 / 456` passes. Global transitive `OAI.*` sharing across all `456` challenges measured `53,218,983 / 37,917,704 = 1.40x`, below `2.0x`, leaving `417` challenges on static scans and statement audits.
 5. **R5 — Version-pin drift on live benchmarks:** External benchmarks evolve continuously; `verina_advanced_76` was repaired before commit `66b3ce5`, and `PutnamBench` already carries open pull requests `#362`–`#372`. Every finding is pinned to a 40-character commit SHA and must be re-checked against upstream `HEAD`.
 
 ---
 
 ### Offline One-Command Reproduction and AI Disclosure
 
-Run the entire deterministic verification suite offline with zero network calls and zero model calls in roughly 80 seconds:
+We separate two verification layers explicitly:
+- **Offline fast replay:** Running `python reproduce.py` takes roughly `72 s` with zero network or model calls. It re-executes all `168` Python, SymPy, Z3, and mpmath witnesses, `12 / 12` linter tests, `4 / 4` cold packets, `52`-sample eval SHA-256 checks, and archived kernel receipt digests.
+- **Fresh kernel builds:** Local Linux runs verified `39 / 41` OpenAI targets under Lean 4.34.1 and `nanoda_bin 0.4.19`, with 4 flagships taking `2,000.6 s`. They also verified Lean-only `leanchecker --fresh` on `Price.Global` in `678.6 s`, `70 / 70` NanoDa controls, `18 / 18` planted mutants, and `11 / 11` `verina` and `PutnamBench` witnesses.
 
 ```bash
 python reproduce.py
@@ -273,30 +290,30 @@ python reproduce.py
 | [Offline verification runner script](reproduce.py) | Replays `168/168` witnesses, `12/12` lint tests, `4/4` cold packets, `11/11` Lean receipts, `70/70` NanoDa control, `52`-sample Inspect Eval | Emits SHA-256 `reproduce-receipt.json` |
 | [Zero-dependency Lean 4 linter](code/counterproof_lint.py) | Rules `CP001`–`CP004`, exact Lean 4 lexer, JSON and SARIF 2.1.0 output | `12/12` unit tests PASS; `10.0 s` on `openai/math` |
 | [Cold-replay exact defect packets](cold_packets/2607.11781/witness.py) | `4` standalone stdlib scripts: `2607.11781`, `2603.11898`, `2608.01870`, `2609.00532` | `python -I` `< 0.06 s`, `4/4` SHA-256 match |
-| [Pure-kernel Lean 4.34.1 witnesses](lean_witnesses/kernel_verification_receipt.json) | `7/7` `sunblaze-ucb/verina` + `4/4` unfiled `trishullab/PutnamBench` proofs | `0` `native_decide`, `0` `sorry`, standard axioms |
-| [UK AISI Inspect Eval package](evals/formal_spec_integrity/README.md) | `52` balanced samples across `4` pinned Lean 4 ecosystems | `19/19` pytest PASS; `24/24` `inspect-evals-lint` PASS |
+| [Pure-kernel Lean 4.34.1 witnesses](lean_witnesses/kernel_verification_receipt.json) | `7/7` `sunblaze-ucb/verina` + `4/4` newly filed `trishullab/PutnamBench` proofs | `0` `native_decide`, `0` `sorry`, standard axioms |
+| [UK AISI Inspect Eval package](evals/formal_spec_integrity/README.md) | `52` balanced samples across `4` pinned Lean 4 ecosystems + 2 local open-weight baselines | `19/19` pytest PASS; `24/24` `inspect-evals-lint` PASS |
 | [NanoDa 0.4.19 negative control](data/nanoda-negative-control.json) | `70` deterministic NDJSON export mutants on `TruffetCounterexample` | `55/55` hostile rejected, `15/15` neutral accepted |
 | [Planted-mutant blind calibration](data/planted-mutants-calibration.json) | `18/18` compiled Lean mutants + `3` zero-sibling blind waves, `48` verdicts | Claude & Neon `16/16` recall, `0/8` FPR, `κ = 1.0` |
-| [Multi-ecosystem v3 audits](data/verina-spec-audit.json) | `verina` 189, `IMO2026` 6, `PutnamBench` 672, `vero` 43, git registries 8,353 commits | Paired with `data/lint-five-ecosystems.json` |
-| [Multi-Ecosystem Figure 4](figures/fig4_multi_ecosystem.png) | 7-ecosystem scorecard, `70/70` NanoDa control, and blind mutant calibration at 300 DPI | Visually inspected via PNG review |
-| [DeepMind 6-strata + pilot verifiers](code/verify_mathoc_part1.py) | 12 scripts covering pilot and 6 complete arXiv strata | `160/160` deterministic witnesses `PASS` |
+| [Multi-ecosystem audits](data/verina-spec-audit.json) | `verina` 189, `IMO2026` 6, `PutnamBench` 672, `vero` 43, git registries 8,353 commits | Paired with `data/lint-five-ecosystems.json` |
+| [Multi-Ecosystem Figure 4](figures/fig4_multi_ecosystem.png) | 8-repository scorecard, `70/70` NanoDa control, and blind mutant calibration at 300 DPI | Visually inspected via PNG review |
+| [DeepMind 6-strata + pilot verifiers](code/verify_mathoc_part1.py) | 12 scripts covering pilot and 6 selected arXiv strata | `160/160` deterministic witnesses `PASS` |
 | [Verified false-negative verifiers](code/verify_verified_false_negatives.py) | All 6 `Verified` discrepancies plus 2 README-repaired `Verified` papers | `8/8` exact and symbolic witnesses `PASS` |
-| [DeepMind 6-strata unified audit](data/deepmind-6strata-plus-pilot-complete-audit.json) | `148` papers across 6 complete strata plus `7` extra pilot | `71` major, `62` minor, `5` drift, `10` FP |
+| [DeepMind 6-strata unified audit](data/deepmind-6strata-plus-pilot-complete-audit.json) | `148` papers across 6 selected strata plus `7` extra pilot | `71` major, `62` minor, `5` drift, `10` FP |
 | [DeepMind 40 blind Verified audits](data/dm-verified-clean-20-opus.json) | `20` clean and `20` megatheorem-hit unflagged papers by Opus 5.5 | `34` faithful, `4` missed, `2` README errors |
 | [OpenAI 211k-file transitive scan](data/openai-math-211k-transitive-scan.json) | `211,642` `.lean` files and `38,069,145` lines at `0a7d702` | `0` real `admit`, `sorry`, or `axiom` in `OAI/` |
 | [OpenAI 456/456 exhaustive audit](data/openai-math-456-complete-audit.json) | `456/456` ComparatorChallenges primary statement-fidelity ledger | Paired with `76` unique blind Claude pairs |
 | [Live Lean 4.34.1 and NanoDa 0.4.19 log](data/openai-math-real-nanoda-results.json) | `39/39` built `PASS` out of `41` attempted, `2` `600s` timeouts, up to `199,697` LOC | `19/35` small/med post-adj. non-faithful, `NavierStokesVelocity` sorry dead, `4/4` Dec-12 flagships passed |
-| [December-12 flagships dual-kernel receipt](data/openai-math-dec12-flagships-nanoda-receipt.json) | `4` Dec-12 flagships with `14` theorems plus `F382-2 Price.Global` `leanchecker --fresh` | All `4` originally disabled NanoDa; standard axioms only |
-| [GPT-6.2 Astra v2.0 adjudication](data/adjudication-astra-monument.json) | 4 live-source rulings, `T1`–`T4` regrade, and `R1`–`R4` boundaries | Extends v1.0 `tiebreaker-3rd-family.json` |
-| [DeepMind Figure 1](figures/fig1_deepmind_6strata_and_verified.png) | 6 complete strata and 40 blind `Verified` audits at 300 DPI | Visually inspected via PNG review |
+| [December-12 flagships dual-kernel receipt](data/openai-math-dec12-flagships-nanoda-receipt.json) | `4` Dec-12 flagships with `14` theorems plus `F382-2 Price.Global` Lean-only `leanchecker --fresh` | All `4` originally disabled NanoDa; standard axioms only |
+| [GPT-6.2 Astra adjudication](data/adjudication-astra-monument.json) | 4 live-source rulings, `T1`–`T4` regrade, and `R1`–`R4` boundaries | Extends `tiebreaker-3rd-family.json` |
+| [DeepMind Figure 1](figures/fig1_deepmind_6strata_and_verified.png) | 6 selected strata and 40 blind `Verified` audits at 300 DPI | Visually inspected via PNG review |
 | [OpenAI Figure 2](figures/fig2_openai_456_and_nanoda.png) | `38.07M`-line distribution, `456/456` split, and live NanoDa passes | Visually inspected via PNG review |
 | [Cross-Family Figure 3](figures/fig3_cross_family_audit_matrix.png) | All blind cross-family cohorts and 80-pair DeepMind matrix | Visually inspected via PNG review |
 
 #### Full AI Assistance Disclosure
 
-This independent research audit was directed by **Antoine Olivier**, Independent Researcher, ORCID `0009-0009-9710-3682`, under strict cross-family separation:
+This independent research audit was directed by **Antoine Olivier**, Independent Researcher, ORCID `0009-0009-9710-3682`, scientific contact `antoineolivier@keplercircle.org`, under strict cross-family separation:
 
 - **Gemini 4 Neon:** Built deterministic fetchers, static scanners, `counterproof_lint.py`, `evals/formal_spec_integrity/`, and all 13 offline witness scripts totaling `168` witnesses. Executed primary passes across 6 DeepMind strata, `456` OpenAI challenges, `189` Verina tasks, `672` PutnamBench files, `6` IMO 2026 problems, `8,353` commits, and `3` blind mutant waves.
 - **Anthropic Claude Opus 5.5, Sonnet 5.5, and Fable 5.2:** Executed strictly blind cross-family audits on raw arXiv LaTeX and pinned Lean snapshots. Covered `80` DeepMind pairs, `40` unflagged `Verified` papers, `76` OpenAI pairs, and `3` zero-sibling planted-mutant waves totaling `24` items.
-- **OpenAI GPT-6.2 Astra and xAI Grok-4.7 via Antinuous:** Executed two live-source third-family adjudication and hostile review rounds on `704d409`, `0a7d702`, and `mathlib4@d13f23b7`. Also ran targeted expansion scouting on `verina_basic_34`, `AxiomMath/IMO2026`, `PutnamBench`, and `vero`.
-- **Deterministic and kernel verification:** All `168` witnesses, `12/12` linter tests, `4/4` cold packets, `52`-sample eval checksums, census totals, and SHA-256 receipts replay offline via `reproduce.py`. Locally under Lean 4.34.1 and Rust `nanoda_bin 0.4.19`, we verified `39` OpenAI challenges up to `199,697` lines, `F382-2 Price.Global`, `70/70` negative-control mutants, `18/18` planted Lean mutants, and `11/11` Verina and PutnamBench witnesses.
+- **OpenAI GPT-6.2 Astra and xAI Grok-4.7 via Antinuous:** Executed live-source third-family adjudications on `704d409`, `0a7d702`, and `mathlib4@d13f23b7`. Astra also ran a blind pre-submission critique of the `v1.0.0` manuscript, while Grok-4.7 assisted with scouting on `verina`, `AxiomMath/IMO2026`, `PutnamBench`, and `vero`.
+- **Deterministic and kernel verification:** All `168` witnesses, `12/12` linter tests, `4/4` cold packets, `52`-sample eval checksums, census totals, and SHA-256 receipts replay offline via `reproduce.py`. Locally under Lean 4.34.1 and Rust `nanoda_bin 0.4.19`, we verified `39` OpenAI challenges up to `199,697` lines and Lean-only `F382-2 Price.Global`. We also checked `70/70` negative-control mutants, `18/18` planted Lean mutants, and `11/11` Verina and PutnamBench witnesses.

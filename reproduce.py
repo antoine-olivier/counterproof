@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Counterproof v3.0.0 — 1-Command Offline Reproducibility & Verification Suite.
+Counterproof v1.0.0 — 1-Command Offline Reproducibility & Verification Suite.
 
 Zero network calls. Zero LLM calls.
 Replays all 168 deterministic Python/SymPy/Z3/mpmath/NumPy witnesses (163 unique arXiv papers
@@ -9,7 +9,7 @@ audit), verifies all sealed deterministic census & static-analysis datasets (4,8
 papers / 23,173 total 2020-2026; 211,642 Lean files / 38,069,145 LOC across openai/math@0a7d702),
 verifies the exhaustive 456/456 OpenAI statement-fidelity dataset and local Lean 4.34.1 + Rust
 NanoDa 0.4.19 kernel receipts, recomputes cross-family blind inter-rater agreement (Cohen's kappa),
-and in v3.0.0 additionally verifies:
+and additionally verifies:
   - counterproof-lint stdlib CLI unit suite (12/12 PASS) and 5-ecosystem scan receipts
   - 4/4 standalone zero-dependency cold-replay exact-arithmetic packets (`python -I`, SHA-256)
   - 11/11 pure-kernel Lean 4.34.1 witnesses (7 sunblaze-ucb/verina + 4 unfiled PutnamBench)
@@ -472,7 +472,7 @@ def verify_cross_family() -> dict:
     return out
 
 
-def verify_v3_expansion() -> dict:
+def verify_multi_ecosystem_expansion() -> dict:
     # 1. counterproof-lint unit suite (12/12 PASS)
     lint_test = CODE / "test_counterproof_lint.py"
     t0 = time.perf_counter()
@@ -586,7 +586,7 @@ def verify_v3_expansion() -> dict:
 
 def main() -> int:
     t_start = time.perf_counter()
-    print("=== COUNTERPROOF v3.0.0 OFFLINE REPRODUCIBILITY SUITE ===")
+    print("=== COUNTERPROOF v1.0.0 OFFLINE REPRODUCIBILITY SUITE ===")
 
     witness_specs = [
         ("verify_pilot_12.py", 12),
@@ -610,7 +610,7 @@ def main() -> int:
     dm_corpus = verify_deepmind_corpus()
     oai_corpus = verify_openai_corpus()
     cross = verify_cross_family()
-    v3_exp = verify_v3_expansion()
+    multi_exp = verify_multi_ecosystem_expansion()
 
     figures = {}
     for png in sorted(MEDIA.glob("fig*.png")):
@@ -618,7 +618,7 @@ def main() -> int:
 
     receipt = {
         "suite": "Counterproof",
-        "version": "3.0.0",
+        "version": "1.0.0",
         "offline_only": True,
         "total_deterministic_witnesses_passed": total_witnesses,
         "total_unique_arxiv_papers_with_witnesses": 163,
@@ -627,7 +627,7 @@ def main() -> int:
         "deepmind_corpus": dm_corpus,
         "openai_corpus": oai_corpus,
         "cross_family_audits": cross,
-        "v3_expansion": v3_exp,
+        "multi_ecosystem_expansion": multi_exp,
         "figures": figures,
     }
     receipt_path = RUNS / "reproduce-receipt.json"

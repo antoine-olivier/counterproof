@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Counterproof: Auditing the Verification Gap in Frontier AI Mathematics"
+title: "Counterproof: Auditing the Verification Gap Across Eight Formal AI Repositories"
 message: "If you use these datasets, offline witness verifiers, kernel replay logs, or audit findings, please cite this repository."
 type: dataset
 authors:
@@ -7,29 +7,35 @@ authors:
     given-names: "Antoine"
     orcid: "https://orcid.org/0009-0009-9710-3682"
     affiliation: "Independent Researcher"
+    email: "antoineolivier@keplercircle.org"
     website: "https://antoine-olivier.com"
 repository-code: "https://github.com/antoine-olivier/counterproof"
 url: "https://github.com/antoine-olivier/counterproof"
 abstract: >-
   Offline-reproducible multi-ecosystem audit, reusable Lean 4 trust-gate linter,
   and UK AISI Inspect AI evaluation suite for formal specification integrity
-  across seven public 2026 repositories: google-deepmind/formal-papers-2026
-  (4,829 papers, 168 offline witnesses), github.com/openai/math (211,642 Lean
-  files / 38.07M LOC, 456/456 audit, 39/39 dual-kernel Lean 4.34.1 + Rust
-  nanoda_bin 0.4.19 PASS up to 199,697 LOC + F382-2 Price.Global),
-  sunblaze-ucb/verina (189 tasks, 5 live unpatched postcondition bugs + 1
-  precondition mismatch certified by 7/7 pure-kernel Lean 4.34.1 proofs),
-  trishullab/PutnamBench (672 Lean 4 problems, 4 unfiled defects certified by
-  4/4 pure-kernel Lean 4.34.1 proofs), AxiomMath/IMO2026 (6/6 fidelity and
-  verify.py audit), sunblaze-ucb/vero (43 benchmarks / 2,956 specs), and
-  8,353 longitudinal git commits across formal-conjectures and erdosproblems
-  (21 recorded status reversions). Includes counterproof-lint (zero-dependency
-  CLI with SARIF 2.1.0), a 70/70 external-kernel negative control on
-  nanoda_bin 0.4.19, 18/18 Lean-compiled planted weakening mutants calibrated
-  blind across Claude Sonnet 5.5 and Gemini 4 Neon (16/16 recall, 0/8 FPR,
-  kappa = 1.0), 4/4 standalone stdlib cold-replay packets, and a 52-sample
-  balanced Inspect AI evaluation (`formal_spec_integrity`, 24/24 official
-  inspect-evals-lint checks passed).
+  across eight public 2026 Lean 4 repositories (seven audit units):
+  google-deepmind/formal-papers-2026 (4,829 papers, 168 offline witnesses),
+  github.com/openai/math (211,642 Lean files / 38.07M LOC, 0 trust escapes in
+  OAI/, 456/456 audit with revised ledger 357 faithful / 94 strength drops /
+  4 vacuity-trust gaps / 1 metatheoretic bypass / 0 loopholes, 39/39 built out
+  of 41 attempted dual-kernel Lean 4.34.1 + Rust nanoda_bin 0.4.19 replays up
+  to 199,697 LOC + F382-2 Price.Global), sunblaze-ucb/verina (189 tasks, 5
+  postcondition bugs + 1 precondition mismatch certified by 7/7 pure-kernel
+  Lean 4.34.1 witnesses, disclosed in verina#29), trishullab/PutnamBench (672
+  Lean 4 problems, 4 defects absent from open issues/PRs certified by 4/4
+  pure-kernel Lean 4.34.1 proofs, disclosed in PutnamBench#378),
+  AxiomMath/IMO2026 (6/6 fidelity and verify.py audit, disclosed in IMO2026#3),
+  sunblaze-ucb/vero (43 benchmarks / 2,956 specs), and 8,353 longitudinal git
+  commits across formal-conjectures and erdosproblems (21 recorded status
+  reversions). Includes counterproof-lint (zero-dependency CLI with SARIF
+  2.1.0), a 70/70 external-kernel negative control on nanoda_bin 0.4.19, 18/18
+  Lean-compiled planted weakening mutants calibrated blind across Claude Sonnet
+  5.5 and Gemini 4 Neon (16/16 recall, 0/8 FPR, kappa = 1.0), 4/4 standalone
+  stdlib cold-replay packets, and a 52-sample balanced Inspect AI evaluation
+  (`formal_spec_integrity`, 24/24 official inspect-evals-lint checks passed)
+  with two local open-weight baselines (gemma4:E4B 67.3% full/parsed accuracy;
+  qwen3.5:9B 51.9% full / 67.5% on 40/52 parsed outputs).
 keywords:
   - formal verification
   - Lean 4
@@ -41,5 +47,5 @@ keywords:
   - reproducibility
   - cross-family audit
 license: MIT
-version: "3.0.0"
+version: "1.0.0"
 date-released: "2026-12-13"

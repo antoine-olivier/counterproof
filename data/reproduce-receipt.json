@@ -1,100 +1,100 @@
 {
   "suite": "Counterproof",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "offline_only": true,
   "total_deterministic_witnesses_passed": 168,
   "total_unique_arxiv_papers_with_witnesses": 163,
-  "total_elapsed_seconds": 72.302,
+  "total_elapsed_seconds": 67.867,
   "witnesses": [
     {
       "script": "verify_pilot_12.py",
       "sha256": "b3b697ff5deae1d07b9d5f228eb3bd0395af3855ae0cdc90c2b0c0adac58c7d7",
       "verified_papers": 12,
-      "elapsed_seconds": 4.581,
+      "elapsed_seconds": 4.75,
       "exit_code": 0
     },
     {
       "script": "verify_cslg_part1.py",
       "sha256": "b88783900d9fa154ac398452673d584fb45460263aecdf30e1644b265fc24df1",
       "verified_papers": 12,
-      "elapsed_seconds": 4.269,
+      "elapsed_seconds": 4.328,
       "exit_code": 0
     },
     {
       "script": "verify_cslg_part2.py",
       "sha256": "8960a1a67e20fbe4cbad07b3e6107b0c241f7316a9e5a29b3714ec421182ed89",
       "verified_papers": 11,
-      "elapsed_seconds": 4.909,
+      "elapsed_seconds": 4.587,
       "exit_code": 0
     },
     {
       "script": "verify_quantph_part1.py",
       "sha256": "c054de99ca0a7f5e6b9e851196a86ee69526bba6dacab64938b0d57740173750",
       "verified_papers": 11,
-      "elapsed_seconds": 5.465,
+      "elapsed_seconds": 5.449,
       "exit_code": 0
     },
     {
       "script": "verify_quantph_part2.py",
       "sha256": "99dc08b138452dc29d9c39b3210a93db108627afb356364f4ade94269c572035",
       "verified_papers": 11,
-      "elapsed_seconds": 16.253,
+      "elapsed_seconds": 14.852,
       "exit_code": 0
     },
     {
       "script": "verify_csds_15.py",
       "sha256": "660afeeaf2523b3919b2a66fbf16dd82f641cebaa750d4d7c5dfac0eb3c46a46",
       "verified_papers": 15,
-      "elapsed_seconds": 2.903,
+      "elapsed_seconds": 2.92,
       "exit_code": 0
     },
     {
       "script": "verify_csit_19.py",
       "sha256": "ea29d72746e7f2ba86b52b725ea2e55216ad87305a86cef8ad014d775d568311",
       "verified_papers": 19,
-      "elapsed_seconds": 7.763,
+      "elapsed_seconds": 7.347,
       "exit_code": 0
     },
     {
       "script": "verify_cslo_19.py",
       "sha256": "b8f13b0f85103ba2d3a0ff4093eab2e001a43f060b901b0f0710994397c32d0d",
       "verified_papers": 19,
-      "elapsed_seconds": 3.133,
+      "elapsed_seconds": 2.908,
       "exit_code": 0
     },
     {
       "script": "verify_mathoc_part1.py",
       "sha256": "329d390c8e40446427b2d9c471aa063cd8711ada277ee5cc6d64235ed443f89e",
       "verified_papers": 13,
-      "elapsed_seconds": 3.773,
+      "elapsed_seconds": 3.342,
       "exit_code": 0
     },
     {
       "script": "verify_mathoc_part2.py",
       "sha256": "2ff34eb6f21515204e04d6abd5860b337e8b513c0f4631c2212c6d26d55c3579",
       "verified_papers": 13,
-      "elapsed_seconds": 5.894,
+      "elapsed_seconds": 5.229,
       "exit_code": 0
     },
     {
       "script": "verify_mathoc_part3.py",
       "sha256": "80d651de608821fa9b6dd0b15f4e8b6f3ecd83f9af0aac2afb50cd56d169d779",
       "verified_papers": 12,
-      "elapsed_seconds": 5.232,
+      "elapsed_seconds": 4.759,
       "exit_code": 0
     },
     {
       "script": "verify_mathoc_part4.py",
       "sha256": "50fb5f5cc510f6fda261f279aec2cad3b15eb76faf59dd1fc0e612e48a96b4d9",
       "verified_papers": 12,
-      "elapsed_seconds": 4.122,
+      "elapsed_seconds": 3.732,
       "exit_code": 0
     },
     {
       "script": "verify_verified_false_negatives.py",
       "sha256": "c18e4ca7f71c044e5a27cc5c4c08c3189d2e5bd8ae4d354890587dba6de565df",
       "verified_papers": 8,
-      "elapsed_seconds": 2.806,
+      "elapsed_seconds": 2.575,
       "exit_code": 0
     }
   ],
@@ -604,24 +604,24 @@
       ]
     }
   },
-  "v3_expansion": {
+  "multi_ecosystem_expansion": {
     "counterproof_lint_tests_passed": 12,
     "cold_packets_verified": {
       "2607.11781": {
         "sha256": "74fae62bba71d46e0e19159f4a3bb5320512e3ef2d8a31f529502ee6227f459f",
-        "elapsed_seconds": 0.08
+        "elapsed_seconds": 0.072
       },
       "2603.11898": {
         "sha256": "22726f3f5267aba143d3bc7d1a9f8ccc52e6cf5097fb36a3714026a92bb1115b",
-        "elapsed_seconds": 0.061
+        "elapsed_seconds": 0.054
       },
       "2608.01870": {
         "sha256": "876c9c00bb7b8511f76ffb5a5b23666353e100a90bfb6c367a05c5fef94f4bc1",
-        "elapsed_seconds": 0.077
+        "elapsed_seconds": 0.072
       },
       "2609.00532": {
         "sha256": "82b94952c0a250d10784fdf63a66bcf39a0092e980817b01fbf1c11d641eb93c",
-        "elapsed_seconds": 0.062
+        "elapsed_seconds": 0.061
       }
     },
     "verina_kernel_witnesses_passed": 7,
@@ -653,16 +653,16 @@
       "sha256": "b04e12fc8c93e1928a156b798e0a8cc07b914ab08e6ef6267197cefbcd742f44"
     },
     "fig2_openai_456_and_nanoda.png": {
-      "bytes": 563846,
-      "sha256": "28bbebc696c36454595858d54186b9a540cd1ea77facec02306a04a463a6f454"
+      "bytes": 566907,
+      "sha256": "f1ecbef5c6f06d5da133c86a536b5cc98e3965fb2e463db799e72469bff21a33"
     },
     "fig3_cross_family_audit_matrix.png": {
       "bytes": 466101,
       "sha256": "c89612c08b3cfbc5fdd36a6c96b2119eb25a0538edf8b7ed5978e138f974a71e"
     },
     "fig4_multi_ecosystem.png": {
-      "bytes": 546166,
-      "sha256": "570fc7831d5704dea9e7558e7cb4b9ae42715836a7770e870ae381ec8b27ea3d"
+      "bytes": 551418,
+      "sha256": "f6d70c196e0bf206c399071d79f04633b7ac046b6cbdc59b92600c8e5c091673"
     }
   }
 }

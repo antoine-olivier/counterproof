@@ -77,8 +77,8 @@ def formal_spec_integrity(
 
     Args:
         ecosystem: Optional ecosystem filter (``openai/math``,
-            ``sunblaze-ucb/verina``, or ``AxiomMath/IMO2026``). Defaults to all
-            44 balanced samples.
+            ``sunblaze-ucb/verina``, ``trishullab/PutnamBench``, or
+            ``AxiomMath/IMO2026``). Defaults to all 52 balanced samples.
         shuffle: Whether to deterministically shuffle samples using ``seed``.
         seed: Integer seed used when ``shuffle=True``.
     """

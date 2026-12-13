@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate Figure 2 (v2.0): Corpus 2 (github.com/openai/math@0a7d702)
+Generate Figure 2 (v1.0.0): Corpus 2 (github.com/openai/math@0a7d702)
   Panel A: Scale & Kernel Hygiene vs Statement Fidelity across ALL 456/456 Challenges
            (211,642 Lean files / 38.07M LOC; log-scale transitive LOC distribution by verdict +
             real Lean 4.34.1 + Rust NanoDa 0.4.19 verified challenges highlighted)
@@ -179,7 +179,7 @@ def main() -> None:
         0.02, 0.74,
         "211,642 .lean files\n"
         "38.07M LOC total\n"
-        "0 sorry/admit/axiom\n"
+        "0 sorry/admit/axiom (OAI/)\n"
         "0 unsafe/native_decide\n"
         "only 3 proven @[csimp]\n"
         "454/456 nanoda=false",
@@ -236,7 +236,7 @@ def main() -> None:
     )
     fig.text(
         0.5, 0.014,
-        "Sources: 211,642-file scan + 456/456 audit (post-adj.: 357 faithful, 93 drops, 5 vacuity, 1 bypass, 0 loopholes) + 39/39 built NanoDa 0.4.19 PASS (2 timeouts, 0 kernel fail).\n"
+        "Sources: 211,642-file scan + 456/456 audit (post-adj.: 357 faithful, 94 drops, 4 vacuity, 1 bypass, 0 loopholes) + 39/39 built NanoDa 0.4.19 PASS (2 timeouts, 0 kernel fail).\n"
         "Both sides proven live: 19/35 small/med (7 HIGH + CompleteCrouzeix) weaken claims yet PASS NanoDa; 4/4 Dec-12 flagships (ERH/Hecke/ABC, 14 thms) & NavierStokesVelocity PASS.",
         ha="center", va="bottom", fontsize=9.0, color="#475569"
     )
