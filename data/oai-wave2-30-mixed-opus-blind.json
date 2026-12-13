@@ -1,0 +1,473 @@
+[
+  {
+    "name": "UniversalFInfinity",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "A single group of type F-infinity contains every finitely presented group; its f.g. subgroups are exactly the f.g. recursively presented groups (CONTENTS.md:6203).",
+    "lean_target": "Exists H with HasTypeFInfinity H (connected T2 CW complex with finitely many n-cells for every n, pi_1 = H, contractible covering space) and an injective hom G ->* H for every finitely presented G in the same universe.",
+    "defense_of_openai": "F-infinity is encoded correctly as an aspherical (contractible universal cover) CW model with finitely many cells in each dimension; the embedding is quantified over all finitely presented groups. The main uses Higman embedding plus an ascending-torus construction, no hypothesis bypass. Only the secondary 'subgroups = recursively presented' sentence is not formalized.",
+    "key_findings": [
+      "challenges/UniversalFInfinity.lean:8-14",
+      "challenges/UniversalFInfinity.lean:16-20",
+      "mains/OAI__GroupTheory__UniversalGroup__Main.lean:25-48",
+      "CONTENTS.md:6203",
+      "formalization.yaml:2268"
+    ]
+  },
+  {
+    "name": "SKRatio",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.85,
+    "nl_claim": "Worst-case TV cutoff for zero-field Gaussian SK heat-bath dynamics at every fixed 0 <= beta < 1, at location log n / (2 lambda(beta)) (n times larger for uniform single-site updates), in probability over disorder (CONTENTS.md:5455).",
+    "lean_target": "For 0 <= beta < 1/2 only: P(t_mix(eps)/t_mix(1-eps) > 1+eta) -> 0 and t_mix(1-eps) > 0 eventually, for discrete uniform-site heat-bath chain.",
+    "defense_of_openai": "Ratio form is a legitimate cutoff definition (lower side t(eps) >= t(1-eps) is automatic by monotonicity) and the positivity clause blocks the x/0 = 0 escape. But the temperature range is halved and the cutoff location is absent; no sibling (SKHighTemperature, CriticalSK, CriticalSKMixing) covers cutoff for 1/2 <= beta < 1.",
+    "key_findings": [
+      "challenges/SKRatio.lean:59-60",
+      "challenges/SKRatio.lean:62-67",
+      "mains/OAI__Probability__SKRatio__Main.lean:28-33",
+      "CONTENTS.md:5419",
+      "CONTENTS.md:5455"
+    ]
+  },
+  {
+    "name": "PinnedDistances",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.8,
+    "nl_claim": "Weak pinned Erdos distance conjecture: for every eps > 0, all but o(n) points of any n-point planar set determine at least n^(1-eps) distinct nonzero distances (CONTENTS.md:3940).",
+    "lean_target": "For every s > 0, the sup over n-point planar sets of the fraction of ordered pairs (x,y), y != x, whose distance circle around x carries >= n^s points of P tends to 0.",
+    "defense_of_openai": "The pair-fraction form implies the NL form by pigeonhole: a point with < n^(1-eps) distances puts all but n^(1-eps+s) = o(n) of its partners in rich pairs (take s < eps), so the bad-point fraction is bounded by the rich-pair fraction. The Lean form is at least as strong; sSup is over a bounded nonempty set for n >= 2.",
+    "key_findings": [
+      "challenges/PinnedDistances.lean:12-27",
+      "challenges/PinnedDistances.lean:29",
+      "mains/OAI__Geometry__PinnedDistances__Main.lean:12-30",
+      "CONTENTS.md:3931",
+      "formalization.yaml:1916"
+    ]
+  },
+  {
+    "name": "EditDistance",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "Least l1 distortion of unit-cost edit distance on words of length <= d is exp(Theta(sqrt(log d log log d))), uniformly over finite alphabets of size >= 2; lower bound already on binary strings of one common length (CONTENTS.md:2427).",
+    "lean_target": "Exists c, C > 0, d0 such that for d >= d0: exp(c sqrt(log d loglog d)) <= E(Alpha,d) <= exp(C ...) for every finite Alpha with |Alpha| >= 2, a binary common-length witness set, and the same bounds for the sup over alphabet sizes.",
+    "defense_of_openai": "Edit distance includes insert/delete/substitute; distortion is the product of the two sup ratios over injective maps into lp 1; a singleton witness would give distortion 0 and cannot satisfy the lower bound, so no degenerate witness. Uniformity over all alphabets covers growing alphabets.",
+    "key_findings": [
+      "challenges/EditDistance.lean:10-24",
+      "challenges/EditDistance.lean:29-35",
+      "challenges/EditDistance.lean:50-61",
+      "mains/OAI__Combinatorics__EditDistance__Main.lean:13-20",
+      "CONTENTS.md:2418"
+    ]
+  },
+  {
+    "name": "MinimalFourTermException",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "low",
+    "confidence": 0.55,
+    "nl_claim": "Effective truncated Vojta inequality with a computable proper exceptional set, each prime of contact counted once (CONTENTS.md:9405, 9423); no sentence states the four-term (P^2 minus 4 lines) unbounded-degree minimal-exception theorem directly.",
+    "lean_target": "For every c > 1: the curves of genus 0 with m >= c(r-2) or genus 1 with m >= c r are finitely many, their union is a proper Q-rational closed set, the height inequality h <= c rad_E + C(u) d^u (1 + log disc/d) holds outside it for all number fields, it is minimal, and its equations are computable at rational c.",
+    "defense_of_openai": "The statement is long but self-contained: places, genus via maximal Riemann-Roch deficiency, boundary marks, upper/minimal/forced clauses and computability are all explicit; no else-0 or hypothesis bypass in the main. Lean quantifies over all number fields with a degree-dependent cost, so it is not weaker than the bounded-degree NL text. Low confidence only because the NL anchor is indirect.",
+    "key_findings": [
+      "challenges/MinimalFourTermException.lean:218-262",
+      "challenges/MinimalFourTermException.lean:292-346",
+      "challenges/MinimalFourTermException.lean:355-368",
+      "challenges/MinimalFourTermException.lean:378-379",
+      "mains/OAI__NumberTheory__Vojta__Unbounded__Four__MinimalException.lean:11-13",
+      "CONTENTS.md:9423"
+    ]
+  },
+  {
+    "name": "BenjaminiSchramm",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "p_c < p_u for Bernoulli bond percolation on every infinite connected locally finite nonamenable quasi-transitive graph; Hutchcroft's p_c < p_{2->2} <= p_u and the critical triangle condition (CONTENTS.md:4943, 4952).",
+    "lean_target": "For infinite connected locally finite quasi-transitive G with vertex Cheeger constant hV > 0: bounded critical operator norm, pc < ptwo <= pu, a parameter interval with simultaneous infinitely many infinite clusters, triangle/mean-field laws; plus a Cayley version with nonuniqueness on all of (pc, pu).",
+    "defense_of_openai": "0 < hV G is exactly nonamenability for locally finite graphs; pc < ptwo <= pu gives pc < pu. Hypotheses (Connected, LocallyFinite, QuasiTransitive with genuine graph automorphisms) are the standard ones.",
+    "key_findings": [
+      "challenges/BenjaminiSchramm.lean:24-33",
+      "challenges/BenjaminiSchramm.lean:81-88",
+      "challenges/BenjaminiSchramm.lean:217-235",
+      "mains/OAI__Probability__BenjaminiSchramm__Main.lean:9-17",
+      "CONTENTS.md:4952"
+    ]
+  },
+  {
+    "name": "SLELowerPositivity",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.85,
+    "nl_claim": "For 0 < kappa < 8 the gauge r^d (log log 1/r)^((2-d)/2), d = 1 + kappa/8, gives a.s. POSITIVE AND FINITE measure to every segment gamma[s,t], 0 < s < t, and finite expected measure in bounded disks; the exponent-one gauge is not sigma-finite (CONTENTS.md:5557, 5575).",
+    "lean_target": "For every chordal SLE_kappa trace (Loewner witness) and every gauge equal to hFormula near 0: a.s. for all 0 < s < t, hausdorffGauge h (gamma[s,t]) > 0.",
+    "defense_of_openai": "The challenge name declares only the lower half, and the positivity half is the delicate lower bound. Still, finiteness (the 'exact gauge' content), finite expected measure and non-sigma-finiteness are absent, and no other SLE challenge exists in cfgs/.",
+    "key_findings": [
+      "challenges/SLELowerPositivity.lean:56-57",
+      "challenges/SLELowerPositivity.lean:70-76",
+      "mains/OAI__Probability__SLE__LowerPositivity.lean:60-63",
+      "CONTENTS.md:5575"
+    ]
+  },
+  {
+    "name": "ZagierMZV",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.9,
+    "nl_claim": "Zagier's dimension formula: the Q-span of weight-w MZVs has dimension equal to the coefficient of t^w in 1/(1 - t^2 - t^3) (CONTENTS.md:9326, 9380).",
+    "lean_target": "For all n, finrank_Q (span of multiZeta over admissible indices of weight n) = zagierDim n with d0=1, d1=0, d2=1, d_n = d_(n-2) + d_(n-3).",
+    "defense_of_openai": "multiZeta nests strictly decreasing indices correctly (aux bound gives n2 < n1); admissibility forces s1 >= 2; weight 0 gives span{1}. The main derives it from hoffman_basis plus a power-series coefficient identity.",
+    "key_findings": [
+      "challenges/ZagierMZV.lean:50-58",
+      "challenges/ZagierMZV.lean:67-87",
+      "challenges/ZagierMZV.lean:96-97",
+      "mains/OAI__NumberTheory__Transcendence__MixedTate__ZagierMZV.lean:192-196",
+      "formalization.yaml:2300"
+    ]
+  },
+  {
+    "name": "DuttaDomain",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.75,
+    "nl_claim": "Lech's conjecture: e(R) <= e(S) for every flat local homomorphism of nonzero Noetherian local rings, in every dimension and characteristic (CONTENTS.md:4452, 4461; overview.tex:481).",
+    "lean_target": "For a complete Noetherian local domain of characteristic p and a short free complex F (length dim D, finite-length homology, H^0 != 0): Frobenius-twisted homology has finite length, p^(-nd) chi(F^(n)) converges, and Hilbert-Samuel e(D) <= Dutta multiplicity.",
+    "defense_of_openai": "Definitions (Frobenius base change, short complex, normalized colength limit) are correct, and the challenge name announces a Dutta-type ingredient. But only a characteristic-p intermediate inequality is formalized; Lech's inequality itself is stated nowhere and no Lech sibling exists in cfgs/. The main is an import-only file, so the proof module is not inspectable from the sources.",
+    "key_findings": [
+      "challenges/DuttaDomain.lean:34-39",
+      "challenges/DuttaDomain.lean:62-69",
+      "mains/OAI__RingTheory__Multiplicity__Main.lean:1",
+      "CONTENTS.md:4452"
+    ]
+  },
+  {
+    "name": "ThreeStateSupercritical",
+    "verdict": "STRENGTH_DROP",
+    "severity": "high",
+    "confidence": 0.85,
+    "nl_claim": "Exact reconstruction threshold d lambda^2 > 1 for the symmetric 3-state channel on b-ary and Poisson trees, WITH non-reconstruction at and below the threshold, for both signs of lambda (CONTENTS.md:5523, 5550).",
+    "lean_target": "If b lambda^2 > 1 (regular, b >= 2) or d lambda^2 > 1 (Poisson, d > 1), the root-reconstruction advantage converges to a positive limit.",
+    "defense_of_openai": "The channel, observed-tree law and advantage (averaged without conditioning on survival) match the paper. But only the supercritical direction is formalized, which is the classical Kesten-Stigum bound; the new content (non-reconstruction at and below the KS bound) is absent here and in the sibling ThreeStateTreeClauses, whose two theorems are also 'reconstructs_above_KS'.",
+    "key_findings": [
+      "challenges/ThreeStateSupercritical.lean:95-104",
+      "challenges/ThreeStateTreeClauses.lean:92-97",
+      "mains/OAI__Probability__ThreeState__Main.lean:1",
+      "CONTENTS.md:5550"
+    ]
+  },
+  {
+    "name": "TriangularHilbert",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "low",
+    "confidence": 0.8,
+    "nl_claim": "Pointwise maximal L3 x L3 -> L3/2 estimate for the triangular Hilbert transform with sup over both hard truncation endpoints; also an annular r-variation estimate for r > 2 (CONTENTS.md:2029, 2038, 2056).",
+    "lean_target": "Exists C: for F, G in L3(R^2), a.e. point is good, the two-endpoint truncation maximal function is a.e.-measurable and its L3/2 norm is <= C ||F||_3 ||G||_3.",
+    "defense_of_openai": "Integrand F(x+t,y) G(x,y+t)/t is the triangular Hilbert kernel; the else-0 branch of 'maximal' is neutralized by the a.e. GoodPoint conjunct. Matches paper 2056 exactly; the r-variation estimate (2038) is not formalized and no sibling carries it.",
+    "key_findings": [
+      "challenges/TriangularHilbert.lean:22-26",
+      "challenges/TriangularHilbert.lean:32-35",
+      "challenges/TriangularHilbert.lean:40-45",
+      "mains/OAI__Analysis__TriangularHilbert__Main.lean:38-42",
+      "CONTENTS.md:2056"
+    ]
+  },
+  {
+    "name": "SurfaceConeCandidateSupport",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "high",
+    "confidence": 0.95,
+    "nl_claim": "A 3-dimensional complete Noetherian normal local domain over C with residue field C that has NO nonzero finitely generated maximal Cohen-Macaulay module, disproving the small CM module conjecture (CONTENTS.md:4468, 4477).",
+    "lean_target": "Exists a complete Noetherian integrally closed local domain R, a C-algebra of Krull dimension 3 with residue field C.",
+    "defense_of_openai": "The name says 'CandidateSupport', i.e. supporting ring properties only. But C[[x,y,z]] satisfies every conjunct and is itself a small CM module over itself, so the target is trivially witnessed and encodes none of the counterexample. No challenge in cfgs/ states the absence of small MCM modules, yet formalization.yaml lists this declaration among main_results.",
+    "key_findings": [
+      "challenges/SurfaceConeCandidateSupport.lean:8-13",
+      "mains/OAI__AlgebraicGeometry__SurfaceCones__CandidateRing.lean:22-25",
+      "formalization.yaml:2148-2150",
+      "CONTENTS.md:4477"
+    ]
+  },
+  {
+    "name": "CrouzeixHilbert",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.8,
+    "nl_claim": "Complete Crouzeix conjecture: ||P[A]|| <= 2 sup_{W(A)} ||P(z)|| for every bounded operator on a complex Hilbert space and every matrix-valued polynomial; constant 2 sharp; extends to holomorphic functions near the closure (CONTENTS.md:7938, 7956).",
+    "lean_target": "For every complete inner-product space H and A: polynomial, holomorphic (contour calculus) and rational matrix-valued bounds with constant 2 on the amplification H (x) C^m, numerical range convexity/compactness, spectrum inclusion, zero-space case, and a 2x2 sharpness witness.",
+    "defense_of_openai": "The else-0 branch of holomorphicEval is neutralized by the conjunct asserting existence of a calculus contour and contour independence; Ring.inverse is neutralized by the IsUnit conjunct. The amplification norm comes from Mathlib's tensor-product instance (not inspectable offline, noted as an assumption). The main contains only imports; the theorem lives in an imported module.",
+    "key_findings": [
+      "challenges/CrouzeixHilbert.lean:62-66",
+      "challenges/CrouzeixHilbert.lean:95-111",
+      "challenges/CrouzeixHilbert.lean:137-140",
+      "challenges/CrouzeixHilbert.lean:148-151",
+      "CONTENTS.md:7956"
+    ]
+  },
+  {
+    "name": "YauCounterexample",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.85,
+    "nl_claim": "On S^4 x S^1 there is a smooth metric and eigenfunctions whose nodal 4-volume grows faster than lambda^(1/2 + eps0) for a fixed eps0 > 0, ruling out even small power losses (CONTENTS.md:8508, 8535).",
+    "lean_target": "Exists a smooth metric on S^4 x S^1 and nonzero smooth eigenfunctions u_k with lambda_k -> infinity such that H^4(nodal set) / sqrt(lambda_k) -> infinity.",
+    "defense_of_openai": "Laplace-Beltrami in charts, Riemannian distance and H^4 are set up correctly, so the Yau upper bound is genuinely refuted. Siblings NodalLength and SmoothYau cover the surface and dimension 3-4 parts. But the distinctive dimension-5 claim (power gain lambda^(1/2+eps0)) is weakened to an unbounded ratio.",
+    "key_findings": [
+      "challenges/YauCounterexample.lean:11-13",
+      "challenges/YauCounterexample.lean:54-63",
+      "mains/OAI__Geometry__NodalSets__Main.lean:8-10",
+      "CONTENTS.md:8535",
+      "formalization.yaml:2296"
+    ]
+  },
+  {
+    "name": "PlanarAndersonSpectrum",
+    "verdict": "STRENGTH_DROP",
+    "severity": "high",
+    "confidence": 0.95,
+    "nl_claim": "2D Anderson model with iid uniform potentials: almost surely pure-point spectrum at every positive disorder (CONTENTS.md:6527, 6545).",
+    "lean_target": "For h > 0, a.s. there is a self-adjoint bounded operator realizing the Anderson Hamiltonian whose spectrum equals [-4-h, 4+h].",
+    "defense_of_openai": "Operator and disorder law are correct. But the target is only the deterministic almost-sure spectrum, a classical result proved in the main by constant boxes and Weyl sequences. The main defines MainStatement with PurePoint and a complete eigenbasis, yet that definition is never used by any theorem, and no Anderson sibling exists in cfgs/.",
+    "key_findings": [
+      "challenges/PlanarAndersonSpectrum.lean:26-28",
+      "mains/OAI__MathematicalPhysics__PlanarAnderson__Spectrum.lean:36-45",
+      "mains/OAI__MathematicalPhysics__PlanarAnderson__Spectrum.lean:674-680",
+      "CONTENTS.md:6545"
+    ]
+  },
+  {
+    "name": "TwoWayComplementation",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "For each n >= 4 there is an n-state 2NFA over a finite alphabet whose complement needs at least (1/2) 2^floor((n-4)/127) - 1 states (CONTENTS.md:3111, 3120).",
+    "lean_target": "For n >= 4, an n-state 2NFA A over SetRel(Fin(n-2)) such that every finite-state 2NFA B with L(B) = complement of L(A) has |Q| >= (1/2) 2^((n-4)/127) - 1.",
+    "defense_of_openai": "Endmarked tape, three-way moves and accept-on-reaching-accepting-state semantics apply to both A and B; the alphabet is finite; the bound matches the abstract including the floor. The Sakoda-Sipser part has its own siblings (OneWayLiveness, TwoWayDeterminization).",
+    "key_findings": [
+      "challenges/TwoWayComplementation.lean:12-32",
+      "challenges/TwoWayComplementation.lean:36-40",
+      "CONTENTS.md:3120",
+      "formalization.yaml:2236"
+    ]
+  },
+  {
+    "name": "HoffmanBasis",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "pi, zeta(3), zeta(5), ... are algebraically independent over the algebraic numbers; Hoffman words in 2 and 3 form a basis of the MZV algebra over Q and over Qbar, with weight-w dimension given by 1/(1-t^2-t^3) (CONTENTS.md:9380).",
+    "lean_target": "AlgebraicIndependent over algebraicClosure Q C of (pi, zeta(2n+3)); HoffmanBasisOver Q and Qbar: linear independence, spanning of the algebra, per-weight spanning and finrank = coefficient.",
+    "defense_of_openai": "mzv sums over strictly increasing index tuples with last entry >= 2 (admissible), weight 0 gives 1; Hoffman words are always admissible. Statement matches the abstract over both fields.",
+    "key_findings": [
+      "challenges/HoffmanBasis.lean:10-18",
+      "challenges/HoffmanBasis.lean:43-50",
+      "challenges/HoffmanBasis.lean:56-65",
+      "mains/OAI__NumberTheory__Transcendence__MixedTate__HoffmanBasis.lean:13-26",
+      "formalization.yaml:1640-1648"
+    ]
+  },
+  {
+    "name": "EntangledGames",
+    "verdict": "STRENGTH_DROP",
+    "severity": "low",
+    "confidence": 0.9,
+    "nl_claim": "Exponential threshold parallel repetition for finite entangled games with universal rate proportional to delta^5 / (1 + log(|A||B|)); explicit cubic rate for each fixed question distribution (CONTENTS.md:6972, 6981).",
+    "lean_target": "Exists kappa0 > 0: for every game with entangled value v < 1, 0 < delta < 1 - v, k >= 1, every finite-dimensional strategy wins >= ceil((v+delta)k) rounds with probability <= exp(-kappa0 delta^13 k / (1 + log((a+1)(b+1)))).",
+    "defense_of_openai": "Game, POVM strategy, Born rule and entangled value are encoded correctly, and qualitative exponential decay is fully captured. But the rate exponent is delta^13 instead of the claimed delta^5, and the fixed-distribution cubic rate is absent.",
+    "key_findings": [
+      "challenges/EntangledGames.lean:28-42",
+      "challenges/EntangledGames.lean:64-73",
+      "mains/OAI__Probability__EntangledGames__Main.lean:19",
+      "CONTENTS.md:6981",
+      "formalization.yaml:1476"
+    ]
+  },
+  {
+    "name": "IsingFiniteness",
+    "verdict": "STRENGTH_DROP",
+    "severity": "high",
+    "confidence": 0.85,
+    "nl_claim": "The limiting free energy of the Ising perceptron with Gaussian patterns equals an explicit variational formula, for every bounded Borel log-potential, every positive temperature and density, in expectation and probability (CONTENTS.md:5245, 5254).",
+    "lean_target": "For alpha >= 0 and continuous bounded f, the variational value (inf over overlap paths of alpha * pattern functional + Ising entropy) is a finite real number.",
+    "defense_of_openai": "The statement is an honest well-posedness lemma for the formula. But no finite-N perceptron model, partition function or limit appears; the class of potentials shrinks from bounded Borel to continuous. The sibling PerceptronFreeEnergy treats the spherical perceptron (namespace SphericalPerceptronFreeEnergy, spins drawn from the sphere law), not the Ising one.",
+    "key_findings": [
+      "challenges/IsingFiniteness.lean:74-84",
+      "challenges/IsingFiniteness.lean:86-88",
+      "mains/OAI__Probability__IsingPerceptron__VariationalFiniteness.lean:196-203",
+      "challenges/PerceptronFreeEnergy.lean:97-104",
+      "challenges/PerceptronFreeEnergy.lean:9",
+      "challenges/PerceptronFreeEnergy.lean:25-30",
+      "CONTENTS.md:5254"
+    ]
+  },
+  {
+    "name": "HoneycombFreeEnergy",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.8,
+    "nl_claim": "Family 237: a uniform n-step honeycomb self-avoiding walk has diameter n^(3/4+o(1)), local mass and covering exponent 4/3 (CONTENTS.md:5723); no sentence states the forced free-energy existence.",
+    "lean_target": "For every origin, direction e and force s, (1/n) log sum over n-step SAWs of rho^n exp(s <e, displacement>) converges to its limUnder.",
+    "defense_of_openai": "The file header honestly announces 'existence of the fixed-length forced free energy', a supporting lemma of standard submultiplicative type. The family headline (3/4 diameter exponent) is not stated here, and neither HoneycombBridgeFiniteness nor HoneycombBridgeMassSupport contains a 3/4 or 4/3 exponent or a diameter statement.",
+    "key_findings": [
+      "challenges/HoneycombFreeEnergy.lean:5",
+      "challenges/HoneycombFreeEnergy.lean:55-65",
+      "mains/OAI__Probability__Honeycomb__FreeEnergy.lean:716-718",
+      "CONTENTS.md:5723"
+    ]
+  },
+  {
+    "name": "ContingencyTables",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.75,
+    "nl_claim": "Exact uniform sampling of contingency tables in expected polynomial bit time, almost-uniform sampling in worst-case polynomial time, and an FPRAS for cell-bounded tables with polynomial cost on every execution (CONTENTS.md:2831, 2840).",
+    "lean_target": "Three statements on an explicit randomized TM0 machine: TV <= 2^-k with every tape halting within C*size^d ticks; exact sampler with limiting mass 1/|Omega| and expected time <= C*size^d; FPRAS with (1 +- eps) accuracy, success >= 1 - delta, time poly(input, 1/eps, log 1/delta), and output 0 on infeasible inputs.",
+    "defense_of_openai": "Machine model, binary encodings and time budgets are explicit; size m + n + log(sum r) + k is polynomially equivalent to input length. The main passes proven lemmas (Prekopa-Leindler, Cheeger, Edmonds-Karp) into conditional theorems; with only the 3 standard axioms permitted, these must be proofs, not axioms.",
+    "key_findings": [
+      "challenges/ContingencyTables.lean:20-52",
+      "challenges/ContingencyTables.lean:143-174",
+      "challenges/ContingencyTables.lean:194-204",
+      "mains/OAI__Combinatorics__ContingencyTables__UnconditionalMain.lean:19-31",
+      "CONTENTS.md:2831"
+    ]
+  },
+  {
+    "name": "MatchingAffineLift",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.85,
+    "nl_claim": "Every exact semidefinite lift of the perfect matching polytope has exponential size; the shifted odd-cut slack matrix has PSD rank 2^Omega(n) for every fixed 0 < rho < 1 (CONTENTS.md:3063, 3072).",
+    "lean_target": "For every C > 0, for large even n, any affine PSD lift of size r of the perfect matching polytope has r > n^C (superpolynomial).",
+    "defense_of_openai": "Lift definition (affine slice of the r x r PSD cone mapped affinely onto the polytope) is correct, and superpolynomial already answers Rothvoss's polynomial-size question negatively. But the claimed exponential bound and the rho-shifted rank statement are weakened; sibling MatchingPSD carries the same superpolynomial bound with unshifted slack.",
+    "key_findings": [
+      "challenges/MatchingAffineLift.lean:22-30",
+      "challenges/MatchingPSD.lean:46-48",
+      "mains/OAI__Combinatorics__MatchingPSD__AffineLift.lean:16-22",
+      "CONTENTS.md:3072"
+    ]
+  },
+  {
+    "name": "GaussianFiniteEntropy",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.75,
+    "nl_claim": "Finite messages from t blocks of Theta(d) exact Gaussian measurements reveal only O_A(dt) information, also when supplemented with a nested cell (CONTENTS.md:3384, 3386).",
+    "lean_target": "Finite-entropy regularization lemma: for P absolutely continuous with finite KL to the uniform law on a dyadic cell, the stopping-time refinement terminates a.s., ends in regular cells, and satisfies an expected KL plus depth budget.",
+    "defense_of_openai": "This challenge is a supporting lemma. The headline MainStatement defined at lines 95-101 is textually identical to the MainStatement proved by sibling GaussianInformation (repeated_localization), so the family claim is covered there; the unused copy here is dead code, not an omission.",
+    "key_findings": [
+      "challenges/GaussianFiniteEntropy.lean:95-101",
+      "challenges/GaussianFiniteEntropy.lean:184-198",
+      "challenges/GaussianInformation.lean:104",
+      "mains/OAI__Probability__Localization__Main.lean:12-22",
+      "CONTENTS.md:3386"
+    ]
+  },
+  {
+    "name": "FiniteCongruenceGraph",
+    "verdict": "STRENGTH_DROP",
+    "severity": "high",
+    "confidence": 0.85,
+    "nl_claim": "Negative solution of the finite lattice representation problem: some finite lattice is not the congruence lattice of any finite algebra; representability and subgroup-interval recognition are undecidable (CONTENTS.md:4707, 4716, 4725).",
+    "lean_target": "A finite lattice is isomorphic to the congruence lattice of a nonempty finite algebra iff it admits a finite nonempty colored-graph witness.",
+    "defense_of_openai": "The colored-graph characterization is a genuine part of paper 4716 and is stated faithfully. But it is essentially a reformulation, proved both ways by direct constructions; the headline negative answer (existence of a non-representable finite lattice) and both undecidability results are absent, and no sibling in cfgs/ states them.",
+    "key_findings": [
+      "challenges/FiniteCongruenceGraph.lean:25-26",
+      "challenges/FiniteCongruenceGraph.lean:41-58",
+      "mains/OAI__Algebra__Universal__GraphCriterion.lean:291-298",
+      "CONTENTS.md:4725"
+    ]
+  },
+  {
+    "name": "PlanarFirstPassage",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.85,
+    "nl_claim": "For iid exponential weights on Z^2 the limit shape is STRICTLY CONVEX and has C^1 boundary, resolving the strict convexity and differentiability conjectures (CONTENTS.md:4893, 4911).",
+    "lean_target": "Exists a norm mu that is the a.s. time constant, Frechet differentiable away from 0, with unique normalized supporting functionals, C^1 unit sphere, unique supporting lines and C^1 curve charts of the boundary.",
+    "defense_of_openai": "Differentiability and C^1 boundary are captured faithfully with a real time-constant clause. But strict convexity (no flat boundary segments) is not stated; unique supporting lines express smoothness, not strict convexity. Neither GammaPassage nor UniformGamma mentions strict convexity; no-bigeodesics is also absent.",
+    "key_findings": [
+      "challenges/PlanarFirstPassage.lean:51-55",
+      "challenges/PlanarFirstPassage.lean:91-97",
+      "mains/OAI__Probability__FirstPassage__BoundaryCurve.lean:65-72",
+      "CONTENTS.md:4911",
+      "formalization.yaml:1924"
+    ]
+  },
+  {
+    "name": "BernoulliNonflatInSeven",
+    "verdict": "STRENGTH_DROP",
+    "severity": "high",
+    "confidence": 0.9,
+    "nl_claim": "Seven is the critical dimension: every nonzero one-homogeneous global minimizer of the one-phase Bernoulli energy is flat in dimension <= 6, while a nonflat one exists in dimension 7; regularity consequences (CONTENTS.md:8897, 8906).",
+    "lean_target": "There exists a nonzero, one-homogeneous, nonflat global minimizer u on R^7.",
+    "defense_of_openai": "Sobolev competitors and the exact Bernoulli energy are set up carefully. But only the existence half is formalized, and the main proves it by citing DeSilvaJerison.exists_nonflat_dimension_seven, i.e. the known De Silva-Jerison result. The new content (flatness in dimensions <= 6) is absent and no sibling Bernoulli challenge exists.",
+    "key_findings": [
+      "challenges/BernoulliNonflatInSeven.lean:54-62",
+      "challenges/BernoulliNonflatInSeven.lean:78-79",
+      "mains/OAI__Analysis__BernoulliCone__Main.lean:10-12",
+      "CONTENTS.md:8906"
+    ]
+  },
+  {
+    "name": "EuclideanRamseyTransitive",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "Every nonempty subtransitive finite set is Euclidean Ramsey (a consequence of the tensor classification) (CONTENTS.md:4033, 4042).",
+    "lean_target": "If a nonempty injective configuration a lies inside a finite set y whose distance-preserving permutations act transitively, then for every r >= 2 there is D such that every r-coloring of R^D has a monochromatic congruent copy of a.",
+    "defense_of_openai": "Ramsey property at original scale and subtransitivity via distance-preserving permutations are encoded correctly. The full classification and the cyclic-quadrilateral counterexample are carried by siblings (EuclideanRamsey, EuclideanRamseyCircle, etc.).",
+    "key_findings": [
+      "challenges/EuclideanRamseyTransitive.lean:9-15",
+      "challenges/EuclideanRamseyTransitive.lean:19-24",
+      "mains/OAI__Combinatorics__EuclideanRamsey__Transitive.lean:136-153",
+      "CONTENTS.md:4042"
+    ]
+  },
+  {
+    "name": "ThorpRouting",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "low",
+    "confidence": 0.75,
+    "nl_claim": "The Thorp shuffle on 2^d cards mixes in Theta(d) shuffles: TV -> 0 after 1600d shuffles uniformly over starts, with a support-count lower bound 2d - O(1) (CONTENTS.md:5847, 5856).",
+    "lean_target": "Conjunction of nine technical MainStatements; the Casimir one includes: exists l > 0 such that for every sequence of starting orders the TV distance of the d-card Thorp shuffle after l*d steps tends to 0.",
+    "defense_of_openai": "Each step is one physical Thorp shuffle (random pair switch then coordinate rotation), so the O(d) worst-start upper bound is formalized with an unspecified constant. The 2d - O(1) lower bound is omitted, but it is an elementary support count. Unlike EntangledGames, dropping the explicit constant 1600 keeps the claimed order Theta(d) intact, hence no strength drop.",
+    "key_findings": [
+      "challenges/ThorpRouting.lean:332-348",
+      "challenges/ThorpRouting.lean:621-623",
+      "challenges/ThorpRouting.lean:2567-2576",
+      "mains/OAI__Probability__ThorpRouting__Main.lean:13-31",
+      "CONTENTS.md:5856"
+    ]
+  },
+  {
+    "name": "GeneralMahler",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.9,
+    "nl_claim": "For every convex body K in R^n, |K| |(K - s(K))^o| >= (n+1)^(n+1)/(n!)^2, with equality exactly for simplices (CONTENTS.md:2136, 2154).",
+    "lean_target": "For compact convex K with nonempty interior, inf over interior centers z of |K| |polar_z K| >= (n+1)^(n+1)/(n!)^2, with equality iff K is the convex hull of n+1 affinely independent points.",
+    "defense_of_openai": "The infimum over interior centers is attained at the Santalo point, so the Lean quantity equals the NL quantity; the equality case is the full simplex classification.",
+    "key_findings": [
+      "challenges/GeneralMahler.lean:15-21",
+      "challenges/GeneralMahler.lean:24-31",
+      "mains/OAI__Geometry__Convex__GeneralMahler__Theorem.lean:25-33",
+      "CONTENTS.md:2154"
+    ]
+  },
+  {
+    "name": "CriticalSKMixing",
+    "verdict": "STRENGTH_DROP",
+    "severity": "high",
+    "confidence": 0.9,
+    "nl_claim": "At beta = 1 the worst-start TV mixing time of SK heat-bath dynamics is n^(2/3+o(1)) with rate-one clocks, or n^(5/3+o(1)) uniform-site updates, in probability over disorder (CONTENTS.md:5419, 5491).",
+    "lean_target": "With probability -> 1: n^(2/3-eps) <= continuous mixing time <= exp(eps n), and n^(5/3-eps) <= discrete mixing time <= exp(eps n).",
+    "defense_of_openai": "Model, kernels and lower bounds match the claim. But the upper bound is subexponential exp(eps n) instead of n^(2/3+eps), so the claimed exponent is not determined. The main gets the upper bound from a Poincare inequality at a temperature close to 1, and the sibling CriticalSK has lower bounds only.",
+    "key_findings": [
+      "challenges/CriticalSKMixing.lean:67-73",
+      "mains/OAI__MathematicalPhysics__CriticalMixing__Main.lean:14-15",
+      "challenges/CriticalSK.lean:138-142",
+      "CONTENTS.md:5491",
+      "formalization.yaml:1348"
+    ]
+  }
+]

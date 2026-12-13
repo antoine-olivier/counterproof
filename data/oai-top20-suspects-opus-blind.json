@@ -1,0 +1,314 @@
+[
+  {
+    "name": "UniformKServer",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.8,
+    "nl_claim": "overview.tex:304 | CONTENTS.md:2720",
+    "lean_target": "challenges/UniformKServer.lean:200",
+    "defense_of_openai": "Le défi couvre exactement la phrase « On finite rational metrics, a uniform implementation… » ; la partie « every metric space, including infinite unbounded » est couverte par le défi compagnon KServer (challenges/KServer.lean:51, :62), métrique arbitraire de type `MetricSpace X`, constante C uniforme.",
+    "key_findings": [
+      "challenges/UniformKServer.lean:184-198 : une seule machine binaire M et des constantes (c,e,C) quantifiées avant l'instance ; budget polynomial par requête en L + clog2(t+1), ce qui colle à la prose overview.tex:304.",
+      "challenges/UniformKServer.lean:194 : constante additive B choisie après (d,s), donc dépendante de l'instance, ce que la prose reconnaît (« finite instance-dependent additive movement constant »).",
+      "challenges/UniformKServer.lean:186 : restrictions 3 ≤ n, 2 ≤ k < n ; les cas exclus sont dégénérés (k ≥ n couvre tous les points, k = 1 trivial), donc pas de perte de fond.",
+      "challenges/UniformKServer.lean:157-170 : coût espéré = moyenne exacte sur toutes les chaînes de pièces du budget ; adversaire oblivious (∀ w après le choix de M), conforme.",
+      "mains/OAI__Combinatorics__UniformKServer__Main.lean : aucun sorry/axiom/native_decide détecté (grep)."
+    ]
+  },
+  {
+    "name": "PartitionConsistency",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "overview.tex:585 | CONTENTS.md:6071",
+    "lean_target": "challenges/PartitionConsistency.lean:318",
+    "defense_of_openai": "Énoncé syntaxique propre : Con(ZF) → Con(ZF + PP + ACwo + ¬AC), dans un langage pur ∈/= sans urelements, avec un calcul de déduction naturelle classique complet écrit dans le défi.",
+    "key_findings": [
+      "challenges/PartitionConsistency.lean:312 : targetTheory = ZF ∪ {PP, ACwo, AC.neg}, ce qui recouvre les trois affirmations de la prose overview.tex:585 (PP, échec de AC, choix pour familles indexées par ordinaux).",
+      "challenges/PartitionConsistency.lean:226-235 : PP, AC et ACwo sont codés par des graphes de fonctions internes (paires de Kuratowski) ; contrôle d'indices fait à la main sur surjection/injection/choiceOn, aucun décalage repéré.",
+      "challenges/PartitionConsistency.lean:283-311 : ZF complet (schémas de séparation et de remplacement pour toute formule, paramètres universellement clos), pas un fragment fini.",
+      "Règles de Derives (challenges/PartitionConsistency.lean ~60-100) : aucune règle non saine repérée (rename, allI/exE avec variable fraîche) ; donc l'hypothèse Consistent ZF n'est pas rendue fausse et l'implication n'est pas vide. Vérification de lecture seulement, pas de compilation."
+    ]
+  },
+  {
+    "name": "PartitionPrinciple",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.8,
+    "nl_claim": "overview.tex:585 (2e phrase) | CONTENTS.md:6071",
+    "lean_target": "challenges/PartitionPrinciple.lean:262",
+    "defense_of_openai": "Le résultat phare (cohérence relative de PP + ¬AC) est couvert fidèlement par le compagnon PartitionConsistency (challenges/PartitionConsistency.lean:318). Ce défi vise la « separate construction » et le nom d'espace `PartitionPilot` signale un pilote.",
+    "key_findings": [
+      "challenges/PartitionPrinciple.lean:269 : hypothèse supplémentaire `standard : GroundStandardInaccessible M K` (cardinal inaccessible dans le modèle de base, défini l.142) ; la prose overview.tex:585 dit « From any countable transitive model of ZFC », sans grand cardinal. Affaiblissement non reconnu.",
+      "challenges/PartitionPrinciple.lean:270-273 : la conclusion omet « no new countable sequences of ground-model elements » et omet ACwo, deux propriétés annoncées pour cette construction.",
+      "challenges/PartitionPrinciple.lean:270 : N est seulement un sur-ensemble transitif de M.sets satisfaisant ZF ; rien n'impose que N soit une extension symétrique ni qu'il ait les mêmes ordinaux.",
+      "formalization.yaml:1888 : ce défi est listé dans `main_results` (statut global « Partial progress », review « unchecked », formalization.yaml:1137, :2309)."
+    ]
+  },
+  {
+    "name": "CoarseAssembly",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "medium",
+    "confidence": 0.7,
+    "nl_claim": "overview.tex:720 | CONTENTS.md:7587",
+    "lean_target": "challenges/CoarseAssembly.lean:6629",
+    "defense_of_openai": "L'en-tête Lean dit honnêtement « ordinary reduced coarse assembly » (challenges/CoarseAssembly.lean:10) et la prose cite le compagnon réduit (CONTENTS.md:7587, abstract CONTENTS.md:7605). Le main importe `RipsScaleCompatibility` et `SeparatedIndexNaturality` (mains/OAI__Topology__CoarseAssembly.lean), ce qui suggère que les branches non dégénérées sont prouvées ; non vérifiable à l'aveugle.",
+    "key_findings": [
+      "challenges/CoarseAssembly.lean:6226-6230 : `separatedIndexFamily` vaut `if compatibilité then famille réelle else atScale := fun _ => 0`. Si la compatibilité d'échelle échoue, l'application d'assemblage est identiquement nulle et la clause `constructedCoarseAssembly α = 0` (l.6629-6640) devient triviale.",
+      "challenges/CoarseAssembly.lean:5783-5785 : même motif pour l'indice analytique : `if relations A ≤ ker then lift else 0`. Le sens de l'énoncé dépend de deux propositions que l'énoncé ne certifie pas.",
+      "Avec la branche nulle, le théorème se réduit à « KX1 contient une classe d'ordre infini, non nulle après ⊗ℚ » plus la géométrie du graphe ; l'essentiel (noyau de l'assemblage) disparaît.",
+      "challenges/CoarseAssembly.lean:626 et :6489 : TotalRoe = clôture en norme d'opérateurs sur ℓ²(X,H), donc l'algèbre de Roe RÉDUITE. Le titre de la famille 307 parle de l'assemblage MAXIMAL (overview.tex:720) ; non-injectivité réduite n'implique pas non-injectivité maximale. Aucun défi compagnon « maximal » (grep cfgs : seul CoarseAssembly.json).",
+      "Surface de confiance : ~6 600 lignes de définitions sur mesure (K-homologie impaire OddK l.1120-1150, K1 opératoriel l.3745, assemblage l.6197) ; fidélité au morphisme d'assemblage standard non vérifiable par lecture d'énoncé."
+    ]
+  },
+  {
+    "name": "ContinuumCoulombHardness",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.8,
+    "nl_claim": "overview.tex:651 | CONTENTS.md:6931",
+    "lean_target": "challenges/ContinuumCoulombHardness.lean:546 | challenges/ContinuumCoulombHardness.lean:549",
+    "defense_of_openai": "Énoncé autonome (Mathlib seul) : QMA défini par circuits {H, T, CNOT} générés en temps polynomial, réductions many-one déterministes TM2 en temps polynomial, promesse avec écart ≥ 1.",
+    "key_findings": [
+      "challenges/ContinuumCoulombHardness.lean:148-184 : espace H¹ antisymétrique sur spins × positions (dérivées faibles), énergie = cinétique − attraction + répulsion électronique : « full spinful fermionic continuum space » respecté.",
+      "challenges/ContinuumCoulombHardness.lean:480 et :530 : écart `1 ≤ upper − lower`, conforme à « energy-threshold separation of at least one ».",
+      "challenges/ContinuumCoulombHardness.lean:470 : nombre d'électrons codé en UNAIRE, ce qui verrouille « polynomially many electrons ».",
+      "Point mineur : la répulsion noyau-noyau est omise ; la prose parle d'énergie électronique, donc cohérent.",
+      "Point mineur : intégrales de Bochner à valeur 0 si non intégrable (l.163-175) ; pour H¹ les termes de Coulomb sont intégrables (Hardy), donc pas de trou exploitable."
+    ]
+  },
+  {
+    "name": "CartierChartCompactnessSupport",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "medium",
+    "confidence": 0.75,
+    "nl_claim": "overview.tex:212 | CONTENTS.md:1654 (article CONTENTS.md:1670)",
+    "lean_target": "challenges/CartierChartCompactnessSupport.lean:25",
+    "defense_of_openai": "Le nom « Support » signale un lemme auxiliaire ; le docstring du main dit « Local algebra for uniform Cartier sections ». formalization.yaml déclare `scope: \"Partial progress.\"` (formalization.yaml:1137).",
+    "key_findings": [
+      "challenges/CartierChartCompactnessSupport.lean:1-2 : le défi importe `OAI.AlgebraicGeometry.CartierSections.FieldTopology` et `.FieldRetraction`. Les objets de l'énoncé (`closedChartFieldRetraction`, `normalizedWeights`) sont définis par le dépôt de la solution, invisibles et non auditables dans le défi.",
+      "mains/OAI__AlgebraicGeometry__CartierSections__ChartCompactness.lean : la preuve est `(isCompact_normalizedWeights a ha).image (continuous_…)`, soit image compacte par une application continue : contenu mathématique quasi nul au niveau de l'énoncé.",
+      "formalization.yaml:1240 : rangé dans `main_results` alors que l'énoncé n'a aucun lien démontrable avec le titre 066 (compléments klt bornés, conjecture du diviseur de Cartier de Birkar–Shokurov, CONTENTS.md:1672).",
+      "Aucun défi compagnon pour la famille 066 (grep cfgs : complement/klt/Fano/Shokurov absents)."
+    ]
+  },
+  {
+    "name": "CharacterVarietiesAllSeamsSupport",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "medium",
+    "confidence": 0.75,
+    "nl_claim": "overview.tex:130 | CONTENTS.md:666",
+    "lean_target": "challenges/CharacterVarietiesAllSeamsSupport.lean:17",
+    "defense_of_openai": "Nom « Support » honnête ; le docstring du main (« Every seam of the produced marked diagram satisfies its framed flag equation ») décrit une étape combinatoire interne.",
+    "key_findings": [
+      "challenges/CharacterVarietiesAllSeamsSupport.lean:1 : importe `OAI.AlgebraicGeometry.CharacterVarieties.Seams.ProducedEquations` ; la conclusion `D.ProducedMarkedSeamEquations …` est une proposition définie côté solution, invisible ici. Elle pourrait être n'importe quoi, y compris triviale ; l'énoncé ne certifie rien par lui-même.",
+      "challenges/CharacterVarietiesAllSeamsSupport.lean:8-15 : hypothèses `D.Proper`, `hmax`, `hg` portent aussi sur des définitions importées.",
+      "formalization.yaml:1248 : rangé dans `main_results` ; le titre 027 (densité de Zariski potentielle des points entiers sur les variétés de caractères SL_r, overview.tex:130) n'est formalisé nulle part (grep cfgs : aucun compagnon).",
+      "CONTENTS.md:666 porte un lien « [Lean](lean/docs/027.md) » sur le titre, ce qui peut laisser croire à une formalisation du résultat principal."
+    ]
+  },
+  {
+    "name": "TraceIdealTransportSupport",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.8,
+    "nl_claim": "overview.tex:706 | CONTENTS.md:7464",
+    "lean_target": "challenges/TraceIdealTransportSupport.lean:225 | challenges/TraceIdealTransportSupport.lean:229 | challenges/TraceIdealTransportSupport.lean:61",
+    "defense_of_openai": "Défi autonome (Mathlib seul) et mathématiquement correct pour ce qu'il dit : un isomorphisme de cônes de traces transporte le treillis des idéaux fermés. Le suffixe « Support » et le commentaire l.60 (« proof obligations ») reconnaissent le caractère auxiliaire.",
+    "key_findings": [
+      "challenges/TraceIdealTransportSupport.lean:210-218 et :225-231 : seule la transport des idéaux fermés (finIdeal, zeroIdeal) est énoncée ; la classification annoncée (A⊗W⊗K ≅ B⊗W⊗K ⟺ cônes de traces isomorphes, overview.tex:706) n'apparaît pas.",
+      "Aucun compagnon pour la famille 301 (grep cfgs/challenges : Razak/TraceCone seulement ici ; TraceReconstruction et CoordinateTrace portent sur d'autres sujets).",
+      "formalization.yaml:2204-2214 : les lemmes sont listés dans `main_results`.",
+      "challenges/TraceIdealTransportSupport.lean:166 : `ClosedIdeal.weight` via `.choose` d'un théorème du défi ; sans risque (valeur déterminée de façon unique par l'énoncé l.61-66)."
+    ]
+  },
+  {
+    "name": "HilbertCrouzeix",
+    "verdict": "STRENGTH_DROP",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "overview.tex:760 | CONTENTS.md:7938",
+    "lean_target": "challenges/HilbertCrouzeix.lean:115 | challenges/HilbertCrouzeix.lean:121 | challenges/HilbertCrouzeix.lean:131 | challenges/HilbertCrouzeix.lean:136",
+    "defense_of_openai": "L'inégalité de Crouzeix complète est couverte par les compagnons : CompleteCrouzeix (challenges/CompleteCrouzeix.lean:33, dimension finie, constante 2 optimale), DirectCrouzeix (challenges/DirectCrouzeix.lean:34, :37) et surtout CrouzeixHilbert (challenges/CrouzeixHilbert.lean:148, `NonzeroConclusion` l.91-105 en espace de Hilbert quelconque + `SharpConstant` l.137).",
+    "key_findings": [
+      "Aucun des quatre théorèmes du défi n'énonce ‖P[A]‖ ≤ 2 sup_W ‖P‖ pour H non trivial : géométrie de W̄ (l.115), compression finie (l.121), inversibilité des dénominateurs (l.131), cas H sous-singleton (l.136).",
+      "challenges/HilbertCrouzeix.lean:136 : `zeroConclusion [Subsingleton H]`, cas trivial (W(A) = ∅, tout opérateur nul).",
+      "challenges/HilbertCrouzeix.lean:54 : contour choisi par `Classical.epsilon` ; sans incidence ici car aucun énoncé principal ne dépend de la valeur choisie.",
+      "mains/OAI__Analysis__HilbertCrouzeix__Main.lean : 2 lignes d'imports seulement (Calculus, Sharpness)."
+    ]
+  },
+  {
+    "name": "BogomolovPopInjectivity",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.8,
+    "nl_claim": "overview.tex:94 | CONTENTS.md:198 (abstract CONTENTS.md:225)",
+    "lean_target": "challenges/BogomolovPopInjectivity.lean:117",
+    "defense_of_openai": "Le nom du défi dit « Injectivity » ; l'injectivité est énoncée proprement avec les ambiguïtés de Frobenius (l.71-79) et d'unités ℓ-adiques (l.82-90). Le défi n'est pas listé dans formalization.yaml.",
+    "key_findings": [
+      "challenges/BogomolovPopInjectivity.lean:122-124 : seule l'injectivité de la relation graphe (PhiGraph a b ∧ PhiGraph a' b → a = a') est énoncée. La surjectivité, cœur de la reconstruction (« Every compatible isomorphism of these data is induced by a field isomorphism », CONTENTS.md:207, :225), manque.",
+      "La partie K-théorie de Milnor mod ℓ et le cas d'égale caractéristique (overview.tex:94) ne sont formalisés nulle part (grep cfgs : seul BogomolovPopInjectivity.json).",
+      "challenges/BogomolovPopInjectivity.lean:111-115 : si PhiGraph n'était jamais satisfiable l'énoncé serait vide ; satisfiable a priori (K ≅ L), risque faible.",
+      "CONTENTS.md:198 attache « [Lean](lean/docs/009.md) » au titre de reconstruction."
+    ]
+  },
+  {
+    "name": "TotientCompanionZero",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "low",
+    "confidence": 0.85,
+    "nl_claim": "overview.tex:124 | CONTENTS.md:618",
+    "lean_target": "challenges/TotientCompanionZero.lean:95",
+    "defense_of_openai": "Le docstring l.5 annonce « The no-seed alternative » : branche dégénérée assumée. Le résultat principal est couvert par le compagnon TotientAsymptotic (challenges/TotientAsymptotic.lean:118-125 : V(x)/mainTerm → 1 et V(cx)/V(x) → c ; l.128-138 : version pondérée dont ce défi est la dernière clause).",
+    "key_findings": [
+      "challenges/TotientCompanionZero.lean:96 : sous `hno` (aucun totient d avec k·d < ℓ(d)), N k x = 0 découle point par point : v ≤ x et ℓ(v) > kx ≥ kv contredit hno.",
+      "Même argument pour A(fk k) = 0 : ℓ(d) ≤ k·d donne fk k (ℓ(d)/d) = 1 − 1 = 0, donc chaque terme de AH (l.71-85) est nul. Le théorème est trivial.",
+      "Vide pour k = 1 et k = 2 : challenges/TotientAsymptotic.lean:141-145 (`weighted_totient_one_two`) affirme un coefficient positif pour k ∈ {1,2}, ce qui force l'existence d'une graine, donc hno faux pour ces k.",
+      "Aucune affirmation de la prose n'est perdue tant que TotientAsymptotic est compté ; défi sans valeur probante propre."
+    ]
+  },
+  {
+    "name": "CKSBondiPenrose",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.75,
+    "nl_claim": "overview.tex:621 | CONTENTS.md:6399 (article CONTENTS.md:6518-6520)",
+    "lean_target": "challenges/CKSBondiPenrose.lean:3312 | challenges/CKSBondiPenrose.lean:3591",
+    "defense_of_openai": "L'abstract dit que l'inégalité de Bondi s'obtient « Combining this construction with the companion numerical spacetime Penrose theorem » (CONTENTS.md:6520) : la dépendance à un autre théorème est reconnue. Les noms des théorèmes (`area_controlled_end_replacement`, `schwarzschild_equality_examples`) décrivent honnêtement leur contenu. Non listé dans formalization.yaml.",
+    "key_findings": [
+      "Aucune inégalité de Penrose (m_B ≥ √(A/16π)) n'est énoncée : `MainHypotheses` (l.3538-3552) n'apparaît que dans `SchwarzschildExample` (l.3568-3577), qui montre que les hypothèses sont satisfiables et que l'égalité est atteinte.",
+      "Le titre de la famille 260 (inégalité de Penrose spatio-temporelle, toutes dimensions n ≥ 3, overview.tex:621) n'est formalisé par aucun défi (grep cfgs : Penrose/Relativity → seul CKSBondiPenrose.json).",
+      "Le nom du défi « CKSBondiPenrose » suggère l'inégalité de Bondi–Penrose, absente de l'énoncé.",
+      "challenges/CKSBondiPenrose.lean:1530 et :1930 : mesures de volume choisies par `Classical.epsilon` ; si `IsVolume` était insatisfiable, aires et masses seraient des valeurs arbitraires. Risque faible mais trou de confiance dans 3 500 lignes de définitions sur mesure."
+    ]
+  },
+  {
+    "name": "VertexAlgebraNet",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.75,
+    "nl_claim": "overview.tex:661 | CONTENTS.md:7020",
+    "lean_target": "challenges/VertexAlgebraNet.lean:822",
+    "defense_of_openai": "Le cœur « strong locality » est bien formalisé : bornes d'énergie polynomiales + localité des algèbres de champs lissés (`CKLWStrongLocal`, l.731) + réseau conforme irréductible complet (l.783-818 : covariance Möbius/Diff, vide unique et cyclique, énergie positive). Le module solution s'appelle `MinimalComparator`, ce qui assume un énoncé minimal.",
+    "key_findings": [
+      "challenges/VertexAlgebraNet.lean:822-827 : la conclusion omet la rationalité complète du réseau (split, additivité forte, μ-indice fini), l'unitarisabilité des modules simples et l'équivalence de catégories tressées unitaires annoncées en overview.tex:661.",
+      "challenges/VertexAlgebraNet.lean:704-711 : `smoothSmearedField` retombe sur 0 si les bornes d'énergie échouent ; neutralisé car le théorème prouve `PolynomialEnergyBounds` en premier conjoint.",
+      "challenges/VertexAlgebraNet.lean:748, :773 : `flow` et `resolvent` retombent sur 0, `projectiveStandardAction` sur 1 ; une retombée rendrait la structure insatisfiable (vide de norme 1, l.806), pas triviale. Risque faible.",
+      "challenges/VertexAlgebraNet.lean:144-149 : `IsRational` ne quantifie que sur les modules d'un univers v fixé ; sans conséquence pratique (modules admissibles de dimension dénombrable).",
+      "Aucun compagnon (grep cfgs : VertexCover porte sur autre chose)."
+    ]
+  },
+  {
+    "name": "EditApproximation",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "medium",
+    "confidence": 0.65,
+    "nl_claim": "overview.tex:326 | CONTENTS.md:2972",
+    "lean_target": "challenges/EditApproximation.lean:19146",
+    "defense_of_openai": "L'algorithme est concret et fixé dans l'énoncé, pas existentiel (docstring l.6-7 : « retains the concrete binary algorithm and its exact resource accounting »). Garantie (1+ε) avec probabilité ≥ 2/3 pour toute entrée, cas source = target exact, espérance de travail ≤ (N+2)^(1+η) pour tout η > 0 à partir d'un rang, symboles polynomialement bornés : forme fidèle à overview.tex:326.",
+    "key_findings": [
+      "challenges/EditApproximation.lean:18172 : le « temps » est `integerBinaryWorkRawBand`, une comptabilité de travail écrite à la main (fonctions *WithWork*) dans un défi de 19 169 lignes, pas un modèle de machine standard (TM/RAM). Si cette comptabilité sous-compte, la borne N^(1+o(1)) ne dit rien ; l'énoncé ne le garantit pas.",
+      "challenges/EditApproximation.lean:14925 et :8151 : le coût de l'échantillonnage par rejet est une loi analytique posée (échecs géométriques ⊗ tirage uniforme), pas dérivée de pièces de monnaie : modèle idéalisé.",
+      "challenges/EditApproximation.lean:15183-15186 : en dessous de `physicalLargeInput` la loi est un Dirac sur la DP exacte ; sans effet sur l'asymptotique.",
+      "challenges/EditApproximation.lean:10797-10803 : distance d'édition = plus petit script d'insertions/suppressions/substitutions (coût unitaire), conforme.",
+      "Mesures de probabilité normalisées (PMF.uniformOfFintype, l.5534, l.8152), donc pas de gonflement de la probabilité 2/3."
+    ]
+  },
+  {
+    "name": "GrothendieckElementaryExpansion",
+    "verdict": "STRENGTH_DROP",
+    "severity": "low",
+    "confidence": 0.75,
+    "nl_claim": "overview.tex:730 | CONTENTS.md:7685 (abstract CONTENTS.md:7694)",
+    "lean_target": "challenges/GrothendieckElementaryExpansion.lean:465",
+    "defense_of_openai": "L'abstract annonce séparément « We also resolve Henry's pushout conjecture, showing that elementary expansions preserve components and all homotopy groups » : c'est exactement l'énoncé Lean. Le titre de l'article dit « via elementary expansions ».",
+    "key_findings": [
+      "challenges/GrothendieckElementaryExpansion.lean:465-472 : seul le lemme d'expansion élémentaire est énoncé (pushout le long de J_n : D^n → D^{n+1}, l.350, d'un modèle cellulaire = équivalence faible, l.456).",
+      "L'hypothèse d'homotopie elle-même (équivalence des théories homotopiques ∞-groupoïdes / espaces, overview.tex:730) n'est pas formalisée ; elle repose sur la réduction de Henry, hors Lean.",
+      "formalization.yaml:1576 : rangé dans `main_results` ; CONTENTS.md:7685 attache « [Lean](lean/docs/312.md) » au titre.",
+      "mains/OAI__CategoryTheory__Globular__Main.lean : une seule ligne d'import (HomotopyGroups) ; le fichier déclaré par la yaml est ElementaryExpansion.lean."
+    ]
+  },
+  {
+    "name": "BoltzmannNonuniqueness",
+    "verdict": "STRENGTH_DROP",
+    "severity": "high",
+    "confidence": 0.85,
+    "nl_claim": "overview.tex:840 | CONTENTS.md:8797",
+    "lean_target": "challenges/BoltzmannNonuniqueness.lean:204",
+    "defense_of_openai": "La famille 363 liste aussi l'article plus faible du 23 septembre (CONTENTS.md, abstract « Both solutions conserve local mass and total momentum and satisfy the global energy and entropy-dissipation inequalities. On a common initial interval, they are strongly continuous »). L'énoncé Lean correspond fidèlement à cet article-là, et l'admissibilité est soigneuse (intégrabilité des fibres de collision l.162-171 pour bloquer les intégrales de Bochner nulles).",
+    "key_findings": [
+      "challenges/BoltzmannNonuniqueness.lean:185 : seule la quantité de mouvement TOTALE est conservée ; la prose overview.tex:840 annonce la conservation LOCALE exacte de la quantité de mouvement.",
+      "challenges/BoltzmannNonuniqueness.lean:186 : énergie seulement en INÉGALITÉ (energy (F t) ≤ energy f₀) ; la prose annonce la conservation locale exacte de l'énergie cinétique.",
+      "challenges/BoltzmannNonuniqueness.lean:194-200 : continuité forte L¹ seulement sur [0,T] (`StrongEarly`) ; la prose dit « Both are strongly continuous in L¹ » sans restriction, et l'abstract CONTENTS.md:8797+ ajoute l'intégrabilité gain/perte avec tout poids polynomial sur tout intervalle borné, absente.",
+      "La seule conservation locale présente est celle de la masse (l.182). Le trait distinctif du titre (« with exact local conservation ») est donc précisément ce qui manque.",
+      "CONTENTS.md:8797 attache « [Lean](lean/docs/363.md) » au titre ; aucun compagnon (grep cfgs : seul BoltzmannNonuniqueness.json).",
+      "Sévérité high : la propriété retirée (conservation locale exacte) est précisément le trait distinctif du titre. Règle de sévérité appliquée aux 20 : high = titre muni d'un lien [Lean] dont la Lean ressemble au titre mais en retire la propriété distinctive (écart subtil, lecteur trompé) ; medium = écart de force net ou visible ; low = trivial ou reconnu par l'abstract ; info = fidèle ou couvert par un compagnon."
+    ]
+  },
+  {
+    "name": "EinsteinFour",
+    "verdict": "STRENGTH_DROP",
+    "severity": "high",
+    "confidence": 0.8,
+    "nl_claim": "overview.tex:808 | CONTENTS.md:8458",
+    "lean_target": "challenges/EinsteinFour.lean:190 | challenges/EinsteinFour.lean:202 | challenges/EinsteinFour.lean:208",
+    "defense_of_openai": "L'énoncé formalise fidèlement l'article « Positively curved Einstein four-manifolds » listé dans la famille 348 (S^4, CP^2, RP^4 à échelle près). Conventions de courbure vérifiées : R(u,v,v,u) l.67-72, Ricci = trace l.62-65, isométrie métrique via distance riemannienne l.86-94.",
+    "key_findings": [
+      "challenges/EinsteinFour.lean:81-84 : hypothèse de courbure sectionnelle STRICTEMENT positive ; le titre overview.tex:808 porte sur la courbure NON NÉGATIVE (revêtement universel S^4, CP^2 ou S²×S² ronds égaux).",
+      "Le cas S²×S² (rigidité « zero-plane ») et l'écart topologique L² de la courbure de Ricci sans trace (2e phrase d'overview.tex:808) ne sont formalisés nulle part (grep cfgs : seul EinsteinFour.json).",
+      "Le cas strictement positif est un corollaire du cas non négatif, pas l'inverse : la Lean n'implique pas le titre.",
+      "CONTENTS.md:8458 attache « [Lean](lean/docs/348.md) » au titre.",
+      "Sévérité high : même motif que BoltzmannNonuniqueness, la Lean ressemble au titre (classification des Einstein 4D) mais retire sa propriété distinctive (cas non négatif, S²×S²). Règle de sévérité appliquée aux 20 : high = titre muni d'un lien [Lean] dont la Lean ressemble au titre mais en retire la propriété distinctive (écart subtil, lecteur trompé) ; medium = écart de force net ou visible ; low = trivial ou reconnu par l'abstract ; info = fidèle ou couvert par un compagnon."
+    ]
+  },
+  {
+    "name": "LogKodairaFiberNegative",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.75,
+    "nl_claim": "overview.tex:150 | CONTENTS.md:807 (article CONTENTS.md:832-834)",
+    "lean_target": "challenges/LogKodairaFiberNegative.lean:233",
+    "defense_of_openai": "Le nom « FiberNegative » et celui du théorème (`veryGenerally_fiber_negative_branch`) annoncent une seule branche. Le cadre (paires SNC réduites, Supp f*D ⊆ Supp E, lissité des strates hors D) suit l'abstract CONTENTS.md:834. Non listé dans formalization.yaml.",
+    "key_findings": [
+      "challenges/LogKodairaFiberNegative.lean:237-239 : seule la branche κ(F, E_F) = −∞ ⇒ κ(X, E) = −∞ est énoncée. C'est la direction classique facile (restriction des formes pluricanoniques log à une fibre générale).",
+      "L'inégalité de Kodaira log inverse dans le cas κ(F) ≥ 0, qui est l'apport principal (CONTENTS.md:834), et le titre 033 (Campana, inégalité de Popa, overview.tex:150) ne sont pas formalisés (grep cfgs : seul LogKodairaFiberNegative.json).",
+      "challenges/LogKodairaFiberNegative.lean:170-172 : dimension de Kodaira log définie par degré de transcendance des quotients de sections ; conforme.",
+      "Risque mineur de vacuité : si aucun `FiberModel` (l.209-215) n'existait pour la notion locale de SmoothProjectiveVariety, la clause serait vide en y ; non vérifiable sans compiler.",
+      "CONTENTS.md:807 attache « [Lean](lean/docs/033.md) » au titre."
+    ]
+  },
+  {
+    "name": "MemoryPrecision",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.75,
+    "nl_claim": "overview.tex:363 | CONTENTS.md:3359",
+    "lean_target": "challenges/MemoryPrecision.lean:771",
+    "defense_of_openai": "Modèle d'apprenant plus fort que celui de la prose (aléa partagé ω non compté dans la mémoire, compteur de temps t gratuit), donc la borne inférieure n'en est que plus forte. Sortie = état terminal + indice d'arrêt + aléa frais, comme annoncé.",
+    "key_findings": [
+      "challenges/MemoryPrecision.lean:15-19 et :60-67 : mémoire = 2^M états (M bits), transitions aléatoires arbitraires, arrêt possible avant T.",
+      "challenges/MemoryPrecision.lean:781-793 : version pire-cas (succès ≥ 2/3 pour tout signal ⇒ T ≥ c·d·log(1/ε)) seulement pour M ≤ d², soit A = 1.",
+      "challenges/MemoryPrecision.lean:794-801 : borne de succès en (2ε·exp(C(1+M/d²)·B))^((d−1)/2) pour tout M ; avec M = A·d² et succès moyen ≥ 2/3, on en tire T = Ω_A(d·log(1/ε)) pour ε ≤ 1/10 et d grand. Le cas A général est donc couvert, uniformément en ε.",
+      "challenges/MemoryPrecision.lean:277-278 : retombée `else 0` dans `GaussianRegularization` ; elle n'intervient que dans les énoncés auxiliaires du conjoint, pas dans les deux clauses principales.",
+      "formalization.yaml:1800 : listé dans `main_results`."
+    ]
+  },
+  {
+    "name": "SKValue",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.7,
+    "nl_claim": "overview.tex:663 | CONTENTS.md:7036",
+    "lean_target": "challenges/SKValue.lean:163",
+    "defense_of_openai": "La troisième clause (valeur de l'état fondamental = fonctionnelle de Parisi à température nulle pour tout minimiseur, l.168-170) est un énoncé propre et non vide (minimiseur intégrable connu). Le nom « SKValue » ne revendique pas QAOA. La famille 281 compte aussi l'article de support plein, couvert par le compagnon SKFullSupport.",
+    "key_findings": [
+      "Aucun objet quantique dans le défi : le titre 281 (« QAOA approaches the ground-state energy… finite depth and deterministic angles », overview.tex:663) n'est formalisé par aucun défi (grep « QAOA/mixer/transverse » dans challenges/SK*.lean : rien).",
+      "challenges/SKValue.lean:164-167 : les clauses 1 et 2 sont conditionnées par `IsMinimizer` (l.80) et `IsDiffusion` (l.83-90) ; l'existence d'une diffusion X solution de l'EDS à dérive γ(s)·∂ₓΦ n'est pas affirmée. Si elle n'existe pas, ces clauses sont vides.",
+      "challenges/SKValue.lean:60-76 : Φ défini par représentation variationnelle de contrôle stochastique (Auffinger–Chen) ; `gradient` et `curvature` via `deriv`, qui vaut 0 hors différentiabilité : trou de confiance si Φ n'est pas C² en x.",
+      "challenges/SKValue.lean:92-100 : Hamiltonien SK (1/√n)·Σ_{i<j} J_ij σ_i σ_j et état fondamental /n standard.",
+      "CONTENTS.md:7036 attache « [Lean](lean/docs/281.md) » au titre QAOA.",
+      "Sévérité medium et non high : l'écart est total mais visible (aucun objet quantique dans le défi), donc un lecteur du Lean ne peut pas le confondre avec le titre QAOA. Règle de sévérité appliquée aux 20 : high = titre muni d'un lien [Lean] dont la Lean ressemble au titre mais en retire la propriété distinctive (écart subtil, lecteur trompé) ; medium = écart de force net ou visible ; low = trivial ou reconnu par l'abstract ; info = fidèle ou couvert par un compagnon."
+    ]
+  }
+]

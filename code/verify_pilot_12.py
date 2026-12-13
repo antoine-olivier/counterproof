@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Independent verification script for the 12 pilot arXiv papers in
-google-deepmind/formal-papers-2026@704d409/arxiv/
+Independent verification script for the 12 cross-domain pilot arXiv papers
+from google-deepmind/formal-papers-2026@704d409.
 
 Verifies every mechanically checkable counterexample / erratum across all 12 papers
 using exact arithmetic (Fraction, exhaustive finite search, SymPy) and high-precision

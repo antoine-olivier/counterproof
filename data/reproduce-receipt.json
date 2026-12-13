@@ -1,72 +1,153 @@
 {
   "suite": "Counterproof-Formal",
-  "version": "1.0",
+  "version": "2.0.0",
   "offline_only": true,
-  "total_deterministic_witnesses_passed": 35,
-  "total_elapsed_seconds": 12.342,
+  "total_deterministic_witnesses_passed": 168,
+  "total_unique_arxiv_papers_with_witnesses": 163,
+  "total_elapsed_seconds": 66.957,
   "witnesses": [
     {
       "script": "verify_pilot_12.py",
-      "sha256": "70ae5df0b6192f274b16052ebc134493582505eae1011542bfe0cc710b973d04",
+      "sha256": "b3b697ff5deae1d07b9d5f228eb3bd0395af3855ae0cdc90c2b0c0adac58c7d7",
       "verified_papers": 12,
-      "elapsed_seconds": 4.035,
+      "elapsed_seconds": 4.275,
       "exit_code": 0
     },
     {
       "script": "verify_cslg_part1.py",
       "sha256": "b88783900d9fa154ac398452673d584fb45460263aecdf30e1644b265fc24df1",
       "verified_papers": 12,
-      "elapsed_seconds": 3.865,
+      "elapsed_seconds": 4.134,
       "exit_code": 0
     },
     {
       "script": "verify_cslg_part2.py",
       "sha256": "8960a1a67e20fbe4cbad07b3e6107b0c241f7316a9e5a29b3714ec421182ed89",
       "verified_papers": 11,
-      "elapsed_seconds": 4.427,
+      "elapsed_seconds": 4.762,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_quantph_part1.py",
+      "sha256": "c054de99ca0a7f5e6b9e851196a86ee69526bba6dacab64938b0d57740173750",
+      "verified_papers": 11,
+      "elapsed_seconds": 5.092,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_quantph_part2.py",
+      "sha256": "99dc08b138452dc29d9c39b3210a93db108627afb356364f4ade94269c572035",
+      "verified_papers": 11,
+      "elapsed_seconds": 14.457,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_csds_15.py",
+      "sha256": "660afeeaf2523b3919b2a66fbf16dd82f641cebaa750d4d7c5dfac0eb3c46a46",
+      "verified_papers": 15,
+      "elapsed_seconds": 2.945,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_csit_19.py",
+      "sha256": "ea29d72746e7f2ba86b52b725ea2e55216ad87305a86cef8ad014d775d568311",
+      "verified_papers": 19,
+      "elapsed_seconds": 7.308,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_cslo_19.py",
+      "sha256": "b8f13b0f85103ba2d3a0ff4093eab2e001a43f060b901b0f0710994397c32d0d",
+      "verified_papers": 19,
+      "elapsed_seconds": 2.902,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_mathoc_part1.py",
+      "sha256": "329d390c8e40446427b2d9c471aa063cd8711ada277ee5cc6d64235ed443f89e",
+      "verified_papers": 13,
+      "elapsed_seconds": 3.514,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_mathoc_part2.py",
+      "sha256": "2ff34eb6f21515204e04d6abd5860b337e8b513c0f4631c2212c6d26d55c3579",
+      "verified_papers": 13,
+      "elapsed_seconds": 5.679,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_mathoc_part3.py",
+      "sha256": "80d651de608821fa9b6dd0b15f4e8b6f3ecd83f9af0aac2afb50cd56d169d779",
+      "verified_papers": 12,
+      "elapsed_seconds": 5.297,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_mathoc_part4.py",
+      "sha256": "50fb5f5cc510f6fda261f279aec2cad3b15eb76faf59dd1fc0e612e48a96b4d9",
+      "verified_papers": 12,
+      "elapsed_seconds": 3.749,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_verified_false_negatives.py",
+      "sha256": "8cc8d94eb966dd4ebb8fe26ded72ebb632abdf806624795ddafa40fb97ad5d9a",
+      "verified_papers": 8,
+      "elapsed_seconds": 2.809,
       "exit_code": 0
     }
   ],
-  "deepmind_census": {
+  "deepmind_corpus": {
     "pinned_repo": "google-deepmind/formal-papers-2026",
     "pinned_sha": "704d409a167f1834d9c4b31e8c03bba27373ed83",
     "total_2026_arxiv_papers": 4829,
     "total_2020_2026_arxiv_papers": 23173,
     "strict_refute_2026": 570,
-    "matches_latest_arxiv": 535,
-    "version_drift_newer_on_arxiv": 31,
-    "no_version_in_readme": 4,
-    "mentions_megatheorem": 118,
-    "explicit_lean_refute_symbols": 446,
-    "cslg_strict_refute_count": 23,
-    "sha256_census": "7efff9531c01c11b6bc5c71b7dcec874867791562e0db50747732e547627ca8f",
-    "sha256_years": "56197b926ca084b00cebb1557a0a7cc2eeaa33494b2f31e5b43d2189768eeccf"
+    "six_complete_strata_n": 148,
+    "total_unique_refuted_witnesses": 155,
+    "six_strata_verdicts": {
+      "TRUE_MINOR_OR_TYPO": 62,
+      "TRUE_MAJOR_ERRATUM": 71,
+      "VERSION_DRIFT": 5,
+      "NO_REFUTATION_CENSUS_FP": 10
+    },
+    "verified_false_negative_audit_n": 40,
+    "verified_false_negative_verdicts": {
+      "FAITHFUL_VERIFIED": 34,
+      "MISSED_ERRATUM": 4,
+      "SILENT_WEAKENING_OR_OMISSION": 2
+    },
+    "sha256_census": "d092b9fd67ef56207d336708e55743e5f487654dd41c31a9dc2928a15044bed8",
+    "sha256_strata": "f8bb63b7ddadcfa81e1bf3bfbe6ec0121d6cc24e1f024e6eaf08dd1a54ee3ba3",
+    "sha256_verified_clean": "cb73ccd21039b7c585b66e1effe69106d70de5fd5908b36f2f5e0336dff86e5a",
+    "sha256_verified_mega": "19310eedf8a0192983af06bedea29ae22de26e2d9522ab64a7bf760d21db0ebf"
   },
-  "openai_census": {
+  "openai_corpus": {
     "pinned_repo": "openai/math",
     "pinned_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
-    "head_date": "2026-12-12T17:28:30Z",
     "total_cfgs": 456,
-    "total_challenge_lean_files": 715,
-    "total_solution_main_lean_files": 479,
-    "solution_bad_tokens": 0,
-    "non_standard_axioms": 0,
-    "nanoda_off_total": 454,
-    "nanoda_explicit_false": 444,
-    "nanoda_omitted_default_false": 10,
-    "nanoda_true": 2,
-    "definition_names_empty": 455,
-    "challenge_imports_oai": [
-      "ComparatorChallenges/CartierChartCompactnessSupport.json",
-      "ComparatorChallenges/CharacterVarietiesAllSeamsSupport.json"
-    ],
-    "cfg_not_in_formalization_yaml": 227,
-    "yaml_omits_cfg_theorem": 13,
-    "yaml_file_mismatch": 28,
-    "accidental_sorry_in_def": [
-      "NavierStokesVelocity.lean:454 (TapeCodes.half)"
-    ],
-    "sha256_audit": "3119d8c618ba99729126126f11a543b777e09c58a2c153bd31005cf25c3641d3"
+    "total_lean_files": 211642,
+    "total_lean_lines": 38069145,
+    "oai_lean_files": 210925,
+    "oai_lean_lines": 37917704,
+    "oai_real_admit_tactics": 0,
+    "oai_csimp_attributes": 3,
+    "nanoda_off_in_repo": 454,
+    "exhaustive_456_verdicts": {
+      "FAITHFUL_STATEMENT": 353,
+      "STRENGTH_DROP": 95,
+      "VACUITY_OR_TRUST_GAP": 6,
+      "DEFINITION_LOOPHOLE": 2
+    },
+    "real_nanoda_attempted": 22,
+    "real_nanoda_passed": 22,
+    "real_nanoda_failed": 0,
+    "real_nanoda_passed_yet_nonfaithful": 13,
+    "sha256_det": "f3be63320657b09e7a2c552afdba465467dc7b164cead5f1b4fbf8663941ef8a",
+    "sha256_211k_scan": "f2c4a5d99fea3bafdb1aca83ad94fa42fcf0fdb7db68fd605954463fe9fb310e",
+    "sha256_456_audit": "168fc6b6c94534cb8fe84bdc50b004fbbef2d9feff555a63697a2dc392be2c92",
+    "sha256_nanoda": "8f880ed411ef78e0064b1f7315f271429f54e45d5add70b93a932bfe0c454f7c"
   },
   "cross_family_audits": {
     "deepmind_pilot_12": {
@@ -127,23 +208,83 @@
         }
       ]
     },
-    "deepmind_all_35": {
-      "n": 35,
+    "deepmind_quantph_22": {
+      "n": 22,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Opus-5.5-Blind",
+      "left_counts": {
+        "TRUE_MAJOR_ERRATUM": 10,
+        "TRUE_MINOR_OR_TYPO": 12
+      },
+      "right_counts": {
+        "TRUE_MAJOR_ERRATUM": 9,
+        "TRUE_MINOR_OR_TYPO": 13
+      },
+      "exact_matches": 21,
+      "exact_rate": 0.9545,
+      "cohen_kappa": 0.9076,
+      "disagreements": [
+        {
+          "id": "2602.02106",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Opus-5.5-Blind": "TRUE_MINOR_OR_TYPO"
+        }
+      ]
+    },
+    "deepmind_4strata_24": {
+      "n": 24,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Opus-5.5-Blind",
+      "left_counts": {
+        "TRUE_MAJOR_ERRATUM": 12,
+        "TRUE_MINOR_OR_TYPO": 10,
+        "NO_REFUTATION_CENSUS_FP": 2
+      },
+      "right_counts": {
+        "TRUE_MAJOR_ERRATUM": 9,
+        "TRUE_MINOR_OR_TYPO": 13,
+        "NO_REFUTATION_CENSUS_FP": 2
+      },
+      "exact_matches": 21,
+      "exact_rate": 0.875,
+      "cohen_kappa": 0.7844,
+      "disagreements": [
+        {
+          "id": "2603.02031",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Opus-5.5-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
+          "id": "2607.15802",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Opus-5.5-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
+          "id": "2608.08857",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Opus-5.5-Blind": "TRUE_MINOR_OR_TYPO"
+        }
+      ]
+    },
+    "deepmind_all_blind": {
+      "n": 80,
       "left_auditor": "Gemini-4-Neon",
       "right_auditor": "Claude-Blind",
       "left_counts": {
-        "TRUE_MAJOR_ERRATUM": 18,
+        "TRUE_MAJOR_ERRATUM": 39,
         "AMBIGUOUS": 1,
-        "TRUE_MINOR_OR_TYPO": 16
+        "TRUE_MINOR_OR_TYPO": 38,
+        "NO_REFUTATION_CENSUS_FP": 2
       },
       "right_counts": {
-        "TRUE_MAJOR_ERRATUM": 15,
+        "TRUE_MAJOR_ERRATUM": 32,
         "VERSION_DRIFT": 1,
-        "TRUE_MINOR_OR_TYPO": 19
+        "TRUE_MINOR_OR_TYPO": 45,
+        "NO_REFUTATION_CENSUS_FP": 2
       },
-      "exact_matches": 31,
-      "exact_rate": 0.8857,
-      "cohen_kappa": 0.7849,
+      "exact_matches": 72,
+      "exact_rate": 0.9,
+      "cohen_kappa": 0.8138,
       "disagreements": [
         {
           "id": "2601.04490",
@@ -156,12 +297,32 @@
           "Claude-Blind": "TRUE_MINOR_OR_TYPO"
         },
         {
+          "id": "2602.02106",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
           "id": "2602.09127",
           "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
           "Claude-Blind": "TRUE_MINOR_OR_TYPO"
         },
         {
           "id": "2602.18297",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
+          "id": "2603.02031",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
+          "id": "2607.15802",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
+          "id": "2608.08857",
           "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
           "Claude-Blind": "TRUE_MINOR_OR_TYPO"
         }
@@ -198,7 +359,7 @@
     "openai_heavy_15": {
       "n": 15,
       "left_auditor": "Gemini-4-Neon",
-      "right_auditor": "Claude-Blind",
+      "right_auditor": "Claude-Opus-5.5-Blind",
       "left_counts": {
         "FAITHFUL_STATEMENT": 9,
         "STRENGTH_DROP": 4,
@@ -216,54 +377,147 @@
         {
           "id": "DirectCrouzeix",
           "Gemini-4-Neon": "VACUITY_OR_TRUST_GAP",
-          "Claude-Blind": "FAITHFUL_STATEMENT"
+          "Claude-Opus-5.5-Blind": "FAITHFUL_STATEMENT"
         },
         {
           "id": "EffectiveVojta",
           "Gemini-4-Neon": "FAITHFUL_STATEMENT",
-          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+          "Claude-Opus-5.5-Blind": "VACUITY_OR_TRUST_GAP"
         },
         {
           "id": "EffectiveZilberPink",
           "Gemini-4-Neon": "FAITHFUL_STATEMENT",
-          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+          "Claude-Opus-5.5-Blind": "VACUITY_OR_TRUST_GAP"
         },
         {
           "id": "MultitapeWeakETH",
           "Gemini-4-Neon": "FAITHFUL_STATEMENT",
-          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+          "Claude-Opus-5.5-Blind": "VACUITY_OR_TRUST_GAP"
         },
         {
           "id": "UnboundedVojta",
           "Gemini-4-Neon": "FAITHFUL_STATEMENT",
-          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+          "Claude-Opus-5.5-Blind": "VACUITY_OR_TRUST_GAP"
         }
       ]
     },
-    "openai_all_27": {
-      "n": 27,
+    "openai_top20_suspects": {
+      "n": 20,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Opus-5.5-Blind",
+      "left_counts": {
+        "STRENGTH_DROP": 14,
+        "VACUITY_OR_TRUST_GAP": 4,
+        "DEFINITION_LOOPHOLE": 2
+      },
+      "right_counts": {
+        "STRENGTH_DROP": 11,
+        "VACUITY_OR_TRUST_GAP": 5,
+        "FAITHFUL_STATEMENT": 4
+      },
+      "exact_matches": 14,
+      "exact_rate": 0.7,
+      "cohen_kappa": 0.469,
+      "disagreements": [
+        {
+          "id": "ContinuumCoulombHardness",
+          "Gemini-4-Neon": "DEFINITION_LOOPHOLE",
+          "Claude-Opus-5.5-Blind": "FAITHFUL_STATEMENT"
+        },
+        {
+          "id": "EditApproximation",
+          "Gemini-4-Neon": "STRENGTH_DROP",
+          "Claude-Opus-5.5-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "MemoryPrecision",
+          "Gemini-4-Neon": "STRENGTH_DROP",
+          "Claude-Opus-5.5-Blind": "FAITHFUL_STATEMENT"
+        },
+        {
+          "id": "PartitionConsistency",
+          "Gemini-4-Neon": "VACUITY_OR_TRUST_GAP",
+          "Claude-Opus-5.5-Blind": "FAITHFUL_STATEMENT"
+        },
+        {
+          "id": "TotientCompanionZero",
+          "Gemini-4-Neon": "STRENGTH_DROP",
+          "Claude-Opus-5.5-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "UniformKServer",
+          "Gemini-4-Neon": "DEFINITION_LOOPHOLE",
+          "Claude-Opus-5.5-Blind": "FAITHFUL_STATEMENT"
+        }
+      ]
+    },
+    "openai_wave2_30_mixed": {
+      "n": 30,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Opus-5.5-Blind",
+      "left_counts": {
+        "FAITHFUL_STATEMENT": 15,
+        "STRENGTH_DROP": 15
+      },
+      "right_counts": {
+        "FAITHFUL_STATEMENT": 15,
+        "STRENGTH_DROP": 14,
+        "VACUITY_OR_TRUST_GAP": 1
+      },
+      "exact_matches": 29,
+      "exact_rate": 0.9667,
+      "cohen_kappa": 0.9355,
+      "disagreements": [
+        {
+          "id": "SurfaceConeCandidateSupport",
+          "Gemini-4-Neon": "STRENGTH_DROP",
+          "Claude-Opus-5.5-Blind": "VACUITY_OR_TRUST_GAP"
+        }
+      ]
+    },
+    "openai_wave2_30_stratified": {
+      "suspects_n": 15,
+      "suspects_confirmed_nonfaithful": 15,
+      "controls_n": 15,
+      "controls_confirmed_faithful": 15,
+      "binary_exact": 30,
+      "binary_total": 30
+    },
+    "openai_all_blind": {
+      "n": 76,
       "left_auditor": "Gemini-4-Neon",
       "right_auditor": "Claude-Blind",
       "left_counts": {
-        "FAITHFUL_STATEMENT": 21,
-        "STRENGTH_DROP": 4,
-        "VACUITY_OR_TRUST_GAP": 2
+        "FAITHFUL_STATEMENT": 36,
+        "STRENGTH_DROP": 32,
+        "VACUITY_OR_TRUST_GAP": 6,
+        "DEFINITION_LOOPHOLE": 2
       },
       "right_counts": {
-        "FAITHFUL_STATEMENT": 16,
-        "STRENGTH_DROP": 5,
-        "VACUITY_OR_TRUST_GAP": 6
+        "FAITHFUL_STATEMENT": 35,
+        "STRENGTH_DROP": 29,
+        "VACUITY_OR_TRUST_GAP": 12
       },
-      "exact_matches": 20,
-      "exact_rate": 0.7407,
-      "cohen_kappa": 0.4765,
+      "exact_matches": 62,
+      "exact_rate": 0.8158,
+      "cohen_kappa": 0.6974,
       "disagreements": [
+        {
+          "id": "ContinuumCoulombHardness",
+          "Gemini-4-Neon": "DEFINITION_LOOPHOLE",
+          "Claude-Blind": "FAITHFUL_STATEMENT"
+        },
         {
           "id": "DirectCrouzeix",
           "Gemini-4-Neon": "VACUITY_OR_TRUST_GAP",
           "Claude-Blind": "FAITHFUL_STATEMENT"
         },
         {
+          "id": "EditApproximation",
+          "Gemini-4-Neon": "STRENGTH_DROP",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
           "id": "EffectiveVojta",
           "Gemini-4-Neon": "FAITHFUL_STATEMENT",
           "Claude-Blind": "VACUITY_OR_TRUST_GAP"
@@ -274,9 +528,19 @@
           "Claude-Blind": "VACUITY_OR_TRUST_GAP"
         },
         {
+          "id": "MemoryPrecision",
+          "Gemini-4-Neon": "STRENGTH_DROP",
+          "Claude-Blind": "FAITHFUL_STATEMENT"
+        },
+        {
           "id": "MultitapeWeakETH",
           "Gemini-4-Neon": "FAITHFUL_STATEMENT",
           "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "PartitionConsistency",
+          "Gemini-4-Neon": "VACUITY_OR_TRUST_GAP",
+          "Claude-Blind": "FAITHFUL_STATEMENT"
         },
         {
           "id": "RiemannZetaValues",
@@ -289,37 +553,59 @@
           "Claude-Blind": "VACUITY_OR_TRUST_GAP"
         },
         {
+          "id": "SurfaceConeCandidateSupport",
+          "Gemini-4-Neon": "STRENGTH_DROP",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "TotientCompanionZero",
+          "Gemini-4-Neon": "STRENGTH_DROP",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
           "id": "UnboundedVojta",
           "Gemini-4-Neon": "FAITHFUL_STATEMENT",
           "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "UniformKServer",
+          "Gemini-4-Neon": "DEFINITION_LOOPHOLE",
+          "Claude-Blind": "FAITHFUL_STATEMENT"
         }
       ]
     },
-    "tiebreaker_3rd_family": {
-      "model": "gpt-6.2-astra",
-      "protocol": "informed_adjudication_non_blind",
-      "sha256": "e12880570f29f03dbaf2dcba5bd1fec78a54cdb7ae16bc10ee8eefc333e70650",
-      "cases_adjudicated": 3,
-      "votes": {
-        "2601.07116": "TRUE_MAJOR_ERRATUM",
-        "2602.09127": "TRUE_MAJOR_ERRATUM",
-        "2602.18297": "TRUE_MAJOR_ERRATUM"
-      },
-      "threats_to_validity_logged": 4
+    "tiebreaker_v1_astra": {
+      "file": "tiebreaker-3rd-family.json",
+      "sha256": "7cf61e027916bb12724efde20de7f008910728c7a80c80934fb8a11faed3f96b",
+      "keys": [
+        "_metadata",
+        "tiebreaker_votes",
+        "top_4_threats_to_validity"
+      ]
+    },
+    "adjudication_v2_astra": {
+      "file": "adjudication-astra-monument.json",
+      "sha256": "fdb6683b47dc271e67336c334b4ef2705689a930620b3cea37655e8606df0b59",
+      "keys": [
+        "_metadata",
+        "adjudications",
+        "v1_threats_regrade",
+        "v2_residual_threats"
+      ]
     }
   },
   "figures": {
-    "fig1_deepmind_570_census.png": {
-      "bytes": 334294,
-      "sha256": "a29126d676f95e7276a749ce278a8811828c6fbe2bd6aaaae485e5809c6572dc"
+    "fig1_deepmind_6strata_and_verified.png": {
+      "bytes": 530459,
+      "sha256": "b04e12fc8c93e1928a156b798e0a8cc07b914ab08e6ef6267197cefbcd742f44"
     },
-    "fig2_openai_456_trust_boundaries.png": {
-      "bytes": 462364,
-      "sha256": "dab99c494a2fd2729ec0611120e30ce40c2e237285650008040e5fb771c5a780"
+    "fig2_openai_456_and_nanoda.png": {
+      "bytes": 534570,
+      "sha256": "6334fddd3ffe0738d7f127691339410c3ace577e665978d58f18c6e20619f20c"
     },
     "fig3_cross_family_audit_matrix.png": {
-      "bytes": 397990,
-      "sha256": "a6dc77b836591d691a7d8e1b1b0a0ce96a12aa3fbd13687559145dcdf2e9e0c0"
+      "bytes": 466101,
+      "sha256": "c89612c08b3cfbc5fdd36a6c96b2119eb25a0538edf8b7ed5978e138f974a71e"
     }
   }
 }

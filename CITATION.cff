@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Counterproof-Formal: Independent Cross-Family Audit of Frontier AI Formalization Repositories"
-message: "If you use these datasets, offline verification scripts, or audit findings, please cite this repository."
+title: "Counterproof-Formal: Auditing the Verification Gap in Frontier AI Mathematics"
+message: "If you use these datasets, offline witness verifiers, kernel replay logs, or audit findings, please cite this repository."
 type: dataset
 authors:
   - family-names: "Olivier"
@@ -11,21 +11,25 @@ authors:
 repository-code: "https://github.com/antoine-olivier/counterproof-formal"
 url: "https://github.com/antoine-olivier/counterproof-formal"
 abstract: >-
-  Offline-reproducible audit of two flagship 2026 AI mathematical formalization repositories:
-  google-deepmind/formal-papers-2026 (pinned commit 704d409: census of 4,829 arXiv papers,
-  570 strict-refute entries, live arXiv version-drift check, and 35/35 offline Python/SymPy/Z3/mpmath
-  counterexample witnesses including 100% of all 23 flagged cs.LG papers) and github.com/openai/math
-  (pinned commit 0a7d702: static trust-boundary and catalog scan of all 456 ComparatorChallenges,
-  715 challenge files, and 479 top-level solution files, plus 27 cross-family statement-fidelity audits).
+  Offline-reproducible multi-family audit of the two largest 2026 AI-formalized
+  mathematics repositories: google-deepmind/formal-papers-2026 (commit 704d409:
+  4,829 indexed 2026 papers, 100% audit of six complete strict-refute arXiv
+  disciplines totaling 148 papers plus 7 pilot papers, blind false-negative audit
+  of 40 unflagged Verified papers with Lean 4 source verification, and 168 offline
+  deterministic Python/SymPy/Z3/mpmath/NumPy witnesses) and github.com/openai/math
+  (commit 0a7d702: 211,642-file / 38,069,145-line transitive proof-graph scan,
+  exhaustive 456/456 statement-fidelity audit calibrated by 76 blind Claude pairs
+  and live GPT-6.2 Astra source adjudication, plus 22/22 local
+  Lean 4.34.1 and Rust nanoda_bin 0.4.19 dual-kernel replays).
 keywords:
   - formal verification
   - Lean 4
+  - NanoDa
   - AI for mathematics
   - counterexamples
+  - statement fidelity
   - reproducibility
   - cross-family audit
-  - DeepMind formal-papers
-  - OpenAI math
 license: MIT
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-13"

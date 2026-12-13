@@ -1,0 +1,91 @@
+{
+  "adjudications": [
+    {
+      "case_id": "openai/math:PartitionConsistency",
+      "adjudicated_verdict": "FAITHFUL_STATEMENT_WITH_METATHEORETIC_PROOF_BYPASS",
+      "severity": "high",
+      "confidence": "High on the bypass; minimum foundational strength not established.",
+      "decisive_reason": "The two auditors answered different questions. At the December 12, 2026 pin, lean/ComparatorChallenges/PartitionConsistency.lean:61-107,296-320 defines syntactic consistency and states Con(ZF) → Con(T), with T = ZF + PP + ACwo + ¬AC. But lean/OAI/SetTheory/PartitionConsistency/Main.lean:154-168,174-184 first derives Con(T) without a premise from a concrete forcing interpretation, then uses ‘intro _; exact ConcreteSystem.consistent_target’. This is not merely an unused variable: the construction fixes the ambient symmetric system (Models/ConcreteSystem.lean:116-141) and uses well-founded ZFSet names (Forcing/ForcingNames.lean:11-16,35-40 under the same directory). In contrast, the manuscript explicitly says ‘No transitivity or external well-foundedness is asserted’ and describes translating a finite contradiction proof back into ZF (preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/build/sections/metatheory.tex:362-394). ([Lean solution](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/SetTheory/PartitionConsistency/Main.lean), [manuscript deduction](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/build/sections/metatheory.tex))",
+      "exact_report_framing": "The selected Lean theorem has the advertised implication as its type. Its proof derives the consequent in Lean’s ambient foundations; it does not certify the manuscript’s reduction from a possibly externally ill-founded ground or a finite-proof translation in a specified weak metatheory. This is a substantive proof-scope gap, not a false implication, an inconsistent premise, or a kernel defect. No inaccessible cardinal appears as an explicit premise of this target. Use of ZFSet is not a lower-bound proof that an inaccessible cardinal is necessary. The separate transitive-model challenge is not this theorem."
+    },
+    {
+      "case_id": "openai/math:UniformKServer",
+      "adjudicated_verdict": "FAITHFUL_STATEMENT_WITH_DISCLOSED_STARTUP_SLACK",
+      "severity": "info",
+      "confidence": "High.",
+      "decisive_reason": "At the December 12, 2026 pin, lean/ComparatorChallenges/UniformKServer.lean:184-200 chooses one machine and constants before the instance; B is chosen after the metric and starting configuration but before every request word. A legal answer is required on every reachable history and every coin outcome. The solution establishes a terminating certificate search, a finite delay and a suffix bound (lean/OAI/Combinatorics/UniformKServer/Main.lean:22-47,53-68). RawControllerCost.lean:101-121 in that directory explicitly sets B = delay × diameter bound + endpoint term. The TeX says requests ‘may serve an enormous initial number of them using one fixed label’ and gives the paper schedule’s activation time as 2^T_P − 1 (preprints/Uniform-computation-of-the-squared-logarithmic-k-server-bound-September-24-2026/build/source/sections/01-introduction.tex:48-55 and 04-uniform-computation.tex:199-210,215-233). This is more than disclosure of B alone. ([Lean solution](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/UniformKServer/Main.lean), [startup bound](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/UniformKServer/RawControllerCost.lean))",
+      "exact_report_framing": "The finite-rational-metric result gives uniform polynomial bit cost per request, not polynomial time until the competitive suffix activates. The additive constant absorbs startup movement, not uncharged computation. It can dominate an entire practical run, but it cannot grow with the request word on a fixed instance. A policy with unbounded excess movement over the claimed multiple of the offline optimum would still fail. The limitation is explicit in overview.tex:304, CONTENTS.md:2738 and the manuscript. Do not count it as a hidden loophole, a false efficiency claim or a trivialization of the competitive-ratio theorem."
+    },
+    {
+      "case_id": "openai/math:ContinuumCoulombHardness",
+      "adjudicated_verdict": "FAITHFUL_ON_DISPUTED_POINT_FINITE_REACHABLE_ALPHABET",
+      "severity": "info",
+      "confidence": "High on the finite-alphabet argument; no Lean normalization lemma or end-to-end hardness replay is claimed.",
+      "decisive_reason": "The syntactic outlier is real: I checked all 715 challenge Lean files at the December 12, 2026 pin. Seventeen mention TM2ComputableInPolyTime; only this file lacks the explicit all-stack finiteness clause. Both verifier generation and the reduction use the bare predicate (lean/ComparatorChallenges/ContinuumCoulombHardness.lean:286-292,329-337). The controlling dependency is mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 (lean/lake-manifest.json:4-11). In Mathlib/Computability/TuringMachine/Computable.lean:46-70,109-123,147-153,179-188, labels and internal states σ are finite, the input alphabet is finite, and work stacks start empty. In StackTuringMachine.lean:127-134,160-173,197-203, each label has a finite instruction tree and the only symbol-writing instruction is push k f with f : σ → Γ k. For each stack, take the union of the images of its finitely many push sites, plus all possible input symbols for the input stack. These sets are finite. Induction on execution keeps every reachable symbol in them: peek and pop return only a finite state. Thus even a noncomputable function on the ambient alphabet is queried only on a fixed finite table, independent of input length. Recoding those tables gives a finite-alphabet simulation with polynomial time preserved. ([machine bundle](https://raw.githubusercontent.com/leanprover-community/mathlib4/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/Computable.lean), [instruction semantics](https://raw.githubusercontent.com/leanprover-community/mathlib4/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/StackTuringMachine.lean))",
+      "exact_report_framing": "The ambient work-symbol types need not themselves be finite; the symbols reachable by any fixed machine on any encoded input belong to fixed finite sets. The missing field therefore does not provide an infinite lookup oracle or invalidate QMA-hardness on this ground. An explicit finite-alphabet normalization lemma would make the equivalence easier to audit. This is a mathematical simulation argument, not an effective compiler extracted from arbitrary Lean function data and not an independent certification of either full Coulomb reduction."
+    },
+    {
+      "case_id": "google-deepmind/formal-papers-2026:2607.11781v1",
+      "adjudicated_verdict": "MISSED_ERRATUM_UNFLAGGED_REPAIR_OF_GENERAL_WMMSE_UPDATE",
+      "severity": "high",
+      "confidence": "High on the exact discrepancy and README disclosure finding; ‘Verified’ is the audit label, not a literal YAML verdict.",
+      "decisive_reason": "The pinned paper directory does not contain WCL.tex; I read the July 13, 2026 arXiv v1 source instead. WCL.tex:276-280 masks after full inversion; :362-366 prices an active-block eigendecomposition. These operations differ. Take h₀=(1,0), h₁=(1,1), unit weights and receivers, μ=1, and D₀=diag(1,0). Then C=[[3,1],[1,2]] and b₀=(1,0). On w=(x,0) the fixed-multiplier objective, up to a constant, is J(x)=3x²−2x. Exact rational arithmetic gives x_paper=2/5, J=−8/25; x_opt=1/3, J=−1/3; excess=1/75. The active-coordinate error is 20%, not a 20% objective gap. In the December 11, 2026 pin, arxiv/2607.11781/Papers/arxiv_2607_11781/MaskedWMMSE.lean:218-246 establishes support for the literal update; :275-285,307-319,342-350,586-596 assigns stationarity and minimization to the different active-block update. Its header :28-41 and the paper README.md:34-44 name both. Neither tells the reader that the literal update can be suboptimal. ([v1 source archive](https://arxiv.org/src/2607.11781v1), [v1 rendered equations](https://arxiv.org/html/2607.11781v1), [pinned README](https://raw.githubusercontent.com/google-deepmind/formal-papers-2026/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2607.11781/README.md))",
+      "exact_report_framing": "Count one claim-level false negative for our erratum detector: the general constrained WMMSE update in v1 needs a mathematical correction that the paper-level summary does not flag. ‘Silent’ means the inequivalence is not disclosed as an erratum, not that the active-block definition is concealed. The pinned formalization.yaml:48-60 says ‘agent-reviewed’ and refers divergences to the README; it does not certify every printed equation. Complexity.lean:90-104,121-126 bounds a defined active-block cost expression, not execution of the literal full inverse. This example does not refute Proposition 1 under pairwise disjointness AND mutual invisibility (WCL.tex:328-330; DisjointVR.lean:562-584), the reported simulations, or the soundness of Lean. We do not rely on the unreplicated 50/50 trial count."
+    }
+  ],
+  "v1_threats_regrade": [
+    {
+      "id": "T1",
+      "status": "PARTIALLY_CLOSED",
+      "rationale": "Coverage improved in both directions. I counted 4,829 arXiv directories and 456 Comparator configurations at the pins. The project reports complete review of six flagged strata, a 40-paper unflagged review and a primary rating for every configuration. Those designs answer more than the v1 pilot did. They do not establish population precision or recall for DeepMind, error-free labels for OpenAI, or comparable lab accuracy. The selection ledger and individual ratings were not independently available here."
+    },
+    {
+      "id": "T2",
+      "status": "PARTIALLY_CLOSED",
+      "rationale": "Separating lexical screening errors, version drift, documented repairs and README errors fixes a genuine v1 conflation. Two repairs are directly documented at arxiv/2601.17930/README.md:21,49-56 and arxiv/2604.23302/README.md:19-21,50-54. Conversely, the WMMSE example shows why a faithful definition and an optimality theorem on a different definition cannot validate the same claim. A paper-level verdict still cannot validate every allegation or establish fidelity to a different revision."
+    },
+    {
+      "id": "T3",
+      "status": "OPEN",
+      "rationale": "Agreement is better measured, but independent ground truth is still missing. From the reported counts, 73/80 = 91.25%; κ = 0.837 is not reproducible from that fraction without the category marginals and scoring rule. A statement-only reviewer and a proof-inspecting reviewer did not see equivalent evidence. I saw both votes and rationales. This was informed adjudication, not a third blind vote. The unfinished calibration batch supplies no result."
+    },
+    {
+      "id": "T4",
+      "status": "PARTIALLY_CLOSED",
+      "rationale": "The project reports 15/15 completed Lean, Comparator and NanoDa passes, including six targets it judged high-severity on fidelity. If supported by target-level logs, this closes v1’s no-replay gap for those targets only. Referee replay: NO_TOOLCHAIN; the project logs and 168-witness bundle were not supplied. The literal repository-wide ‘zero sorry’ claim is contradicted by intentional challenge holes at lean/ComparatorChallenges/PartitionConsistency.lean:318-320, UniformKServer.lean:198-201 and ContinuumCoulombHardness.lean:546-550. Those holes do not imply sorryAx in the linked solutions."
+    }
+  ],
+  "v2_residual_threats": [
+    {
+      "id": "R1",
+      "threat": "Selected strata and reversed denominators can turn valid sample counts into invalid error rates.",
+      "impact_on_claims": "Ten scraper errors among 148 selected flags estimate neither the false-positive rate among actual negatives nor Gemini’s false-refutation rate. Four misses among 40 selected unflagged papers are not the fraction of all true errata missed. The two corpora also have different sampling units and endpoints.",
+      "exact_mitigation_text": "The six project-reported stratum counts sum to 148. Of these, 71 were major, 62 minor, five version drift and ten lexical-only flags. Thus 71/138 = 51.45% among non-lexical flags INCLUDING drift; 71/133 = 53.38% among the major-or-minor cases alone. Do not call all 138 confirmed current-version errata. The seven additional pilot papers are outside those denominators. Report 10/148 = 6.76% as the lexical-only share of selected flags, 4/40 = 10% as the observed missed-erratum share of reviewed unflagged papers, and zero false Gemini refutations as an observed count in reviewed cases only. Publish selection rules, overlap and inclusion probabilities before estimating population rates. No cross-lab ranking follows."
+    },
+    {
+      "id": "R2",
+      "threat": "One fidelity label conflates the statement, the proof’s foundations, a paper’s headline, and disclosure of a repair.",
+      "impact_on_claims": "PartitionConsistency is faithful in statement but does not certify the intended weak-base deduction. UniformKServer implements a disclosed allowance. Counting both as non-faithful statements would confound two different findings. A catalogued support theorem is not automatically the strongest result available, and a documented repair is not literal fidelity to the original equation.",
+      "exact_mitigation_text": "For each allegation record the exact manuscript revision and claim, the selected Lean declaration, its quantifiers, the proof or replacement declaration, the author’s scope disclosure and any stronger companion. Publish separate ratings for statement fidelity, proof scope, source erratum and disclosure. The catalog calls its scope ‘Partial progress.’ (lean/formalization.yaml:1136-1142). Matching named targets at the pin gives 216 configurations with all targets catalogued, 13 with some and 227 with none. Treat 353/456 and the catalogued-versus-uncatalogued percentages as project-reported, pre-adjudication configuration ratings, not paper-level success rates. Recompute them from the revised ledger; do not infer deliberate selection or concealment from an omission."
+    },
+    {
+      "id": "R3",
+      "threat": "Model agreement can reproduce a shared interpretation; suspect-enriched cross-checks cannot measure corpus-wide accuracy.",
+      "impact_on_claims": "The reported 16/20 confirmations concern selected suspects. A shuffled 15-suspect/15-control batch remains enriched even after shuffling. Shared source summaries, unequal access to proofs, and adjudication after seeing rationales affect what agreement means.",
+      "exact_mitigation_text": "For each pass publish the model and version, prompt, materials shown or withheld, sampling rule, frozen pre-adjudication labels and full confusion matrix. Report agreement separately for suspects and controls and distinguish statement-only review from proof review. κ is inter-rater agreement, not accuracy. Do not pool the pending calibration batch with completed reviews or count this informed referee as blind. Use a probability sample with independent subject-specialist review before making an externally validated accuracy claim."
+    },
+    {
+      "id": "R4",
+      "threat": "A deterministic rerun, an axiom report, a kernel replay and a source-fidelity check certify different things.",
+      "impact_on_claims": "A clean replay can accept a weaker proposition. A reproducible witness can test the wrong revision or rely on uncertified rounding. A lexical scan can count intentional challenge holes or ignore imported dependencies. The two pinned repositories do not, by themselves, authenticate the project’s separate run statistics.",
+      "exact_mitigation_text": "Freeze the release cutoff and publish one row per attempted target, including failures, timeouts, skips and pending jobs. Attach source and dependency SHAs, tool versions, declaration names, original and overridden Comparator configs, export hashes, axiom output and both checker logs. Report static results separately for challenge templates, solution modules and dependencies, with explicit exclusions. For each witness publish its input, exact target, command and whether the result is exact, certified or numerical. The independent referee inspected pinned sources and recomputed the rational counterexample; the reported 15/15 replays, 168/168 witness passes, corpus-wide token totals and reviewer statistics were not independently reproduced here."
+    }
+  ],
+  "_metadata": {
+    "model": "gpt-6.2-astra",
+    "platform": "Antinuous",
+    "thread_ref": "60d43bb3-8c4d-44bc-b346-c830974844da",
+    "run_ref": "5eef7380-dc6e-4a60-867f-5cb3f70a4fa8",
+    "role": "3rd-family informed adjudication and hostile v2.0 methodology re-audit"
+  }
+}

@@ -1,4 +1,4 @@
-name: Offline Witness & Census Verification
+name: Offline Witness & Audit Verification
 
 on:
   push:
@@ -25,5 +25,5 @@ jobs:
       - name: Install minimal verification dependencies
         run: pip install -r requirements.txt
 
-      - name: Replay all 35 deterministic witnesses and census assertions offline
+      - name: Replay all 168 deterministic witnesses and audit invariants offline
         run: python reproduce.py

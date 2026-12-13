@@ -1,0 +1,558 @@
+{
+  "repo": "openai/math",
+  "pinned_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "nanoda_version": "nanoda_bin 0.4.19",
+  "total_attempted": 22,
+  "nanoda_passed": 22,
+  "nanoda_failed": 0,
+  "results": [
+    {
+      "cfg": "ComparatorChallenges/TruffetCounterexample.json",
+      "challenge_module": "ComparatorChallenges.TruffetCounterexample",
+      "solution_module": "OAI.Optimization.Tropical.TruffetCounterexample",
+      "theorem_names": [
+        "OAI.TruffetV4Counterexample.finite_execution_not_optimal"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 2,
+      "transitive_oai_lines": 271,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 32.06,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.TruffetV4Counterexample.finite_execution_not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 35.37,
+      "comparator_stdout_tail": "gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.TruffetCounterexample\nBuilding OAI.Optimization.Tropical.TruffetCounterexample\nBuild completed successfully (8925 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.TruffetV4Counterexample.finite_execution_not_optimal, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Optimization.Tropical.TruffetCounterexample\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/FiniteCongruenceGraph.json",
+      "challenge_module": "ComparatorChallenges.FiniteCongruenceGraph",
+      "solution_module": "OAI.Algebra.Universal.GraphCriterion",
+      "theorem_names": [
+        "OAI.FiniteCongruence.graph_criterion"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 2,
+      "transitive_oai_lines": 471,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 6.57,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.FiniteCongruence.graph_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 16.51,
+      "comparator_stdout_tail": "e, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.FiniteCongruenceGraph\nBuilding OAI.Algebra.Universal.GraphCriterion\nBuild completed successfully (740 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.FiniteCongruence.graph_criterion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Algebra.Universal.GraphCriterion\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/PlaneColoring.json",
+      "challenge_module": "ComparatorChallenges.PlaneColoring",
+      "solution_module": "OAI.Geometry.PlaneColoring.Main",
+      "theorem_names": [
+        "OAI.Problem160.properColoring_seven"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 9,
+      "transitive_oai_lines": 528,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 22.97,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.Problem160.properColoring_seven' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 55.07,
+      "comparator_stdout_tail": "d, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.PlaneColoring\nBuilding OAI.Geometry.PlaneColoring.Main\nBuild completed successfully (8932 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.Problem160.properColoring_seven, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Geometry.PlaneColoring.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/FourRowPermanent.json",
+      "challenge_module": "ComparatorChallenges.FourRowPermanent",
+      "solution_module": "OAI.Combinatorics.Permanent.Main",
+      "theorem_names": [
+        "OAI.FourRow.robust_permanent"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 5,
+      "transitive_oai_lines": 627,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 35.6,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.FourRow.robust_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 52.49,
+      "comparator_stdout_tail": "und, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.FourRowPermanent\nBuilding OAI.Combinatorics.Permanent.Main\nBuild completed successfully (8928 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.FourRow.robust_permanent, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Combinatorics.Permanent.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/PlanarAndersonSpectrum.json",
+      "challenge_module": "ComparatorChallenges.PlanarAndersonSpectrum",
+      "solution_module": "OAI.MathematicalPhysics.PlanarAnderson.Spectrum",
+      "theorem_names": [
+        "OAI.PlanarAnderson.anderson_spectrum_ae"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 1,
+      "transitive_oai_lines": 768,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 23.26,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.PlanarAnderson.anderson_spectrum_ae' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 89.38,
+      "comparator_stdout_tail": "l, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.PlanarAndersonSpectrum\nBuilding OAI.MathematicalPhysics.PlanarAnderson.Spectrum\nBuild completed successfully (8924 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.PlanarAnderson.anderson_spectrum_ae, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.MathematicalPhysics.PlanarAnderson.Spectrum\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/HilbertCrouzeix.json",
+      "challenge_module": "ComparatorChallenges.HilbertCrouzeix",
+      "solution_module": "OAI.Analysis.HilbertCrouzeix.Main",
+      "theorem_names": [
+        "OAI.HilbertCrouzeix.numericalClosure_geometry",
+        "OAI.HilbertCrouzeix.exists_finite_compression",
+        "OAI.HilbertCrouzeix.rational_denominator_isUnit",
+        "OAI.HilbertCrouzeix.zeroConclusion"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 7,
+      "transitive_oai_lines": 851,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 37.59,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.HilbertCrouzeix.numericalClosure_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.HilbertCrouzeix.exists_finite_compression' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.HilbertCrouzeix.rational_denominator_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.HilbertCrouzeix.zeroConclusion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 120.61,
+      "comparator_stdout_tail": ".shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.HilbertCrouzeix\nBuilding OAI.Analysis.HilbertCrouzeix.Main\nBuild completed successfully (8930 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.HilbertCrouzeix.numericalClosure_geometry, OAI.HilbertCrouzeix.exists_finite_compression, OAI.HilbertCrouzeix.rational_denominator_isUnit, OAI.HilbertCrouzeix.zeroConclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Analysis.HilbertCrouzeix.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/HadamardCubeFiber.json",
+      "challenge_module": "ComparatorChallenges.HadamardCubeFiber",
+      "solution_module": "OAI.LinearAlgebra.Hadamard.Main",
+      "theorem_names": [
+        "OAI.HadamardSix.rowRatio_cubeFiber_sum_zero"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 6,
+      "transitive_oai_lines": 986,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 33.7,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.HadamardSix.rowRatio_cubeFiber_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 50.36,
+      "comparator_stdout_tail": ".choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.HadamardCubeFiber\nBuilding OAI.LinearAlgebra.Hadamard.Main\nBuild completed successfully (8929 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.HadamardSix.rowRatio_cubeFiber_sum_zero, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.LinearAlgebra.Hadamard.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/HoneycombFreeEnergy.json",
+      "challenge_module": "ComparatorChallenges.HoneycombFreeEnergy",
+      "solution_module": "OAI.Probability.Honeycomb.FreeEnergy",
+      "theorem_names": [
+        "OAI.HoneycombForce.logPartition_tendsto"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 1,
+      "transitive_oai_lines": 986,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 14.62,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.HoneycombForce.logPartition_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 51.38,
+      "comparator_stdout_tail": " Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.HoneycombFreeEnergy\nBuilding OAI.Probability.Honeycomb.FreeEnergy\nBuild completed successfully (8924 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.HoneycombForce.logPartition_tendsto, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Probability.Honeycomb.FreeEnergy\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/GrahamSpherical.json",
+      "challenge_module": "ComparatorChallenges.GrahamSpherical",
+      "solution_module": "OAI.Combinatorics.SphericalRamsey.Main",
+      "theorem_names": [
+        "OAI.GrahamSpherical.full_main"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 18,
+      "transitive_oai_lines": 987,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 27.46,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.GrahamSpherical.full_main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 72.21,
+      "comparator_stdout_tail": "al.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.GrahamSpherical\nBuilding OAI.Combinatorics.SphericalRamsey.Main\nBuild completed successfully (2675 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.GrahamSpherical.full_main, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Combinatorics.SphericalRamsey.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/TraceIdealTransportSupport.json",
+      "challenge_module": "ComparatorChallenges.TraceIdealTransportSupport",
+      "solution_module": "OAI.Analysis.TraceCone.IdealTransport",
+      "theorem_names": [
+        "OAI.TraceConeClassification.TraceConeEquiv.idealOrderIso_finIdeal",
+        "OAI.TraceConeClassification.TraceConeEquiv.idealOrderIso_zeroIdeal",
+        "OAI.TraceConeClassification.closed_ideal_weight_exists",
+        "OAI.TraceConeClassification.ExtendedTrace.zero_mem_finiteSquareSet",
+        "OAI.TraceConeClassification.ExtendedTrace.star_mem_finiteSquareSet",
+        "OAI.TraceConeClassification.ExtendedTrace.smul_mem_finiteSquareSet",
+        "OAI.TraceConeClassification.ExtendedTrace.add_mem_finiteSquareSet",
+        "OAI.TraceConeClassification.ExtendedTrace.mul_mem_finiteSquareSet_left",
+        "OAI.TraceConeClassification.ExtendedTrace.isClosed_finiteIdeal",
+        "OAI.TraceConeClassification.ExtendedTrace.mul_mem_finiteIdeal_left",
+        "OAI.TraceConeClassification.ExtendedTrace.mul_mem_finiteIdeal_right",
+        "OAI.TraceConeClassification.ExtendedTrace.lowerSemicontinuous_supportWeight",
+        "OAI.TraceConeClassification.ClosedIdeal.weight_idempotent",
+        "OAI.TraceConeClassification.ClosedIdeal.finiteIdeal_weight",
+        "OAI.TraceConeClassification.ClosedIdeal.le_iff_add_weight",
+        "OAI.TraceConeClassification.ExtendedTrace.idempotent_eq_weight",
+        "OAI.TraceConeClassification.closedIdealEquivOfAdditive_weight"
+      ],
+      "orig_enable_nanoda": true,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 3,
+      "transitive_oai_lines": 1150,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 31.89,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.TraceConeClassification.TraceConeEquiv.idealOrderIso_finIdeal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.TraceConeClassification.TraceConeEquiv.idealOrderIso_zeroIdeal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.TraceConeClassification.closed_ideal_weight_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OAI.TraceConeClassification.ExtendedTrace.zero_mem_finiteSquareSet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.TraceConeClassification.ExtendedTrace.star_mem_finiteSquareSet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.TraceConeClassification.ExtendedTrace.smul_mem_finiteSquareSet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.TraceConeClassification.ExtendedTrace.add_mem_finiteSquareSet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.TraceConeClassification.ExtendedTrace.mul_mem_finiteSquareSet_left' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.TraceConeClassification.ExtendedTrace.isClosed_finiteIdeal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'OAI.TraceConeClassification.ExtendedTrace.mul",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 159.02,
+      "comparator_stdout_tail": "dTrace.mul_mem_finiteIdeal_left, OAI.TraceConeClassification.ExtendedTrace.mul_mem_finiteIdeal_right, OAI.TraceConeClassification.ExtendedTrace.lowerSemicontinuous_supportWeight, OAI.TraceConeClassification.ClosedIdeal.weight_idempotent, OAI.TraceConeClassification.ClosedIdeal.finiteIdeal_weight, OAI.TraceConeClassification.ClosedIdeal.le_iff_add_weight, OAI.TraceConeClassification.ExtendedTrace.idempotent_eq_weight, OAI.TraceConeClassification.closedIdealEquivOfAdditive_weight, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Analysis.TraceCone.IdealTransport\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/AbhyankarSathaye.json",
+      "challenge_module": "ComparatorChallenges.AbhyankarSathaye",
+      "solution_module": "OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample",
+      "theorem_names": [
+        "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 1460,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 24.73,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.AbhyankarSathaye.exists_noncoordinate_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 36.1,
+      "comparator_stdout_tail": ", Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.AbhyankarSathaye\nBuilding OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample\nBuild completed successfully (1618 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.AbhyankarSathaye.exists_noncoordinate_polynomial, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/CartierChartCompactnessSupport.json",
+      "challenge_module": "ComparatorChallenges.CartierChartCompactnessSupport",
+      "solution_module": "OAI.AlgebraicGeometry.CartierSections.ChartCompactness",
+      "theorem_names": [
+        "OAI.CartierSections.isCompact_closedChartFieldRetraction_cone"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 13,
+      "transitive_oai_lines": 1633,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 22.18,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.CartierSections.isCompact_closedChartFieldRetraction_cone' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 104.04,
+      "comparator_stdout_tail": "eq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.CartierChartCompactnessSupport\nBuilding OAI.AlgebraicGeometry.CartierSections.ChartCompactness\nBuild completed successfully (3287 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.CartierSections.isCompact_closedChartFieldRetraction_cone, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.AlgebraicGeometry.CartierSections.ChartCompactness\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/EuclideanRamseyNine.json",
+      "challenge_module": "ComparatorChallenges.EuclideanRamseyNine",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.NineStatement",
+      "theorem_names": [
+        "OAI.EuclideanRamsey.NineStatement.nine_circle_configuration"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 16,
+      "transitive_oai_lines": 1914,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 54.87,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.EuclideanRamsey.NineStatement.nine_circle_configuration' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 71.53,
+      "comparator_stdout_tail": "cd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.EuclideanRamseyNine\nBuilding OAI.Combinatorics.EuclideanRamsey.NineStatement\nBuild completed successfully (8939 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.EuclideanRamsey.NineStatement.nine_circle_configuration, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Combinatorics.EuclideanRamsey.NineStatement\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/TriangularCovering.json",
+      "challenge_module": "ComparatorChallenges.TriangularCovering",
+      "solution_module": "OAI.Geometry.TriangularCovering.Main",
+      "theorem_names": [
+        "OAI.TriangularCovering.main"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 9,
+      "transitive_oai_lines": 2256,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 42.87,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.TriangularCovering.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 115.52,
+      "comparator_stdout_tail": "sical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.TriangularCovering\nBuilding OAI.Geometry.TriangularCovering.Main\nBuild completed successfully (8932 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.TriangularCovering.main, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Geometry.TriangularCovering.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/GaussianFiniteEntropy.json",
+      "challenge_module": "ComparatorChallenges.GaussianFiniteEntropy",
+      "solution_module": "OAI.Probability.Localization.Main",
+      "theorem_names": [
+        "OAI.RepeatedLocalization.FiniteEntropy.finite_expected_regularization"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 2428,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 71.12,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.RepeatedLocalization.FiniteEntropy.finite_expected_regularization' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 103.97,
+      "comparator_stdout_tail": ", Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.GaussianFiniteEntropy\nBuilding OAI.Probability.Localization.Main\nBuild completed successfully (8938 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.RepeatedLocalization.FiniteEntropy.finite_expected_regularization, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Probability.Localization.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/ProjectionVolume.json",
+      "challenge_module": "ComparatorChallenges.ProjectionVolume",
+      "solution_module": "OAI.Geometry.ProjectionVolume.ProductCounterexample",
+      "theorem_names": [
+        "OAI.Paper092.product_counterexample"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 29,
+      "transitive_oai_lines": 3031,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 62.96,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.Paper092.product_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 147.5,
+      "comparator_stdout_tail": "mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.ProjectionVolume\nBuilding OAI.Geometry.ProjectionVolume.ProductCounterexample\nBuild completed successfully (8952 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.Paper092.product_counterexample, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Geometry.ProjectionVolume.ProductCounterexample\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/BufferedIsing.json",
+      "challenge_module": "ComparatorChallenges.BufferedIsing",
+      "solution_module": "OAI.Probability.Ising.Main",
+      "theorem_names": [
+        "OAI.BufferedIsing.finite_graph_comparison"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 3129,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 67.25,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.BufferedIsing.finite_graph_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 73.71,
+      "comparator_stdout_tail": "sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.BufferedIsing\nBuilding OAI.Probability.Ising.Main\nBuild completed successfully (8938 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.BufferedIsing.finite_graph_comparison, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Probability.Ising.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/CommutingDerivations.json",
+      "challenge_module": "ComparatorChallenges.CommutingDerivations",
+      "solution_module": "OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain",
+      "theorem_names": [
+        "OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 32,
+      "transitive_oai_lines": 3272,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 20.01,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 49.39,
+      "comparator_stdout_tail": "t.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.CommutingDerivations\nBuilding OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain\nBuild completed successfully (1695 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/FormulaHitting.json",
+      "challenge_module": "ComparatorChallenges.FormulaHitting",
+      "solution_module": "OAI.Algebra.FormulaHitting.Hitting",
+      "theorem_names": [
+        "OAI.NCHitting.universal_hitting"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 24,
+      "transitive_oai_lines": 3305,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 21.29,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.NCHitting.universal_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 45.32,
+      "comparator_stdout_tail": "Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.FormulaHitting\nBuilding OAI.Algebra.FormulaHitting.Hitting\nBuild completed successfully (2100 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.NCHitting.universal_hitting, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Algebra.FormulaHitting.Hitting\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/MidpointLenses.json",
+      "challenge_module": "ComparatorChallenges.MidpointLenses",
+      "solution_module": "OAI.Analysis.SegmentLenses.Main",
+      "theorem_names": [
+        "OAI.SegmentLenses.midpoint_lens_main"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 11,
+      "transitive_oai_lines": 3308,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 94.09,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.SegmentLenses.midpoint_lens_main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 98.13,
+      "comparator_stdout_tail": " Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.MidpointLenses\nBuilding OAI.Analysis.SegmentLenses.Main\nBuild completed successfully (8934 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.SegmentLenses.midpoint_lens_main, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Analysis.SegmentLenses.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/BogomolovPopInjectivity.json",
+      "challenge_module": "ComparatorChallenges.BogomolovPopInjectivity",
+      "solution_module": "OAI.Algebra.BogomolovPop.Injectivity",
+      "theorem_names": [
+        "OAI.BogomolovPop.main_graph_injective"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 5,
+      "transitive_oai_lines": 3344,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 58.08,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.BogomolovPop.main_graph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 126.79,
+      "comparator_stdout_tail": "at.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.BogomolovPopInjectivity\nBuilding OAI.Algebra.BogomolovPop.Injectivity\nBuild completed successfully (8928 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.BogomolovPop.main_graph_injective, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Algebra.BogomolovPop.Injectivity\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    },
+    {
+      "cfg": "ComparatorChallenges/DoublingHilbert.json",
+      "challenge_module": "ComparatorChallenges.DoublingHilbert",
+      "solution_module": "OAI.Geometry.DoublingHilbert.Main",
+      "theorem_names": [
+        "OAI.DoublingHilbert.main"
+      ],
+      "orig_enable_nanoda": false,
+      "forced_enable_nanoda": true,
+      "transitive_oai_modules": 12,
+      "transitive_oai_lines": 3471,
+      "lake_build_rc": 0,
+      "lake_build_seconds": 79.32,
+      "lake_build_err": "",
+      "print_axioms": {
+        "rc": 0,
+        "stdout": "'OAI.DoublingHilbert.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<repo>/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<repo>/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<repo>/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: reposi"
+      },
+      "comparator_nanoda_rc": 0,
+      "comparator_nanoda_seconds": 158.66,
+      "comparator_stdout_tail": ".sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.DoublingHilbert\nBuilding OAI.Geometry.DoublingHilbert.Main\nBuild completed successfully (8935 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.DoublingHilbert.main, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Geometry.DoublingHilbert.Main\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!",
+      "comparator_stderr_tail": "unterproof-oai/math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<repo>/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<repo>/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<repo>/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<repo>/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<repo>/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<repo>/lean/.lake/packages/genl' has local changes\nwarning: tate-curves-theta: repository '<repo>/lean/.lake/packages/tate-curves-theta' has local changes\nwarning: iut: repository '<repo>/lean/.lake/packages/iut' has local changes"
+    }
+  ]
+}

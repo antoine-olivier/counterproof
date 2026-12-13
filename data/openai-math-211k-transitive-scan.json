@@ -1,0 +1,5178 @@
+{
+  "repo": "openai/math",
+  "pinned_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "total_lean_files_excl_lake": 211642,
+  "total_lean_lines_excl_lake": 38069145,
+  "oai_lean_files": 210925,
+  "oai_lean_lines": 37917704,
+  "dir_counts": {
+    "ComparatorChallenges": 715,
+    "OAI": 210925,
+    "(root)": 2
+  },
+  "oai_bad_token_totals": {
+    "admit": 206,
+    "csimp": 3
+  },
+  "oai_bad_sample_files": {
+    "admit": [
+      {
+        "module": "OAI.AlgebraicGeometry.ZilberPink.Jacobi.CurveInduction.Interior",
+        "count": 1
+      },
+      {
+        "module": "OAI.AlgebraicGeometry.ZilberPink.Jacobi.CurveInduction.System",
+        "count": 1
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.DiagonalCalendarOriginalSelectionWriter",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.DiagonalSignedDemandCapacity",
+        "count": 1
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.DiagonalSignedDemandPacket",
+        "count": 3
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.DiagonalSignedPacketAdmission",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.DiagonalSignedSewnCellLoads",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.DiagonalSignedSewnWidth",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.FiniteEvaluatorCells",
+        "count": 3
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.FiniteEvaluatorCellsCube",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.FiniteEvaluatorHistories",
+        "count": 6
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.TeamSiteStop",
+        "count": 3
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.TeamSiteSupply",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.TeamSiteSupplyDeterminism",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.TeamSiteSupplyGuard",
+        "count": 3
+      },
+      {
+        "module": "OAI.Computability.BorderVNP.TeamSiteTimedStop",
+        "count": 3
+      },
+      {
+        "module": "OAI.Computability.MultitapeWeakETH.Replay",
+        "count": 7
+      },
+      {
+        "module": "OAI.Computability.NearSquareRoot.FixedCandidateCRTBudgetNative",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.NearSquareRoot.FixedCandidateCRTJoint",
+        "count": 1
+      },
+      {
+        "module": "OAI.Computability.NearSquareRoot.FixedCandidateCRTKernelCases",
+        "count": 4
+      },
+      {
+        "module": "OAI.Computability.NearSquareRoot.FixedCandidateCRTLarge",
+        "count": 1
+      },
+      {
+        "module": "OAI.Computability.NearSquareRoot.PhysicalWalshEffectiveRoutes",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.NearSquareRoot.PhysicalWalshNodeEnvelope",
+        "count": 8
+      },
+      {
+        "module": "OAI.Computability.NearSquareRoot.PhysicalWalshRouterClock",
+        "count": 6
+      },
+      {
+        "module": "OAI.Computability.NearSquareRoot.PhysicalWalshXorSquareClock",
+        "count": 3
+      },
+      {
+        "module": "OAI.Computability.VPVNP.CompressorChoiceRAM",
+        "count": 2
+      },
+      {
+        "module": "OAI.Computability.VPVNP.CompressorDefaultSelection",
+        "count": 1
+      },
+      {
+        "module": "OAI.Computability.VPVNP.CompressorRecordChoices",
+        "count": 3
+      },
+      {
+        "module": "OAI.Computability.VPVNP.MotifAdmission",
+        "count": 4
+      },
+      {
+        "module": "OAI.Computability.VPVNP.MotifConversion",
+        "count": 2
+      },
+      {
+        "module": "OAI.Hierarchy.DescentDatedMatchedRoutedArguments",
+        "count": 3
+      },
+      {
+        "module": "OAI.Hierarchy.DescentDatedOriginalRegisteredHeads",
+        "count": 4
+      },
+      {
+        "module": "OAI.Hierarchy.DescentDatedOriginalTaggedHeads",
+        "count": 4
+      },
+      {
+        "module": "OAI.Hierarchy.DescentDatedRegisteredTicketBoard",
+        "count": 22
+      },
+      {
+        "module": "OAI.Hierarchy.DescentDatedTaggedTicketBoard",
+        "count": 8
+      },
+      {
+        "module": "OAI.Hierarchy.DescentDatedTicketPreparationTotal",
+        "count": 17
+      },
+      {
+        "module": "OAI.Hierarchy.DescentNamedCutVectorPages",
+        "count": 4
+      },
+      {
+        "module": "OAI.Hierarchy.DescentNamedProfiledCalendarRate",
+        "count": 4
+      },
+      {
+        "module": "OAI.Hierarchy.DescentReachedAtomFieldRAM",
+        "count": 10
+      },
+      {
+        "module": "OAI.Hierarchy.DescentScalarActorTickets",
+        "count": 3
+      }
+    ],
+    "csimp": [
+      {
+        "module": "OAI.Combinatorics.LowSpaceSubsetSum.Search.BudgetedOuterLoop",
+        "count": 1
+      },
+      {
+        "module": "OAI.Combinatorics.LowSpaceSubsetSum.Search.BudgetedReplayLoops",
+        "count": 2
+      }
+    ]
+  },
+  "oai_meta_token_totals": {
+    "run_cmd": 127,
+    "modifyEnv": 115,
+    "macro": 355,
+    "elab": 635
+  },
+  "challenge_bad_token_totals": {
+    "sorry": 631
+  },
+  "total_cfgs": 456,
+  "challenges_with_transitive_bad_tokens_count": 7,
+  "challenges_with_transitive_bad_tokens": [
+    {
+      "cfg": "ComparatorChallenges/ArithmeticHierarchy.json",
+      "solution_module": "OAI.Hierarchy.Strict",
+      "transitive_oai_modules": 21408,
+      "transitive_oai_lines": 2514288,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 167
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.ThreeFlat.Diagonal.PhysicalRefreshCall",
+          "OAI.Hierarchy.GridChosenReceiverPrefix",
+          "OAI.Hierarchy.ProtocolRAMCatalystArchiveRank",
+          "OAI.Hierarchy.DescentTerminalNativeContraction",
+          "OAI.Hierarchy.ProbeFeed",
+          "OAI.Computability.BorderVNP.DiagonalSignedSewnCellLoads",
+          "OAI.Hierarchy.DescentDatedMatchedRoutedArguments",
+          "OAI.Computability.VPVNP.CompressorDefaultSelection",
+          "OAI.Computability.BorderVNP.TeamSiteStop",
+          "OAI.Computability.VPVNP.MotifConversion"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "elab": 580,
+        "run_cmd": 114,
+        "modifyEnv": 100,
+        "macro": 59
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/EffectiveZilberPink.json",
+      "solution_module": "OAI.AlgebraicGeometry.ZilberPink.EffectiveTheorems",
+      "transitive_oai_modules": 13519,
+      "transitive_oai_lines": 2560157,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 5
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.AlgebraicGeometry.ZilberPink.Jacobi.CurveInduction.Interior",
+          "OAI.NumberTheory.Transcendence.PeriodBounds.HodgeBounds.FourierGates.ActualArrays",
+          "OAI.NumberTheory.Transcendence.PeriodBounds.HodgeBounds.FourierGates.Actual",
+          "OAI.NumberTheory.Transcendence.PeriodBounds.HodgeBounds.FourierGates.VariationBounds",
+          "OAI.AlgebraicGeometry.ZilberPink.Jacobi.CurveInduction.System"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "macro": 259,
+        "elab": 33
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/ExactFourier.json",
+      "solution_module": "OAI.LinearAlgebra.FiniteFourier.Main",
+      "transitive_oai_modules": 8115,
+      "transitive_oai_lines": 1018609,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 36
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.BorderVNP.TeamSiteSupplyGuard",
+          "OAI.Computability.BorderVNP.TeamSiteTimedStop",
+          "OAI.Computability.BorderVNP.DiagonalSignedSewnCellLoads",
+          "OAI.Computability.BorderVNP.DiagonalSignedDemandPacket",
+          "OAI.Computability.BorderVNP.FiniteEvaluatorCellsCube",
+          "OAI.Computability.BorderVNP.TeamSiteStop",
+          "OAI.Computability.BorderVNP.DiagonalSignedPacketAdmission",
+          "OAI.Computability.BorderVNP.DiagonalSignedDemandCapacity",
+          "OAI.Computability.BorderVNP.FiniteEvaluatorHistories",
+          "OAI.Computability.BorderVNP.DiagonalCalendarOriginalSelectionWriter"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "elab": 276,
+        "macro": 34,
+        "run_cmd": 8
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/MultitapeWeakETH.json",
+      "solution_module": "OAI.Computability.MultitapeWeakETH.NearRoot",
+      "transitive_oai_modules": 5571,
+      "transitive_oai_lines": 806611,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 46
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.NearSquareRoot.PhysicalWalshNodeEnvelope",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTBudgetNative",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshXorSquareClock",
+          "OAI.Computability.VPVNP.MotifAdmission",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshEffectiveRoutes",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTKernelCases",
+          "OAI.Computability.MultitapeWeakETH.Replay",
+          "OAI.Computability.VPVNP.CompressorChoiceRAM",
+          "OAI.Computability.VPVNP.CompressorDefaultSelection",
+          "OAI.Computability.VPVNP.CompressorRecordChoices"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "macro": 35,
+        "elab": 3
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/NearSquareRootMultiplication.json",
+      "solution_module": "OAI.Computability.NearSquareRoot.Main",
+      "transitive_oai_modules": 3225,
+      "transitive_oai_lines": 428412,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 27
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.NearSquareRoot.PhysicalWalshNodeEnvelope",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshEffectiveRoutes",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTLarge",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTBudgetNative",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTJoint",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshRouterClock",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTKernelCases",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshXorSquareClock"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "macro": 3,
+        "elab": 3
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/Sunflower.json",
+      "solution_module": "OAI.Combinatorics.Sunflower.FixedBase",
+      "transitive_oai_modules": 7272,
+      "transitive_oai_lines": 892535,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 36
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.BorderVNP.TeamSiteSupplyGuard",
+          "OAI.Computability.BorderVNP.TeamSiteTimedStop",
+          "OAI.Computability.BorderVNP.DiagonalSignedSewnCellLoads",
+          "OAI.Computability.BorderVNP.DiagonalSignedDemandPacket",
+          "OAI.Computability.BorderVNP.FiniteEvaluatorCellsCube",
+          "OAI.Computability.BorderVNP.TeamSiteStop",
+          "OAI.Computability.BorderVNP.DiagonalSignedPacketAdmission",
+          "OAI.Computability.BorderVNP.DiagonalSignedDemandCapacity",
+          "OAI.Computability.BorderVNP.FiniteEvaluatorHistories",
+          "OAI.Computability.BorderVNP.DiagonalCalendarOriginalSelectionWriter"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "elab": 276,
+        "macro": 34,
+        "run_cmd": 8
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/VPVNP.json",
+      "solution_module": "OAI.Computability.VPVNP.ClassSeparation",
+      "transitive_oai_modules": 3189,
+      "transitive_oai_lines": 476137,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 12
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.VPVNP.CompressorDefaultSelection",
+          "OAI.Computability.VPVNP.CompressorRecordChoices",
+          "OAI.Computability.VPVNP.MotifConversion",
+          "OAI.Computability.VPVNP.CompressorChoiceRAM",
+          "OAI.Computability.VPVNP.MotifAdmission"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "macro": 45
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "cfg": "ComparatorChallenges/MUBSix.json",
+      "solution_module": "OAI.Analysis.MutuallyUnbiased.Main",
+      "transitive_oai_modules": 3381,
+      "transitive_oai_lines": 2838008,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CycleCliqueRamsey.json",
+      "solution_module": "OAI.Combinatorics.Ramsey.CycleClique.Main",
+      "transitive_oai_modules": 443,
+      "transitive_oai_lines": 2796150,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HodgeConjectureCMAbelianVarieties/main.json",
+      "solution_module": "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.Solution",
+      "transitive_oai_modules": 33170,
+      "transitive_oai_lines": 2723538,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "run_cmd": 1,
+        "modifyEnv": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/EffectiveZilberPink.json",
+      "solution_module": "OAI.AlgebraicGeometry.ZilberPink.EffectiveTheorems",
+      "transitive_oai_modules": 13519,
+      "transitive_oai_lines": 2560157,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 5
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.AlgebraicGeometry.ZilberPink.Jacobi.CurveInduction.Interior",
+          "OAI.NumberTheory.Transcendence.PeriodBounds.HodgeBounds.FourierGates.ActualArrays",
+          "OAI.NumberTheory.Transcendence.PeriodBounds.HodgeBounds.FourierGates.Actual",
+          "OAI.NumberTheory.Transcendence.PeriodBounds.HodgeBounds.FourierGates.VariationBounds",
+          "OAI.AlgebraicGeometry.ZilberPink.Jacobi.CurveInduction.System"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "macro": 259,
+        "elab": 33
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/ArithmeticHierarchy.json",
+      "solution_module": "OAI.Hierarchy.Strict",
+      "transitive_oai_modules": 21408,
+      "transitive_oai_lines": 2514288,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 167
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.ThreeFlat.Diagonal.PhysicalRefreshCall",
+          "OAI.Hierarchy.GridChosenReceiverPrefix",
+          "OAI.Hierarchy.ProtocolRAMCatalystArchiveRank",
+          "OAI.Hierarchy.DescentTerminalNativeContraction",
+          "OAI.Hierarchy.ProbeFeed",
+          "OAI.Computability.BorderVNP.DiagonalSignedSewnCellLoads",
+          "OAI.Hierarchy.DescentDatedMatchedRoutedArguments",
+          "OAI.Computability.VPVNP.CompressorDefaultSelection",
+          "OAI.Computability.BorderVNP.TeamSiteStop",
+          "OAI.Computability.VPVNP.MotifConversion"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "elab": 580,
+        "run_cmd": 114,
+        "modifyEnv": 100,
+        "macro": 59
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/SmoothPoincareClearing.json",
+      "solution_module": "OAI.Geometry.SmoothPoincareClearing",
+      "transitive_oai_modules": 3637,
+      "transitive_oai_lines": 1526896,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 16,
+        "modifyEnv": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/PadicSchanuel.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.PadicSchanuel.Theorem",
+      "transitive_oai_modules": 6304,
+      "transitive_oai_lines": 1477335,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 36,
+        "elab": 12
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/SchanuelDiscrepancies.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.Schanuel.Discrepancy",
+      "transitive_oai_modules": 5983,
+      "transitive_oai_lines": 1415124,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 36,
+        "elab": 12
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/Schanuel.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.Schanuel",
+      "transitive_oai_modules": 5983,
+      "transitive_oai_lines": 1415049,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 36,
+        "elab": 12
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/ComplexFourExponentials.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.FourExponentials",
+      "transitive_oai_modules": 4807,
+      "transitive_oai_lines": 1166781,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 33,
+        "elab": 8
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/FourExponentials.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.FourExponentials",
+      "transitive_oai_modules": 4807,
+      "transitive_oai_lines": 1166781,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 33,
+        "elab": 8
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/ErdosReciprocal.json",
+      "solution_module": "OAI.Combinatorics.Progressions.Main",
+      "transitive_oai_modules": 4774,
+      "transitive_oai_lines": 1127757,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ExactFourier.json",
+      "solution_module": "OAI.LinearAlgebra.FiniteFourier.Main",
+      "transitive_oai_modules": 8115,
+      "transitive_oai_lines": 1018609,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 36
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.BorderVNP.TeamSiteSupplyGuard",
+          "OAI.Computability.BorderVNP.TeamSiteTimedStop",
+          "OAI.Computability.BorderVNP.DiagonalSignedSewnCellLoads",
+          "OAI.Computability.BorderVNP.DiagonalSignedDemandPacket",
+          "OAI.Computability.BorderVNP.FiniteEvaluatorCellsCube",
+          "OAI.Computability.BorderVNP.TeamSiteStop",
+          "OAI.Computability.BorderVNP.DiagonalSignedPacketAdmission",
+          "OAI.Computability.BorderVNP.DiagonalSignedDemandCapacity",
+          "OAI.Computability.BorderVNP.FiniteEvaluatorHistories",
+          "OAI.Computability.BorderVNP.DiagonalCalendarOriginalSelectionWriter"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "elab": 276,
+        "macro": 34,
+        "run_cmd": 8
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/PlanarPacking.json",
+      "solution_module": "OAI.Analysis.PlanarPacking.Main",
+      "transitive_oai_modules": 563,
+      "transitive_oai_lines": 916765,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Sunflower.json",
+      "solution_module": "OAI.Combinatorics.Sunflower.FixedBase",
+      "transitive_oai_modules": 7272,
+      "transitive_oai_lines": 892535,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 36
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.BorderVNP.TeamSiteSupplyGuard",
+          "OAI.Computability.BorderVNP.TeamSiteTimedStop",
+          "OAI.Computability.BorderVNP.DiagonalSignedSewnCellLoads",
+          "OAI.Computability.BorderVNP.DiagonalSignedDemandPacket",
+          "OAI.Computability.BorderVNP.FiniteEvaluatorCellsCube",
+          "OAI.Computability.BorderVNP.TeamSiteStop",
+          "OAI.Computability.BorderVNP.DiagonalSignedPacketAdmission",
+          "OAI.Computability.BorderVNP.DiagonalSignedDemandCapacity",
+          "OAI.Computability.BorderVNP.FiniteEvaluatorHistories",
+          "OAI.Computability.BorderVNP.DiagonalCalendarOriginalSelectionWriter"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "elab": 276,
+        "macro": 34,
+        "run_cmd": 8
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/MultitapeWeakETH.json",
+      "solution_module": "OAI.Computability.MultitapeWeakETH.NearRoot",
+      "transitive_oai_modules": 5571,
+      "transitive_oai_lines": 806611,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 46
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.NearSquareRoot.PhysicalWalshNodeEnvelope",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTBudgetNative",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshXorSquareClock",
+          "OAI.Computability.VPVNP.MotifAdmission",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshEffectiveRoutes",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTKernelCases",
+          "OAI.Computability.MultitapeWeakETH.Replay",
+          "OAI.Computability.VPVNP.CompressorChoiceRAM",
+          "OAI.Computability.VPVNP.CompressorDefaultSelection",
+          "OAI.Computability.VPVNP.CompressorRecordChoices"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "macro": 35,
+        "elab": 3
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/Catalan.json",
+      "solution_module": "OAI.NumberTheory.Catalan.Main",
+      "transitive_oai_modules": 988,
+      "transitive_oai_lines": 575890,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SubexponentialSAT.json",
+      "solution_module": "OAI.Algorithms.SubexponentialSAT.Main",
+      "transitive_oai_modules": 3091,
+      "transitive_oai_lines": 550551,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HeckeSevenEighths.json",
+      "solution_module": "OAI.NumberTheory.DirichletL.Hecke.Nonvanishing",
+      "transitive_oai_modules": 2925,
+      "transitive_oai_lines": 489450,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DirichletSevenEighths.json",
+      "solution_module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "transitive_oai_modules": 2924,
+      "transitive_oai_lines": 489414,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/QuasiRiemannHypothesis.json",
+      "solution_module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "transitive_oai_modules": 2924,
+      "transitive_oai_lines": 489414,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/VPVNP.json",
+      "solution_module": "OAI.Computability.VPVNP.ClassSeparation",
+      "transitive_oai_modules": 3189,
+      "transitive_oai_lines": 476137,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 12
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.VPVNP.CompressorDefaultSelection",
+          "OAI.Computability.VPVNP.CompressorRecordChoices",
+          "OAI.Computability.VPVNP.MotifConversion",
+          "OAI.Computability.VPVNP.CompressorChoiceRAM",
+          "OAI.Computability.VPVNP.MotifAdmission"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "macro": 45
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/YamabeFamily.json",
+      "solution_module": "OAI.Yamabe.Family",
+      "transitive_oai_modules": 2687,
+      "transitive_oai_lines": 441992,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 6,
+        "macro": 7
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/SmoothPoincare.json",
+      "solution_module": "OAI.Geometry.SmoothPoincare",
+      "transitive_oai_modules": 2616,
+      "transitive_oai_lines": 430753,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 6,
+        "macro": 8
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/NearSquareRootMultiplication.json",
+      "solution_module": "OAI.Computability.NearSquareRoot.Main",
+      "transitive_oai_modules": 3225,
+      "transitive_oai_lines": 428412,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {
+        "admit": 27
+      },
+      "transitive_bad_modules_sample": {
+        "admit": [
+          "OAI.Computability.NearSquareRoot.PhysicalWalshNodeEnvelope",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshEffectiveRoutes",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTLarge",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTBudgetNative",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTJoint",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshRouterClock",
+          "OAI.Computability.NearSquareRoot.FixedCandidateCRTKernelCases",
+          "OAI.Computability.NearSquareRoot.PhysicalWalshXorSquareClock"
+        ]
+      },
+      "transitive_meta_tokens": {
+        "macro": 3,
+        "elab": 3
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/OstmannPrimes.json",
+      "solution_module": "OAI.NumberTheory.Ostmann.Main",
+      "transitive_oai_modules": 4358,
+      "transitive_oai_lines": 368874,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StrongKadisonKastler.json",
+      "solution_module": "OAI.Analysis.KadisonKastler.StrongStability",
+      "transitive_oai_modules": 2652,
+      "transitive_oai_lines": 328712,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PattersonFirstMoment.json",
+      "solution_module": "OAI.NumberTheory.CubicMoment.Theta.CubicThetaMains",
+      "transitive_oai_modules": 3594,
+      "transitive_oai_lines": 309955,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TruncatedVojta.json",
+      "solution_module": "OAI.NumberTheory.Vojta.Main",
+      "transitive_oai_modules": 1257,
+      "transitive_oai_lines": 291542,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/OstmannComplete.json",
+      "solution_module": "OAI.NumberTheory.Ostmann.Complete",
+      "transitive_oai_modules": 3207,
+      "transitive_oai_lines": 290132,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EffectiveVojta.json",
+      "solution_module": "OAI.NumberTheory.EffectiveVojta.SolverTheorems",
+      "transitive_oai_modules": 1271,
+      "transitive_oai_lines": 287902,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 31,
+        "run_cmd": 1,
+        "modifyEnv": 1,
+        "elab": 13
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/CurvePeriodApproximation.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.ApproximationAndSubspace",
+      "transitive_oai_modules": 951,
+      "transitive_oai_lines": 282643,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 1,
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/CurvePeriodSubspace.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.ApproximationAndSubspace",
+      "transitive_oai_modules": 951,
+      "transitive_oai_lines": 282643,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 1,
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/PiPolynomialApproximation.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.PiApproximation",
+      "transitive_oai_modules": 951,
+      "transitive_oai_lines": 282491,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 1,
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/KoebeCircleDomains.json",
+      "solution_module": "OAI.Analysis.CircleDomains.Main",
+      "transitive_oai_modules": 2790,
+      "transitive_oai_lines": 275589,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UnboundedVojta.json",
+      "solution_module": "OAI.NumberTheory.Vojta.Unbounded.RelativeTruncatedHeight",
+      "transitive_oai_modules": 1185,
+      "transitive_oai_lines": 263561,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 1,
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/MatrixExponent.json",
+      "solution_module": "OAI.LinearAlgebra.SpectralBooks.ExactExponent",
+      "transitive_oai_modules": 592,
+      "transitive_oai_lines": 258363,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PerfectCompleteness.json",
+      "solution_module": "OAI.Computability.PerfectCompleteness.Main",
+      "transitive_oai_modules": 863,
+      "transitive_oai_lines": 258126,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ComplexLogarithms.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.NumericalPeriods",
+      "transitive_oai_modules": 857,
+      "transitive_oai_lines": 242042,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/PolycyclicRecognition.json",
+      "solution_module": "OAI.GroupTheory.PolycyclicRecognition.Recognition",
+      "transitive_oai_modules": 2679,
+      "transitive_oai_lines": 235296,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "run_cmd": 5,
+        "modifyEnv": 5
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/PartitionPrinciple.json",
+      "solution_module": "OAI.SetTheory.PartitionPrinciple.Main",
+      "transitive_oai_modules": 943,
+      "transitive_oai_lines": 234834,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ExponentialPowers.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.Powers",
+      "transitive_oai_modules": 807,
+      "transitive_oai_lines": 225889,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/TranscendentalExpExp.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.Powers",
+      "transitive_oai_modules": 807,
+      "transitive_oai_lines": 225889,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/AlgebraicIndependenceEPi.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.EulerPi",
+      "transitive_oai_modules": 804,
+      "transitive_oai_lines": 225166,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/AlgebraicIndependenceExpPi.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.EulerPi",
+      "transitive_oai_modules": 804,
+      "transitive_oai_lines": 225166,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/ContinuumCoulombHardness.json",
+      "solution_module": "OAI.MathematicalPhysics.ContinuumCoulomb.Reduction.Hardness",
+      "transitive_oai_modules": 2086,
+      "transitive_oai_lines": 224570,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UniversalTensorSquares.json",
+      "solution_module": "OAI.RepresentationTheory.UniversalSquare.Main",
+      "transitive_oai_modules": 573,
+      "transitive_oai_lines": 217758,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/InvariantIsing.json",
+      "solution_module": "OAI.Probability.InvariantIsing.Unconditional",
+      "transitive_oai_modules": 2123,
+      "transitive_oai_lines": 212878,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EinsteinFour.json",
+      "solution_module": "OAI.Geometry.EinsteinFour.Classification",
+      "transitive_oai_modules": 402,
+      "transitive_oai_lines": 208217,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ZagierMZV.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV",
+      "transitive_oai_modules": 706,
+      "transitive_oai_lines": 206608,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/RiemannZetaValues.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues",
+      "transitive_oai_modules": 706,
+      "transitive_oai_lines": 206505,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/HoffmanBasis.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.HoffmanBasis",
+      "transitive_oai_modules": 705,
+      "transitive_oai_lines": 206409,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/ExtendedRiemannHypothesis.json",
+      "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+      "transitive_oai_modules": 1076,
+      "transitive_oai_lines": 199697,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2,
+        "macro": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/HeckeArtin.json",
+      "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+      "transitive_oai_modules": 1075,
+      "transitive_oai_lines": 199430,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2,
+        "macro": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/ContingencyTables.json",
+      "solution_module": "OAI.Combinatorics.ContingencyTables.UnconditionalMain",
+      "transitive_oai_modules": 1297,
+      "transitive_oai_lines": 193110,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/LocalSmoothing.json",
+      "solution_module": "OAI.Analysis.Fourier.LocalSmoothing.Comparator",
+      "transitive_oai_modules": 2261,
+      "transitive_oai_lines": 192728,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SharpHigherABC.json",
+      "solution_module": "OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc",
+      "transitive_oai_modules": 857,
+      "transitive_oai_lines": 190536,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 1,
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/DirectedFeedback.json",
+      "solution_module": "OAI.Computability.DirectedFeedback.Main",
+      "transitive_oai_modules": 224,
+      "transitive_oai_lines": 188373,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LipschitzHilbert.json",
+      "solution_module": "OAI.Analysis.LipschitzHilbert.Main",
+      "transitive_oai_modules": 1910,
+      "transitive_oai_lines": 187490,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FalconerAllDimensions.json",
+      "solution_module": "OAI.MeasureTheory.Falconer.Campaign123PlanarFurstenbergProof",
+      "transitive_oai_modules": 2384,
+      "transitive_oai_lines": 187481,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UniqueGamesTheorem.json",
+      "solution_module": "OAI.Computability.UniqueGames.Main",
+      "transitive_oai_modules": 478,
+      "transitive_oai_lines": 187260,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/OptimalMaxCut.json",
+      "solution_module": "OAI.Computability.MaxCut.Main",
+      "transitive_oai_modules": 372,
+      "transitive_oai_lines": 187135,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DefocusingNLS.json",
+      "solution_module": "OAI.MathematicalPhysics.DefocusingNLS.MainTheorems",
+      "transitive_oai_modules": 2415,
+      "transitive_oai_lines": 182587,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MatrixFields.json",
+      "solution_module": "OAI.LinearAlgebra.MatrixFields.Main",
+      "transitive_oai_modules": 354,
+      "transitive_oai_lines": 182105,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/JointDickman.json",
+      "solution_module": "OAI.NumberTheory.JointDickman.PaperMain",
+      "transitive_oai_modules": 1792,
+      "transitive_oai_lines": 178254,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MinimalFourTermException.json",
+      "solution_module": "OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException",
+      "transitive_oai_modules": 828,
+      "transitive_oai_lines": 175689,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 39,
+        "elab": 15
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/SurfaceImmersion.json",
+      "solution_module": "OAI.Geometry.SurfaceImmersion.Main",
+      "transitive_oai_modules": 1883,
+      "transitive_oai_lines": 169748,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LinearProgramming.json",
+      "solution_module": "OAI.Optimization.LinearProgramming.Optimization",
+      "transitive_oai_modules": 1552,
+      "transitive_oai_lines": 164970,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BoltzmannNonuniqueness.json",
+      "solution_module": "OAI.MathematicalPhysics.Boltzmann.Main",
+      "transitive_oai_modules": 525,
+      "transitive_oai_lines": 160035,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BinPackingGap.json",
+      "solution_module": "OAI.Computability.BinPacking.Main",
+      "transitive_oai_modules": 284,
+      "transitive_oai_lines": 158811,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/OrdinaryTwoPointCorrelations.json",
+      "solution_module": "OAI.NumberTheory.TwoPointCorrelations.FinalMain",
+      "transitive_oai_modules": 1539,
+      "transitive_oai_lines": 154966,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Jacobsthal.json",
+      "solution_module": "OAI.NumberTheory.Jacobsthal.Main",
+      "transitive_oai_modules": 819,
+      "transitive_oai_lines": 153313,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/JacobsthalImproved.json",
+      "solution_module": "OAI.NumberTheory.Jacobsthal.Main",
+      "transitive_oai_modules": 819,
+      "transitive_oai_lines": 153313,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BenjaminiSchramm.json",
+      "solution_module": "OAI.Probability.BenjaminiSchramm.Main",
+      "transitive_oai_modules": 970,
+      "transitive_oai_lines": 152029,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ExactInfiniteness.json",
+      "solution_module": "OAI.Analysis.WeakInfiniteness.Main",
+      "transitive_oai_modules": 1012,
+      "transitive_oai_lines": 151762,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThorpRouting.json",
+      "solution_module": "OAI.Probability.ThorpRouting.Main",
+      "transitive_oai_modules": 170,
+      "transitive_oai_lines": 142315,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CubicTorus.json",
+      "solution_module": "OAI.Geometry.CubicTorus.Main",
+      "transitive_oai_modules": 162,
+      "transitive_oai_lines": 140653,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EditApproximation.json",
+      "solution_module": "OAI.Combinatorics.EditApproximation.Specification.RawBandMain",
+      "transitive_oai_modules": 1024,
+      "transitive_oai_lines": 138291,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 3
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/DukePrimeDegree.json",
+      "solution_module": "OAI.NumberTheory.DukePrimeDegree.MainUnconditional",
+      "transitive_oai_modules": 877,
+      "transitive_oai_lines": 131329,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KadisonSimilarity.json",
+      "solution_module": "OAI.Analysis.KadisonSimilarity.UnconditionalSimilarity",
+      "transitive_oai_modules": 816,
+      "transitive_oai_lines": 128496,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MinUncut.json",
+      "solution_module": "OAI.Computability.MinUncut.Main",
+      "transitive_oai_modules": 375,
+      "transitive_oai_lines": 125244,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LaughlinFock.json",
+      "solution_module": "OAI.Analysis.LaughlinFock.Main",
+      "transitive_oai_modules": 293,
+      "transitive_oai_lines": 124381,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CriticalSKMixing.json",
+      "solution_module": "OAI.MathematicalPhysics.CriticalMixing.Main",
+      "transitive_oai_modules": 593,
+      "transitive_oai_lines": 119913,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FreeIsing.json",
+      "solution_module": "OAI.Probability.FreeIsing.Main",
+      "transitive_oai_modules": 891,
+      "transitive_oai_lines": 118326,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EffectiveABC.json",
+      "solution_module": "OAI.NumberTheory.ABC.Effective.Main",
+      "transitive_oai_modules": 569,
+      "transitive_oai_lines": 117889,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/VelocityHemisphere.json",
+      "solution_module": "OAI.Probability.Ballisticity.VelocityHemisphere",
+      "transitive_oai_modules": 585,
+      "transitive_oai_lines": 117424,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ClassicalABC.json",
+      "solution_module": "OAI.NumberTheory.ABC.Main",
+      "transitive_oai_modules": 507,
+      "transitive_oai_lines": 105006,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/AlgorithmicThinTrees.json",
+      "solution_module": "OAI.Combinatorics.ThinTrees.AlgorithmicMain",
+      "transitive_oai_modules": 736,
+      "transitive_oai_lines": 101744,
+      "missing_imported_modules": [
+        "OAI.Analysis.MatrixSigning.Arithmetic.Kappa"
+      ],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SKHighTemperature.json",
+      "solution_module": "OAI.Probability.SKGap.Main",
+      "transitive_oai_modules": 556,
+      "transitive_oai_lines": 100666,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SmoothYau.json",
+      "solution_module": "OAI.Geometry.SmoothYau.Main",
+      "transitive_oai_modules": 436,
+      "transitive_oai_lines": 100081,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DirectionalBallisticity.json",
+      "solution_module": "OAI.Probability.Ballisticity.Main",
+      "transitive_oai_modules": 513,
+      "transitive_oai_lines": 98925,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CoulombIonization.json",
+      "solution_module": "OAI.Analysis.CoulombIonization.Main",
+      "transitive_oai_modules": 607,
+      "transitive_oai_lines": 95969,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PiExponent.json",
+      "solution_module": "OAI.NumberTheory.PiExponent.Main",
+      "transitive_oai_modules": 869,
+      "transitive_oai_lines": 95817,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/IndependentSets.json",
+      "solution_module": "OAI.Combinatorics.IndependentSets.Main",
+      "transitive_oai_modules": 454,
+      "transitive_oai_lines": 94549,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SimpleOvergroups.json",
+      "solution_module": "OAI.GroupTheory.SimpleOvergroups.Main",
+      "transitive_oai_modules": 238,
+      "transitive_oai_lines": 91004,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/VlasovMaxwell.json",
+      "solution_module": "OAI.Analysis.VlasovMaxwell.Main",
+      "transitive_oai_modules": 207,
+      "transitive_oai_lines": 90200,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BalancedRyser.json",
+      "solution_module": "OAI.Combinatorics.BalancedRyser.Main",
+      "transitive_oai_modules": 698,
+      "transitive_oai_lines": 89726,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BallPacking.json",
+      "solution_module": "OAI.Geometry.BallPacking.Main",
+      "transitive_oai_modules": 169,
+      "transitive_oai_lines": 89344,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SATComputability.json",
+      "solution_module": "OAI.Probability.SATComputability.Main",
+      "transitive_oai_modules": 592,
+      "transitive_oai_lines": 88128,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PadicLogarithms.json",
+      "solution_module": "OAI.NumberTheory.Transcendence.PadicLogarithms.AlgebraicIndependence",
+      "transitive_oai_modules": 293,
+      "transitive_oai_lines": 88035,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/SimpleAmenable.json",
+      "solution_module": "OAI.GroupTheory.SimpleAmenable.Main",
+      "transitive_oai_modules": 550,
+      "transitive_oai_lines": 85398,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DegreeRigidity.json",
+      "solution_module": "OAI.Computability.DegreeRigidity.Main",
+      "transitive_oai_modules": 974,
+      "transitive_oai_lines": 85055,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TamingCompatibility.json",
+      "solution_module": "OAI.Geometry.TamingCompatibility.Main",
+      "transitive_oai_modules": 582,
+      "transitive_oai_lines": 83642,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/IrrationalRotation.json",
+      "solution_module": "OAI.Analysis.IrrationalRotation.Main",
+      "transitive_oai_modules": 735,
+      "transitive_oai_lines": 81862,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "run_cmd": 1,
+        "modifyEnv": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/BorsukNine.json",
+      "solution_module": "OAI.Geometry.Borsuk.Main",
+      "transitive_oai_modules": 269,
+      "transitive_oai_lines": 79233,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LaughlinPlanar.json",
+      "solution_module": "OAI.Analysis.Laughlin.UniformGap",
+      "transitive_oai_modules": 1279,
+      "transitive_oai_lines": 78409,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CoulombRadii.json",
+      "solution_module": "OAI.Analysis.CoulombRadii.Main",
+      "transitive_oai_modules": 428,
+      "transitive_oai_lines": 77674,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Laughlin.json",
+      "solution_module": "OAI.Analysis.Laughlin.Main",
+      "transitive_oai_modules": 1258,
+      "transitive_oai_lines": 76350,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Conductivity.json",
+      "solution_module": "OAI.Analysis.Conductivity.Main",
+      "transitive_oai_modules": 595,
+      "transitive_oai_lines": 76115,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/YauCounterexample.json",
+      "solution_module": "OAI.Geometry.NodalSets.Main",
+      "transitive_oai_modules": 1068,
+      "transitive_oai_lines": 75841,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ElementaryPositivity.json",
+      "solution_module": "OAI.Combinatorics.Chromatic.Main",
+      "transitive_oai_modules": 549,
+      "transitive_oai_lines": 75133,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BiholderTransport.json",
+      "solution_module": "OAI.Analysis.BiholderTransport.Main",
+      "transitive_oai_modules": 645,
+      "transitive_oai_lines": 74677,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RamseyFive.json",
+      "solution_module": "OAI.Combinatorics.RamseyFive.Main",
+      "transitive_oai_modules": 482,
+      "transitive_oai_lines": 74160,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ArtinParabolicIntersections.json",
+      "solution_module": "OAI.Topology.ArtinGroups.ParabolicIntersections.Main",
+      "transitive_oai_modules": 782,
+      "transitive_oai_lines": 73846,
+      "missing_imported_modules": [
+        "OAI.Topology.ArtinGroups.Realizations.MulBlockDiagonal"
+      ],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TotientCompanionZero.json",
+      "solution_module": "OAI.NumberTheory.TotientAsymptotic.Main",
+      "transitive_oai_modules": 811,
+      "transitive_oai_lines": 73832,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TotientAsymptotic.json",
+      "solution_module": "OAI.NumberTheory.TotientAsymptotic.UnconditionalMain",
+      "transitive_oai_modules": 809,
+      "transitive_oai_lines": 73573,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KMedianThreshold.json",
+      "solution_module": "OAI.Combinatorics.KMedian.Threshold",
+      "transitive_oai_modules": 765,
+      "transitive_oai_lines": 73258,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HardSphere.json",
+      "solution_module": "OAI.Analysis.HardSphere.Main",
+      "transitive_oai_modules": 466,
+      "transitive_oai_lines": 72319,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PerceptronFreeEnergy.json",
+      "solution_module": "OAI.Probability.Perceptron.Main",
+      "transitive_oai_modules": 411,
+      "transitive_oai_lines": 71648,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/OrdinaryElliott.json",
+      "solution_module": "OAI.NumberTheory.OrdinaryCorrelations.Elliott.Main",
+      "transitive_oai_modules": 628,
+      "transitive_oai_lines": 71434,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SnakyTwentyOne.json",
+      "solution_module": "OAI.GameTheory.SnakyTwentyOne.Main",
+      "transitive_oai_modules": 94,
+      "transitive_oai_lines": 71420,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CylinderCovering.json",
+      "solution_module": "OAI.Geometry.CylinderCovering.Main",
+      "transitive_oai_modules": 641,
+      "transitive_oai_lines": 71264,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SiegelZeros.json",
+      "solution_module": "OAI.NumberTheory.SiegelZeros.Main",
+      "transitive_oai_modules": 306,
+      "transitive_oai_lines": 70124,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CannonGeometricAction.json",
+      "solution_module": "OAI.Geometry.Cannon.Main",
+      "transitive_oai_modules": 299,
+      "transitive_oai_lines": 69835,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KMedianRecovery.json",
+      "solution_module": "OAI.Combinatorics.KMedianRecovery.Main",
+      "transitive_oai_modules": 506,
+      "transitive_oai_lines": 69767,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CriticalPercolation.json",
+      "solution_module": "OAI.Probability.CriticalPercolation.Main",
+      "transitive_oai_modules": 627,
+      "transitive_oai_lines": 68851,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UniformCommutator.json",
+      "solution_module": "OAI.Analysis.Commutator.Main",
+      "transitive_oai_modules": 656,
+      "transitive_oai_lines": 67912,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "run_cmd": 4,
+        "modifyEnv": 4
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/MatchingFPRAS.json",
+      "solution_module": "OAI.Combinatorics.MatchingCount.Main",
+      "transitive_oai_modules": 415,
+      "transitive_oai_lines": 66661,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/RieszQuantitative.json",
+      "solution_module": "OAI.Analysis.RieszRectifiability.Main",
+      "transitive_oai_modules": 824,
+      "transitive_oai_lines": 66462,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/VertexCover.json",
+      "solution_module": "OAI.Computability.VertexCover.Main",
+      "transitive_oai_modules": 351,
+      "transitive_oai_lines": 66262,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TriangularEnergy.json",
+      "solution_module": "OAI.Analysis.Triangular.Energy.Universal",
+      "transitive_oai_modules": 227,
+      "transitive_oai_lines": 66159,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThomasonModelStructures.json",
+      "solution_module": "OAI.CategoryTheory.Thomason.RankedFaithfulness",
+      "transitive_oai_modules": 85,
+      "transitive_oai_lines": 65369,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TriangularGaussian.json",
+      "solution_module": "OAI.Analysis.Triangular.GaussianMinorants",
+      "transitive_oai_modules": 216,
+      "transitive_oai_lines": 64931,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/AtomicGaussian.json",
+      "solution_module": "OAI.Analysis.Triangular.Main",
+      "transitive_oai_modules": 215,
+      "transitive_oai_lines": 64841,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/WeakHessian.json",
+      "solution_module": "OAI.Geometry.WeakHessian.Main",
+      "transitive_oai_modules": 530,
+      "transitive_oai_lines": 64540,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SharpLogRamsey.json",
+      "solution_module": "OAI.Combinatorics.SharpRamsey.Main",
+      "transitive_oai_modules": 408,
+      "transitive_oai_lines": 64203,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LogConcaveQuery.json",
+      "solution_module": "OAI.Probability.LogConcave.Main",
+      "transitive_oai_modules": 326,
+      "transitive_oai_lines": 64074,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HarmonicArtin.json",
+      "solution_module": "OAI.Topology.ArtinGroups.Main",
+      "transitive_oai_modules": 660,
+      "transitive_oai_lines": 63528,
+      "missing_imported_modules": [
+        "OAI.Topology.ArtinGroups.Realizations.MulBlockDiagonal"
+      ],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HoneycombBridgeMassSupport.json",
+      "solution_module": "OAI.Combinatorics.HoneycombChords.BridgeMass",
+      "transitive_oai_modules": 98,
+      "transitive_oai_lines": 63321,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KadisonRingrose.json",
+      "solution_module": "OAI.Analysis.BoundedHochschild.MainResult",
+      "transitive_oai_modules": 372,
+      "transitive_oai_lines": 63194,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CriticalStripMass.json",
+      "solution_module": "OAI.Combinatorics.StripMass.Main",
+      "transitive_oai_modules": 130,
+      "transitive_oai_lines": 62974,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CKSBondiPenrose.json",
+      "solution_module": "OAI.Geometry.Relativity.CKS.ComparatorMain",
+      "transitive_oai_modules": 336,
+      "transitive_oai_lines": 59239,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KMedianRefinedRecovery.json",
+      "solution_module": "OAI.Combinatorics.KMedianRecovery.Refined.Recovery",
+      "transitive_oai_modules": 586,
+      "transitive_oai_lines": 57546,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SKBarriers.json",
+      "solution_module": "OAI.Probability.SKBarriers.Main",
+      "transitive_oai_modules": 574,
+      "transitive_oai_lines": 57195,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HyperbolicObstruction.json",
+      "solution_module": "OAI.Geometry.HyperbolicGroups.Main",
+      "transitive_oai_modules": 417,
+      "transitive_oai_lines": 57061,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/IsometricImmersion.json",
+      "solution_module": "OAI.Geometry.IsometricImmersion.Main",
+      "transitive_oai_modules": 446,
+      "transitive_oai_lines": 57032,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MaximalSeshadriConstants.json",
+      "solution_module": "OAI.AlgebraicGeometry.Seshadri.Main",
+      "transitive_oai_modules": 421,
+      "transitive_oai_lines": 56989,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DilutedSpin.json",
+      "solution_module": "OAI.Probability.DilutedSpin.Main",
+      "transitive_oai_modules": 405,
+      "transitive_oai_lines": 56690,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/AuslanderReiten.json",
+      "solution_module": "OAI.Algebra.AuslanderReiten.All",
+      "transitive_oai_modules": 732,
+      "transitive_oai_lines": 56263,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CayleyPercolation.json",
+      "solution_module": "OAI.Probability.UnimodularPercolation.CayleyMain",
+      "transitive_oai_modules": 78,
+      "transitive_oai_lines": 55873,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MetricKMedian.json",
+      "solution_module": "OAI.Combinatorics.KMedian.Main",
+      "transitive_oai_modules": 569,
+      "transitive_oai_lines": 55152,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StandardMapComponents.json",
+      "solution_module": "OAI.Dynamics.StandardMap.ComponentsMain",
+      "transitive_oai_modules": 274,
+      "transitive_oai_lines": 55138,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ExactQuantumFactoring.json",
+      "solution_module": "OAI.Computability.QuantumFactoring.Main",
+      "transitive_oai_modules": 546,
+      "transitive_oai_lines": 54553,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DuttaDomain.json",
+      "solution_module": "OAI.RingTheory.Multiplicity.Main",
+      "transitive_oai_modules": 278,
+      "transitive_oai_lines": 54231,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PlanarFalconer.json",
+      "solution_module": "OAI.MeasureTheory.Falconer.Main",
+      "transitive_oai_modules": 719,
+      "transitive_oai_lines": 53991,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FinitisticAsymmetry.json",
+      "solution_module": "OAI.Algebra.FinitisticAsymmetry.Main",
+      "transitive_oai_modules": 588,
+      "transitive_oai_lines": 50771,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UniformKServer.json",
+      "solution_module": "OAI.Combinatorics.UniformKServer.Main",
+      "transitive_oai_modules": 410,
+      "transitive_oai_lines": 50670,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SharpCAT0Filling.json",
+      "solution_module": "OAI.Geometry.CAT0Fillings.Main",
+      "transitive_oai_modules": 330,
+      "transitive_oai_lines": 50549,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SymmetricDomains.json",
+      "solution_module": "OAI.Analysis.SymmetricDomains.Main",
+      "transitive_oai_modules": 335,
+      "transitive_oai_lines": 49055,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SKRatio.json",
+      "solution_module": "OAI.Probability.SKRatio.Main",
+      "transitive_oai_modules": 260,
+      "transitive_oai_lines": 45876,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LittleFinitistic.json",
+      "solution_module": "OAI.Algebra.Finitistic.Main",
+      "transitive_oai_modules": 546,
+      "transitive_oai_lines": 45733,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SLELowerPositivity.json",
+      "solution_module": "OAI.Probability.SLE.LowerPositivity",
+      "transitive_oai_modules": 65,
+      "transitive_oai_lines": 45168,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CoarseAssembly.json",
+      "solution_module": "OAI.Topology.CoarseAssembly",
+      "transitive_oai_modules": 347,
+      "transitive_oai_lines": 44969,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DimensionTenChannel.json",
+      "solution_module": "OAI.Analysis.Quantum.DimensionTen.Channel",
+      "transitive_oai_modules": 148,
+      "transitive_oai_lines": 44821,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TorsionFreeZeroDivisors.json",
+      "solution_module": "OAI.Algebra.GroupRing.Main",
+      "transitive_oai_modules": 123,
+      "transitive_oai_lines": 44463,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LogspaceEquality.json",
+      "solution_module": "OAI.Computability.Logspace.Equality",
+      "transitive_oai_modules": 39,
+      "transitive_oai_lines": 43084,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KLInvariance.json",
+      "solution_module": "OAI.RepresentationTheory.KazhdanLusztig.Invariance",
+      "transitive_oai_modules": 34,
+      "transitive_oai_lines": 42982,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/AffineBernstein.json",
+      "solution_module": "OAI.Analysis.AffineBernstein.Main",
+      "transitive_oai_modules": 322,
+      "transitive_oai_lines": 40776,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GeneralMahler.json",
+      "solution_module": "OAI.Geometry.Convex.GeneralMahler.Theorem",
+      "transitive_oai_modules": 302,
+      "transitive_oai_lines": 40507,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FKCRT.json",
+      "solution_module": "OAI.Probability.FKMaps.Convergence",
+      "transitive_oai_modules": 61,
+      "transitive_oai_lines": 40269,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CoveringDensity.json",
+      "solution_module": "OAI.Geometry.CoveringDensity.Main",
+      "transitive_oai_modules": 143,
+      "transitive_oai_lines": 40240,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HadwigerCounterexample.json",
+      "solution_module": "OAI.Combinatorics.HadwigerCounterexample.Main",
+      "transitive_oai_modules": 288,
+      "transitive_oai_lines": 40064,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PeriodicGroup.json",
+      "solution_module": "OAI.GroupTheory.PeriodicGroups.Main",
+      "transitive_oai_modules": 63,
+      "transitive_oai_lines": 38139,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KaplanskyStableFiniteness.json",
+      "solution_module": "OAI.Analysis.Kaplansky.StableFiniteness",
+      "transitive_oai_modules": 181,
+      "transitive_oai_lines": 38093,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SnakyConditional.json",
+      "solution_module": "OAI.GameTheory.SnakyConditional.Main",
+      "transitive_oai_modules": 209,
+      "transitive_oai_lines": 38046,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KServer.json",
+      "solution_module": "OAI.Combinatorics.KServer.Main",
+      "transitive_oai_modules": 37,
+      "transitive_oai_lines": 37402,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BooneHigman.json",
+      "solution_module": "OAI.GroupTheory.BooneHigman.Main",
+      "transitive_oai_modules": 47,
+      "transitive_oai_lines": 37244,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Nagata.json",
+      "solution_module": "OAI.AlgebraicGeometry.PlaneCurves.Nagata",
+      "transitive_oai_modules": 117,
+      "transitive_oai_lines": 37114,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HarmonicGrowth.json",
+      "solution_module": "OAI.Geometry.HarmonicGrowth.Main",
+      "transitive_oai_modules": 36,
+      "transitive_oai_lines": 36768,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EgyptianFractions.json",
+      "solution_module": "OAI.NumberTheory.EgyptianFractions.Main",
+      "transitive_oai_modules": 290,
+      "transitive_oai_lines": 36351,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RelativeGeneration.json",
+      "solution_module": "OAI.Analysis.RelativeGeneration.Main",
+      "transitive_oai_modules": 102,
+      "transitive_oai_lines": 36123,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FactorGeneration.json",
+      "solution_module": "OAI.Analysis.FactorGeneration.Main",
+      "transitive_oai_modules": 93,
+      "transitive_oai_lines": 35228,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EilenbergGanea.json",
+      "solution_module": "OAI.Topology.EilenbergGanea.Main",
+      "transitive_oai_modules": 40,
+      "transitive_oai_lines": 34163,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TriangleRemoval.json",
+      "solution_module": "OAI.Combinatorics.TriangleRemoval.Main",
+      "transitive_oai_modules": 287,
+      "transitive_oai_lines": 34087,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TraceReconstruction.json",
+      "solution_module": "OAI.Probability.TraceReconstruction",
+      "transitive_oai_modules": 31,
+      "transitive_oai_lines": 34015,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PlanarL1.json",
+      "solution_module": "OAI.Combinatorics.PlanarL1.Embedding",
+      "transitive_oai_modules": 63,
+      "transitive_oai_lines": 33869,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThreeTorus.json",
+      "solution_module": "OAI.Dynamics.ThreeTorus.Main",
+      "transitive_oai_modules": 37,
+      "transitive_oai_lines": 33855,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CompleteCrossing.json",
+      "solution_module": "OAI.Combinatorics.CompleteCrossing.Main",
+      "transitive_oai_modules": 300,
+      "transitive_oai_lines": 33727,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CoboundaryExpanders.json",
+      "solution_module": "OAI.Combinatorics.Coboundary.Main",
+      "transitive_oai_modules": 36,
+      "transitive_oai_lines": 33161,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Brenier.json",
+      "solution_module": "OAI.Analysis.Brenier.Stability",
+      "transitive_oai_modules": 89,
+      "transitive_oai_lines": 33109,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BallPackingNecessity.json",
+      "solution_module": "OAI.Geometry.BallPacking.Necessity.Main",
+      "transitive_oai_modules": 65,
+      "transitive_oai_lines": 33085,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PartitionConsistency.json",
+      "solution_module": "OAI.SetTheory.PartitionConsistency.Main",
+      "transitive_oai_modules": 75,
+      "transitive_oai_lines": 32633,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/NodalLength.json",
+      "solution_module": "OAI.Analysis.NodalLength.Main",
+      "transitive_oai_modules": 59,
+      "transitive_oai_lines": 32453,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KaplanskyQuasitrace.json",
+      "solution_module": "OAI.Analysis.Kaplansky.Main",
+      "transitive_oai_modules": 123,
+      "transitive_oai_lines": 32345,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ElasticityUniqueness.json",
+      "solution_module": "OAI.MathematicalPhysics.Elasticity.Uniqueness",
+      "transitive_oai_modules": 42,
+      "transitive_oai_lines": 31687,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThorpRemaining.json",
+      "solution_module": "OAI.Probability.ThorpResults.FullDevelopment",
+      "transitive_oai_modules": 92,
+      "transitive_oai_lines": 30666,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EuclideanFiveColor.json",
+      "solution_module": "OAI.Geometry.PlaneColoring.Five",
+      "transitive_oai_modules": 70,
+      "transitive_oai_lines": 30406,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DimensionTenPair.json",
+      "solution_module": "OAI.Analysis.Quantum.DimensionTen.Main",
+      "transitive_oai_modules": 129,
+      "transitive_oai_lines": 30293,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SmoothObstruction.json",
+      "solution_module": "OAI.Dynamics.SmoothObstruction.Main",
+      "transitive_oai_modules": 53,
+      "transitive_oai_lines": 30143,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SKValue.json",
+      "solution_module": "OAI.Probability.SKValue.Main",
+      "transitive_oai_modules": 212,
+      "transitive_oai_lines": 30056,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FourierLLogL.json",
+      "solution_module": "OAI.Analysis.FourierLLogL.PaperMain",
+      "transitive_oai_modules": 156,
+      "transitive_oai_lines": 29821,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DeligneDrinfeld.json",
+      "solution_module": "OAI.Algebra.Drinfeld.Completion",
+      "transitive_oai_modules": 21,
+      "transitive_oai_lines": 29754,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TypeSystemNormalization.json",
+      "solution_module": "OAI.Computability.TypeSystem.Normalization",
+      "transitive_oai_modules": 33,
+      "transitive_oai_lines": 29580,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/HotSpots.json",
+      "solution_module": "OAI.Analysis.HotSpots.Main",
+      "transitive_oai_modules": 31,
+      "transitive_oai_lines": 29369,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/IsingFiniteness.json",
+      "solution_module": "OAI.Probability.IsingPerceptron.VariationalFiniteness",
+      "transitive_oai_modules": 45,
+      "transitive_oai_lines": 29215,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Tachikawa.json",
+      "solution_module": "OAI.RingTheory.Tachikawa.Counterexample",
+      "transitive_oai_modules": 31,
+      "transitive_oai_lines": 28973,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/VertexAlgebraNet.json",
+      "solution_module": "OAI.RepresentationTheory.VertexAlgebra.MinimalComparator",
+      "transitive_oai_modules": 77,
+      "transitive_oai_lines": 28711,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SymmetricMahlerEquality.json",
+      "solution_module": "OAI.Analysis.Mahler.Classification",
+      "transitive_oai_modules": 237,
+      "transitive_oai_lines": 28626,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PlanarUnitDistances.json",
+      "solution_module": "OAI.Geometry.UnitDistances.Main",
+      "transitive_oai_modules": 40,
+      "transitive_oai_lines": 28153,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Rokhlin.json",
+      "solution_module": "OAI.Dynamics.MultipleMixing.Main",
+      "transitive_oai_modules": 13,
+      "transitive_oai_lines": 27902,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EntropyPhotonNumber.json",
+      "solution_module": "OAI.InformationTheory.PhotonNumber.Inequality",
+      "transitive_oai_modules": 26,
+      "transitive_oai_lines": 27864,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LaughlinGap.json",
+      "solution_module": "OAI.Analysis.LaughlinGap.Main",
+      "transitive_oai_modules": 106,
+      "transitive_oai_lines": 27847,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CharacterVarietiesAllSeamsSupport.json",
+      "solution_module": "OAI.AlgebraicGeometry.CharacterVarieties.Seams.ProducedSolution",
+      "transitive_oai_modules": 79,
+      "transitive_oai_lines": 27460,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RandomizedMeanPayoff.json",
+      "solution_module": "OAI.Computability.RandomMean.Main",
+      "transitive_oai_modules": 89,
+      "transitive_oai_lines": 27444,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MarkovType.json",
+      "solution_module": "OAI.Analysis.MarkovType.Main",
+      "transitive_oai_modules": 207,
+      "transitive_oai_lines": 27261,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RyserOddExtensions.json",
+      "solution_module": "OAI.Combinatorics.Ryser.OddExtensions",
+      "transitive_oai_modules": 219,
+      "transitive_oai_lines": 27173,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RyserCovering.json",
+      "solution_module": "OAI.Combinatorics.Ryser.Construction.Main",
+      "transitive_oai_modules": 217,
+      "transitive_oai_lines": 26895,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/InterpolatedFactors.json",
+      "solution_module": "OAI.Analysis.InterpolatedFactors.Interpolation",
+      "transitive_oai_modules": 77,
+      "transitive_oai_lines": 26881,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BinarySweep.json",
+      "solution_module": "OAI.Probability.BinarySweep.Main",
+      "transitive_oai_modules": 192,
+      "transitive_oai_lines": 26724,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/WitnessedChoice.json",
+      "solution_module": "OAI.Computability.WitnessedChoice.Main",
+      "transitive_oai_modules": 27,
+      "transitive_oai_lines": 26408,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StandardMapLyapunov.json",
+      "solution_module": "OAI.Dynamics.StandardMap.EntropyLyapunov",
+      "transitive_oai_modules": 211,
+      "transitive_oai_lines": 26229,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MatroidSecretary.json",
+      "solution_module": "OAI.Probability.MatroidSecretary.Main",
+      "transitive_oai_modules": 243,
+      "transitive_oai_lines": 26170,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CommonBasesFPRAS.json",
+      "solution_module": "OAI.Combinatorics.MatroidCounting.CommonBases",
+      "transitive_oai_modules": 1,
+      "transitive_oai_lines": 26127,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SingleLatticeCovering.json",
+      "solution_module": "OAI.Geometry.LatticeCovering.Main",
+      "transitive_oai_modules": 41,
+      "transitive_oai_lines": 25954,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SignedSweepMoment.json",
+      "solution_module": "OAI.Probability.SignedSweeps.Main",
+      "transitive_oai_modules": 174,
+      "transitive_oai_lines": 25952,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Naimark.json",
+      "solution_module": "OAI.Analysis.Naimark.Tracial",
+      "transitive_oai_modules": 16,
+      "transitive_oai_lines": 25947,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Heisenberg.json",
+      "solution_module": "OAI.MathematicalPhysics.Heisenberg.Main",
+      "transitive_oai_modules": 128,
+      "transitive_oai_lines": 25528,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FreeUniformSpanningForest.json",
+      "solution_module": "OAI.Probability.SpanningForest.Factor",
+      "transitive_oai_modules": 224,
+      "transitive_oai_lines": 25486,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EditDistance.json",
+      "solution_module": "OAI.Combinatorics.EditDistance.Main",
+      "transitive_oai_modules": 46,
+      "transitive_oai_lines": 25470,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CharacterCriterion.json",
+      "solution_module": "OAI.Analysis.CharacterCriterion.Main",
+      "transitive_oai_modules": 62,
+      "transitive_oai_lines": 25356,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SphericalField.json",
+      "solution_module": "OAI.Probability.SphericalField.Main",
+      "transitive_oai_modules": 142,
+      "transitive_oai_lines": 25160,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ConjugatePoints.json",
+      "solution_module": "OAI.Geometry.ConjugatePoints.ThreeManifold",
+      "transitive_oai_modules": 19,
+      "transitive_oai_lines": 24993,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StandardMapEntropy.json",
+      "solution_module": "OAI.Dynamics.StandardMap.EntropyEndpoint",
+      "transitive_oai_modules": 205,
+      "transitive_oai_lines": 24888,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/VariableWL.json",
+      "solution_module": "OAI.Combinatorics.VariableWL.Completeness",
+      "transitive_oai_modules": 61,
+      "transitive_oai_lines": 24663,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ProductBrown.json",
+      "solution_module": "OAI.Analysis.BrownMeasure.Main",
+      "transitive_oai_modules": 292,
+      "transitive_oai_lines": 24649,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "run_cmd": 1,
+        "modifyEnv": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/LogBrunnMinkowski.json",
+      "solution_module": "OAI.Geometry.LogVolume.BrunnMinkowski",
+      "transitive_oai_modules": 1,
+      "transitive_oai_lines": 24491,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DepthThree.json",
+      "solution_module": "OAI.Computability.DepthThree.Main",
+      "transitive_oai_modules": 175,
+      "transitive_oai_lines": 24484,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HeilbronnTriangle.json",
+      "solution_module": "OAI.Geometry.HeilbronnTriangle.Main",
+      "transitive_oai_modules": 195,
+      "transitive_oai_lines": 24470,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/OccupiedOverlap.json",
+      "solution_module": "OAI.RepresentationTheory.RowColumn.Occupied",
+      "transitive_oai_modules": 56,
+      "transitive_oai_lines": 24343,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SquareDifference.json",
+      "solution_module": "OAI.Combinatorics.SquareDifference.Main",
+      "transitive_oai_modules": 81,
+      "transitive_oai_lines": 24302,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BassTorsionFree.json",
+      "solution_module": "OAI.RingTheory.BassTrace.TorsionFree",
+      "transitive_oai_modules": 73,
+      "transitive_oai_lines": 24230,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SidorenkoCounterexample.json",
+      "solution_module": "OAI.Combinatorics.Sidorenko.RandomHost",
+      "transitive_oai_modules": 35,
+      "transitive_oai_lines": 23796,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BassTrace.json",
+      "solution_module": "OAI.RingTheory.BassTrace.Main",
+      "transitive_oai_modules": 69,
+      "transitive_oai_lines": 23665,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PowerFreeValues.json",
+      "solution_module": "OAI.NumberTheory.PowerFree.Main",
+      "transitive_oai_modules": 63,
+      "transitive_oai_lines": 23332,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HyperinvariantSubspaces.json",
+      "solution_module": "OAI.Analysis.Hyperinvariant.Main",
+      "transitive_oai_modules": 277,
+      "transitive_oai_lines": 23253,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/C1EntropyCounterexample.json",
+      "solution_module": "OAI.Dynamics.EntropyCounterexample.Counterexample",
+      "transitive_oai_modules": 201,
+      "transitive_oai_lines": 23079,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CoordinateSweeps.json",
+      "solution_module": "OAI.Probability.CoordinateSweeps.Main",
+      "transitive_oai_modules": 34,
+      "transitive_oai_lines": 22931,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FiniteFactor.json",
+      "solution_module": "OAI.Analysis.FiniteFactor.Main",
+      "transitive_oai_modules": 271,
+      "transitive_oai_lines": 22872,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SwitchChain.json",
+      "solution_module": "OAI.Probability.SwitchChain.Main",
+      "transitive_oai_modules": 165,
+      "transitive_oai_lines": 22856,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/NavierStokesVelocity.json",
+      "solution_module": "OAI.MathematicalPhysics.NavierStokes.VelocityDetection.Main",
+      "transitive_oai_modules": 152,
+      "transitive_oai_lines": 22754,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PrimeGaps.json",
+      "solution_module": "OAI.NumberTheory.PrimeGaps.RatioCorollary",
+      "transitive_oai_modules": 56,
+      "transitive_oai_lines": 22589,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MahlerConjecture.json",
+      "solution_module": "OAI.Analysis.Mahler.MainTheorem",
+      "transitive_oai_modules": 229,
+      "transitive_oai_lines": 21608,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CycleDecomposition.json",
+      "solution_module": "OAI.Combinatorics.CycleDecomposition.Main",
+      "transitive_oai_modules": 34,
+      "transitive_oai_lines": 21485,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CoordinateTrace.json",
+      "solution_module": "OAI.Probability.ThorpRouting.RegularTrace",
+      "transitive_oai_modules": 28,
+      "transitive_oai_lines": 20974,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BipartiteCrossing.json",
+      "solution_module": "OAI.Combinatorics.Crossing.Main",
+      "transitive_oai_modules": 339,
+      "transitive_oai_lines": 20956,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PermanentCubic.json",
+      "solution_module": "OAI.Algebra.Determinantal.Main",
+      "transitive_oai_modules": 51,
+      "transitive_oai_lines": 20790,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SKFullSupport.json",
+      "solution_module": "OAI.Probability.SKSupport.Main",
+      "transitive_oai_modules": 135,
+      "transitive_oai_lines": 20492,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DepthFive.json",
+      "solution_module": "OAI.Algebra.DepthFive.Bounds",
+      "transitive_oai_modules": 164,
+      "transitive_oai_lines": 20487,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Superstring.json",
+      "solution_module": "OAI.Computability.Superstring.Main",
+      "transitive_oai_modules": 51,
+      "transitive_oai_lines": 20412,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GammaPassage.json",
+      "solution_module": "OAI.Probability.GammaPassage.Differentiability",
+      "transitive_oai_modules": 203,
+      "transitive_oai_lines": 20309,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SnakyCertificate.json",
+      "solution_module": "OAI.Combinatorics.SnakyCertificate.Main",
+      "transitive_oai_modules": 51,
+      "transitive_oai_lines": 20288,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UniversalFInfinity.json",
+      "solution_module": "OAI.GroupTheory.UniversalGroup.Main",
+      "transitive_oai_modules": 50,
+      "transitive_oai_lines": 20041,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ListHadwiger.json",
+      "solution_module": "OAI.Combinatorics.ListHadwiger.Main",
+      "transitive_oai_modules": 53,
+      "transitive_oai_lines": 20018,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Hirsch.json",
+      "solution_module": "OAI.Geometry.Hirsch.Main",
+      "transitive_oai_modules": 158,
+      "transitive_oai_lines": 19912,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/WeakMTWGlobalSupport.json",
+      "solution_module": "OAI.Geometry.WeakMTW.Main",
+      "transitive_oai_modules": 210,
+      "transitive_oai_lines": 19673,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/WeisfeilerLeman.json",
+      "solution_module": "OAI.Computability.WeisfeilerLeman.Main",
+      "transitive_oai_modules": 43,
+      "transitive_oai_lines": 19615,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DiskMaximal.json",
+      "solution_module": "OAI.Analysis.DiskMaximal.Main",
+      "transitive_oai_modules": 30,
+      "transitive_oai_lines": 19427,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CriticalSK.json",
+      "solution_module": "OAI.MathematicalPhysics.CriticalSK.Main",
+      "transitive_oai_modules": 35,
+      "transitive_oai_lines": 19075,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PlanarFirstPassage.json",
+      "solution_module": "OAI.Probability.FirstPassage.BoundaryCurve",
+      "transitive_oai_modules": 195,
+      "transitive_oai_lines": 18936,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PinchedKahler.json",
+      "solution_module": "OAI.Geometry.Kahler.Main",
+      "transitive_oai_modules": 119,
+      "transitive_oai_lines": 18807,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/OddKaplansky.json",
+      "solution_module": "OAI.Algebra.OddKaplansky.Main",
+      "transitive_oai_modules": 138,
+      "transitive_oai_lines": 18655,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThreeMachine.json",
+      "solution_module": "OAI.Computability.Scheduling.Main",
+      "transitive_oai_modules": 53,
+      "transitive_oai_lines": 18625,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "elab": 2
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/NuclearUltrapower.json",
+      "solution_module": "OAI.Analysis.NuclearUltrapower.Main",
+      "transitive_oai_modules": 39,
+      "transitive_oai_lines": 18512,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ChoicelessPolynomialTime.json",
+      "solution_module": "OAI.ModelTheory.Choiceless.Separation",
+      "transitive_oai_modules": 26,
+      "transitive_oai_lines": 18487,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ContinuousCircleWeight.json",
+      "solution_module": "OAI.Analysis.RotationWeights.Main",
+      "transitive_oai_modules": 51,
+      "transitive_oai_lines": 18401,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HalvingLines.json",
+      "solution_module": "OAI.Combinatorics.HalvingLines.Main",
+      "transitive_oai_modules": 47,
+      "transitive_oai_lines": 18284,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DirectionalWalk.json",
+      "solution_module": "OAI.Probability.DirectionalWalk.Main",
+      "transitive_oai_modules": 69,
+      "transitive_oai_lines": 18263,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StrongThinTree.json",
+      "solution_module": "OAI.Combinatorics.ThinTrees.Main",
+      "transitive_oai_modules": 72,
+      "transitive_oai_lines": 17435,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/WeightedSweepMoments.json",
+      "solution_module": "OAI.Probability.CubeShuffle.WeightedMoments",
+      "transitive_oai_modules": 40,
+      "transitive_oai_lines": 17423,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SingletonLoopMatching.json",
+      "solution_module": "OAI.Computability.LoopMatching.Endpoint",
+      "transitive_oai_modules": 136,
+      "transitive_oai_lines": 17370,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UniformGamma.json",
+      "solution_module": "OAI.Analysis.TracialSplitting.Challenge",
+      "transitive_oai_modules": 51,
+      "transitive_oai_lines": 17353,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SplitTangentIntegrability.json",
+      "solution_module": "OAI.Geometry.SplitTangent.RationalVariation",
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 17296,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SignedFiniteBand.json",
+      "solution_module": "OAI.Analysis.SignedDisk.Main",
+      "transitive_oai_modules": 39,
+      "transitive_oai_lines": 17146,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PeriodicTilingThree.json",
+      "solution_module": "OAI.Geometry.PeriodicTiling.Main",
+      "transitive_oai_modules": 122,
+      "transitive_oai_lines": 17021,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/WLIdentification.json",
+      "solution_module": "OAI.Computability.WLIdentification.Main",
+      "transitive_oai_modules": 67,
+      "transitive_oai_lines": 16964,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {
+        "macro": 1
+      }
+    },
+    {
+      "cfg": "ComparatorChallenges/QuinticLienard.json",
+      "solution_module": "OAI.Analysis.LienardCycles.Main",
+      "transitive_oai_modules": 146,
+      "transitive_oai_lines": 16805,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GroupRingDeterminant.json",
+      "solution_module": "OAI.Analysis.GroupDeterminants.Main",
+      "transitive_oai_modules": 155,
+      "transitive_oai_lines": 16492,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MemoryPrecision.json",
+      "solution_module": "OAI.Probability.MemoryPrecision.Main",
+      "transitive_oai_modules": 88,
+      "transitive_oai_lines": 16351,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StrictMeans.json",
+      "solution_module": "OAI.Analysis.StrictMeans.Main",
+      "transitive_oai_modules": 94,
+      "transitive_oai_lines": 15834,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FillingCoefficient.json",
+      "solution_module": "OAI.Geometry.IntegralFillings.Main",
+      "transitive_oai_modules": 112,
+      "transitive_oai_lines": 15765,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CrouzeixHilbert.json",
+      "solution_module": "OAI.Analysis.Crouzeix.Main",
+      "transitive_oai_modules": 90,
+      "transitive_oai_lines": 15745,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FiniteEntropySeparation.json",
+      "solution_module": "OAI.Analysis.FreeEntropy.Main",
+      "transitive_oai_modules": 153,
+      "transitive_oai_lines": 15710,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PinnedDistances.json",
+      "solution_module": "OAI.Geometry.PinnedDistances.Main",
+      "transitive_oai_modules": 47,
+      "transitive_oai_lines": 15704,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GaussianInformation.json",
+      "solution_module": "OAI.Probability.GaussianInformation.Main",
+      "transitive_oai_modules": 111,
+      "transitive_oai_lines": 15484,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UniformFourier.json",
+      "solution_module": "OAI.Computability.FourierTransform.Main",
+      "transitive_oai_modules": 89,
+      "transitive_oai_lines": 15418,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RationalHitting.json",
+      "solution_module": "OAI.Computability.RationalHitting.Main",
+      "transitive_oai_modules": 53,
+      "transitive_oai_lines": 15357,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StructuralCrouzeix.json",
+      "solution_module": "OAI.Analysis.StructuralCrouzeix.Endpoint",
+      "transitive_oai_modules": 60,
+      "transitive_oai_lines": 15305,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ContinuumTransition.json",
+      "solution_module": "OAI.Probability.ContinuumTransition.Main",
+      "transitive_oai_modules": 161,
+      "transitive_oai_lines": 15149,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SteinitzBergstrom.json",
+      "solution_module": "OAI.Analysis.Steinitz.Main",
+      "transitive_oai_modules": 29,
+      "transitive_oai_lines": 15111,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KahlerSplitting.json",
+      "solution_module": "OAI.Geometry.KahlerSplitting.Main",
+      "transitive_oai_modules": 46,
+      "transitive_oai_lines": 15031,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/QuantitativeVanDerWaerden.json",
+      "solution_module": "OAI.Combinatorics.ProgressionColoring.Main",
+      "transitive_oai_modules": 115,
+      "transitive_oai_lines": 14952,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BoundedTreewidthL1.json",
+      "solution_module": "OAI.Combinatorics.TreewidthL1.Main",
+      "transitive_oai_modules": 33,
+      "transitive_oai_lines": 14946,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PosteriorReplicas.json",
+      "solution_module": "OAI.Probability.PosteriorReplicas.Main",
+      "transitive_oai_modules": 136,
+      "transitive_oai_lines": 14896,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StableCoordinateFour.json",
+      "solution_module": "OAI.AlgebraicGeometry.StableCoordinate.Principal",
+      "transitive_oai_modules": 109,
+      "transitive_oai_lines": 14715,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MatroidProphet.json",
+      "solution_module": "OAI.Probability.MatroidProphet.Main",
+      "transitive_oai_modules": 125,
+      "transitive_oai_lines": 14710,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BinaryMatching.json",
+      "solution_module": "OAI.Computability.MatchingCount.BinarySolve",
+      "transitive_oai_modules": 112,
+      "transitive_oai_lines": 14701,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RadialDensityInterval.json",
+      "solution_module": "OAI.Probability.RadialTransition.DensityInterval",
+      "transitive_oai_modules": 104,
+      "transitive_oai_lines": 14434,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GaussianReplacement.json",
+      "solution_module": "OAI.Probability.GaussianReplacement.FiberEquality",
+      "transitive_oai_modules": 35,
+      "transitive_oai_lines": 14415,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RadialTransition.json",
+      "solution_module": "OAI.Probability.RadialTransition.Main",
+      "transitive_oai_modules": 103,
+      "transitive_oai_lines": 14324,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CompleteCrouzeix.json",
+      "solution_module": "OAI.Analysis.NumericalRange.Main",
+      "transitive_oai_modules": 48,
+      "transitive_oai_lines": 14243,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BrennanSharp.json",
+      "solution_module": "OAI.Analysis.IntegralMeans.SharpEndpoints",
+      "transitive_oai_modules": 47,
+      "transitive_oai_lines": 14235,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SeparableQuotientNegative.json",
+      "solution_module": "OAI.Analysis.SeparableQuotients.Main",
+      "transitive_oai_modules": 51,
+      "transitive_oai_lines": 14229,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LiebThirring.json",
+      "solution_module": "OAI.Analysis.LiebThirring.Main",
+      "transitive_oai_modules": 38,
+      "transitive_oai_lines": 13755,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Brennan.json",
+      "solution_module": "OAI.Analysis.IntegralMeans.Main",
+      "transitive_oai_modules": 38,
+      "transitive_oai_lines": 13744,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PettyProjectionVolume.json",
+      "solution_module": "OAI.Geometry.ProjectionBodies.Main",
+      "transitive_oai_modules": 33,
+      "transitive_oai_lines": 13703,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BernoulliNonflatInSeven.json",
+      "solution_module": "OAI.Analysis.BernoulliCone.Main",
+      "transitive_oai_modules": 91,
+      "transitive_oai_lines": 13636,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KaplanskyFinitelyPresented.json",
+      "solution_module": "OAI.RingTheory.DirectFiniteness.FinitelyPresented",
+      "transitive_oai_modules": 126,
+      "transitive_oai_lines": 13436,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BoundedTreePotentials.json",
+      "solution_module": "OAI.Analysis.TreePotential.Main",
+      "transitive_oai_modules": 46,
+      "transitive_oai_lines": 13131,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/KaplanskyDirectFiniteness.json",
+      "solution_module": "OAI.RingTheory.DirectFiniteness.Main",
+      "transitive_oai_modules": 121,
+      "transitive_oai_lines": 13131,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ClassicalON.json",
+      "solution_module": "OAI.Probability.ClassicalON.Main",
+      "transitive_oai_modules": 117,
+      "transitive_oai_lines": 13024,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GrothendieckElementaryExpansion.json",
+      "solution_module": "OAI.CategoryTheory.Globular.Main",
+      "transitive_oai_modules": 58,
+      "transitive_oai_lines": 12811,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HenonEmden.json",
+      "solution_module": "OAI.Analysis.HenonEmden.Main",
+      "transitive_oai_modules": 96,
+      "transitive_oai_lines": 12805,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GaussianMoat.json",
+      "solution_module": "OAI.NumberTheory.GaussianMoat.Main",
+      "transitive_oai_modules": 41,
+      "transitive_oai_lines": 12744,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/IrrationalTriangleBilliard.json",
+      "solution_module": "OAI.Dynamics.TriangleBilliards.Main",
+      "transitive_oai_modules": 39,
+      "transitive_oai_lines": 12402,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/QuadricBundles.json",
+      "solution_module": "OAI.Geometry.QuadricBundles.Main",
+      "transitive_oai_modules": 34,
+      "transitive_oai_lines": 12290,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SymmetricPolar.json",
+      "solution_module": "OAI.Geometry.PolarProducts.Main",
+      "transitive_oai_modules": 46,
+      "transitive_oai_lines": 12221,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/StronglyRayleighDPP.json",
+      "solution_module": "OAI.Probability.StrongRayleigh.Main",
+      "transitive_oai_modules": 107,
+      "transitive_oai_lines": 12217,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SelfSimilarCorollaries.json",
+      "solution_module": "OAI.MeasureTheory.SelfSimilar.DimensionCorollaries",
+      "transitive_oai_modules": 64,
+      "transitive_oai_lines": 12157,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GeneralizedStarHeight.json",
+      "solution_module": "OAI.Computability.StarHeight.Main",
+      "transitive_oai_modules": 37,
+      "transitive_oai_lines": 11993,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Cotype.json",
+      "solution_module": "OAI.Analysis.Cotype.Main",
+      "transitive_oai_modules": 125,
+      "transitive_oai_lines": 11884,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GaussianPropeller.json",
+      "solution_module": "OAI.Probability.GaussianPropeller.Main",
+      "transitive_oai_modules": 47,
+      "transitive_oai_lines": 11669,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SoftChannel204.json",
+      "solution_module": "OAI.InformationTheory.SoftChannel.Main",
+      "transitive_oai_modules": 70,
+      "transitive_oai_lines": 11660,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ReflexiveFixedPoints.json",
+      "solution_module": "OAI.Analysis.Nonexpansive.Main",
+      "transitive_oai_modules": 86,
+      "transitive_oai_lines": 11626,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SelfSimilar.json",
+      "solution_module": "OAI.MeasureTheory.SelfSimilar.Main",
+      "transitive_oai_modules": 57,
+      "transitive_oai_lines": 11335,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Kervaire.json",
+      "solution_module": "OAI.GroupTheory.Kervaire.Main",
+      "transitive_oai_modules": 47,
+      "transitive_oai_lines": 11320,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BalancedThreeStack.json",
+      "solution_module": "OAI.MathematicalPhysics.NavierStokes.BalancedTransport.MainResult",
+      "transitive_oai_modules": 60,
+      "transitive_oai_lines": 11169,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ForcedNavierStokesComputation.json",
+      "solution_module": "OAI.MathematicalPhysics.NavierStokes.BalancedTransport.MainResult",
+      "transitive_oai_modules": 60,
+      "transitive_oai_lines": 11169,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TriangularHilbert.json",
+      "solution_module": "OAI.Analysis.TriangularHilbert.Main",
+      "transitive_oai_modules": 105,
+      "transitive_oai_lines": 10966,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BinaryEditLower.json",
+      "solution_module": "OAI.Combinatorics.BinaryEdit.BinaryLowerBound",
+      "transitive_oai_modules": 84,
+      "transitive_oai_lines": 10884,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LipschitzEquivalence.json",
+      "solution_module": "OAI.Analysis.LipschitzEquivalence.Main",
+      "transitive_oai_modules": 60,
+      "transitive_oai_lines": 10867,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TorsionFreeHyperbolic.json",
+      "solution_module": "OAI.GroupTheory.Hyperbolic.Main",
+      "transitive_oai_modules": 29,
+      "transitive_oai_lines": 10766,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CoulombCounterexample.json",
+      "solution_module": "OAI.Analysis.CoulombTransport.Main",
+      "transitive_oai_modules": 97,
+      "transitive_oai_lines": 10765,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ProjectionMoments.json",
+      "solution_module": "OAI.Probability.ProjectionMoments.Main",
+      "transitive_oai_modules": 46,
+      "transitive_oai_lines": 10724,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CriticalZ3.json",
+      "solution_module": "OAI.Probability.CriticalZ3.Main",
+      "transitive_oai_modules": 34,
+      "transitive_oai_lines": 10392,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RecursivePotentials.json",
+      "solution_module": "OAI.Analysis.RecursivePotentials.Challenge",
+      "transitive_oai_modules": 12,
+      "transitive_oai_lines": 10152,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DiamondDistortion.json",
+      "solution_module": "OAI.Analysis.DiamondDistortion.Descent",
+      "transitive_oai_modules": 32,
+      "transitive_oai_lines": 10070,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SubsphereCurrent.json",
+      "solution_module": "OAI.Probability.Subsphere.Main",
+      "transitive_oai_modules": 25,
+      "transitive_oai_lines": 9995,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/UniformSparsestCut.json",
+      "solution_module": "OAI.Combinatorics.SparsestCut.Main",
+      "transitive_oai_modules": 55,
+      "transitive_oai_lines": 9989,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EvenBarker.json",
+      "solution_module": "OAI.LinearAlgebra.Barker.Main",
+      "transitive_oai_modules": 73,
+      "transitive_oai_lines": 9846,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FiniteCircle.json",
+      "solution_module": "OAI.Combinatorics.FiniteCircle.Main",
+      "transitive_oai_modules": 36,
+      "transitive_oai_lines": 9823,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LittlewoodFiniteFlatness.json",
+      "solution_module": "OAI.Analysis.Littlewood.FiniteFlatness",
+      "transitive_oai_modules": 28,
+      "transitive_oai_lines": 9740,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CirculantHadamard.json",
+      "solution_module": "OAI.LinearAlgebra.CirculantHadamard.Main",
+      "transitive_oai_modules": 68,
+      "transitive_oai_lines": 9564,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThompsonNonamenability.json",
+      "solution_module": "OAI.GroupTheory.Thompson.Main",
+      "transitive_oai_modules": 68,
+      "transitive_oai_lines": 9525,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ArtinCAT0.json",
+      "solution_module": "OAI.GroupTheory.ArtinCAT0.Main",
+      "transitive_oai_modules": 20,
+      "transitive_oai_lines": 9439,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TingleySphereIsometry.json",
+      "solution_module": "OAI.Analysis.SphereIsometry.Main",
+      "transitive_oai_modules": 67,
+      "transitive_oai_lines": 9340,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/AsymptoticallyMinimalLittlewood.json",
+      "solution_module": "OAI.Analysis.Littlewood.Main",
+      "transitive_oai_modules": 24,
+      "transitive_oai_lines": 9339,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BarnetteHamiltonian.json",
+      "solution_module": "OAI.Combinatorics.Hamiltonian.Main",
+      "transitive_oai_modules": 31,
+      "transitive_oai_lines": 8967,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThorpFirstReciprocal.json",
+      "solution_module": "OAI.Probability.ThorpShuffle.FirstMain",
+      "transitive_oai_modules": 51,
+      "transitive_oai_lines": 8731,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DyadicAvoidance.json",
+      "solution_module": "OAI.MeasureTheory.DyadicAvoidance.Main",
+      "transitive_oai_modules": 75,
+      "transitive_oai_lines": 8530,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TwoWayDeterminization.json",
+      "solution_module": "OAI.Combinatorics.TwoWayAutomata.ExplicitFamily",
+      "transitive_oai_modules": 41,
+      "transitive_oai_lines": 8518,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/OneTapeSpace.json",
+      "solution_module": "OAI.Computability.SpaceSimulation.Main",
+      "transitive_oai_modules": 49,
+      "transitive_oai_lines": 8377,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ShortEgyptianFractions.json",
+      "solution_module": "OAI.NumberTheory.ShortEgyptian.Main",
+      "transitive_oai_modules": 58,
+      "transitive_oai_lines": 8198,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BoundedRecovery.json",
+      "solution_module": "OAI.Analysis.ModularRecovery.Main",
+      "transitive_oai_modules": 27,
+      "transitive_oai_lines": 8131,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/C0Absorption.json",
+      "solution_module": "OAI.Analysis.C0Absorption.Main",
+      "transitive_oai_modules": 34,
+      "transitive_oai_lines": 7952,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/NavierStokesAlternating.json",
+      "solution_module": "OAI.MathematicalPhysics.AlternatingFlow.Development",
+      "transitive_oai_modules": 41,
+      "transitive_oai_lines": 7912,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SubpolynomialLp.json",
+      "solution_module": "OAI.Analysis.LpDimension.Main",
+      "transitive_oai_modules": 44,
+      "transitive_oai_lines": 7888,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MatchingEntropyBounds.json",
+      "solution_module": "OAI.Combinatorics.MatchingEntropy.Main",
+      "transitive_oai_modules": 35,
+      "transitive_oai_lines": 7868,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SurfaceConeCandidateSupport.json",
+      "solution_module": "OAI.AlgebraicGeometry.SurfaceCones.CandidateRing",
+      "transitive_oai_modules": 11,
+      "transitive_oai_lines": 7855,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CourtadeKumar.json",
+      "solution_module": "OAI.InformationTheory.BooleanNoise.Main",
+      "transitive_oai_modules": 43,
+      "transitive_oai_lines": 7833,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HoneycombBridgeFiniteness.json",
+      "solution_module": "OAI.Combinatorics.HoneycombCorridor.BridgeFiniteness",
+      "transitive_oai_modules": 43,
+      "transitive_oai_lines": 7833,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MassAction.json",
+      "solution_module": "OAI.Analysis.MassAction.Main",
+      "transitive_oai_modules": 71,
+      "transitive_oai_lines": 7829,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThreeStateTreeClauses.json",
+      "solution_module": "OAI.Probability.ThreeStateClauses.Main",
+      "transitive_oai_modules": 31,
+      "transitive_oai_lines": 7823,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SharpThreshold.json",
+      "solution_module": "OAI.Combinatorics.SharpThreshold.Main",
+      "transitive_oai_modules": 78,
+      "transitive_oai_lines": 7777,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThreeStateSupercritical.json",
+      "solution_module": "OAI.Probability.ThreeState.Main",
+      "transitive_oai_modules": 27,
+      "transitive_oai_lines": 7718,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MatrixRemoval.json",
+      "solution_module": "OAI.Combinatorics.MatrixRemoval.Main",
+      "transitive_oai_modules": 61,
+      "transitive_oai_lines": 7670,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SingleFold.json",
+      "solution_module": "OAI.NumberTheory.SingleFold.Main",
+      "transitive_oai_modules": 28,
+      "transitive_oai_lines": 7626,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MatchingAffineLift.json",
+      "solution_module": "OAI.Combinatorics.MatchingPSD.AffineLift",
+      "transitive_oai_modules": 66,
+      "transitive_oai_lines": 7608,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Saxl.json",
+      "solution_module": "OAI.RepresentationTheory.Saxl.Main",
+      "transitive_oai_modules": 38,
+      "transitive_oai_lines": 7596,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TriangleFace.json",
+      "solution_module": "OAI.Combinatorics.TriangleFace.Main",
+      "transitive_oai_modules": 37,
+      "transitive_oai_lines": 7457,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DirectCrouzeix.json",
+      "solution_module": "OAI.Analysis.DirectCrouzeix.Main",
+      "transitive_oai_modules": 42,
+      "transitive_oai_lines": 7431,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EuclideanRamseyCircle.json",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Circle",
+      "transitive_oai_modules": 35,
+      "transitive_oai_lines": 7344,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EntangledGames.json",
+      "solution_module": "OAI.Probability.EntangledGames.Main",
+      "transitive_oai_modules": 30,
+      "transitive_oai_lines": 7264,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MatchingPSD.json",
+      "solution_module": "OAI.Combinatorics.MatchingPSD.Main",
+      "transitive_oai_modules": 53,
+      "transitive_oai_lines": 6920,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EuclideanRamseyQuadratic.json",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Quadratic",
+      "transitive_oai_modules": 29,
+      "transitive_oai_lines": 6857,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SecondKahnKalai.json",
+      "solution_module": "OAI.Combinatorics.GraphThreshold.Main",
+      "transitive_oai_modules": 37,
+      "transitive_oai_lines": 6790,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SATVariance.json",
+      "solution_module": "OAI.Probability.SATVariance.Main",
+      "transitive_oai_modules": 35,
+      "transitive_oai_lines": 6775,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EuclideanRamseySpherical.json",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Spherical",
+      "transitive_oai_modules": 31,
+      "transitive_oai_lines": 6773,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SolenoidalSheetPrograms.json",
+      "solution_module": "OAI.MathematicalPhysics.SheetFlows.SheetProgram",
+      "transitive_oai_modules": 26,
+      "transitive_oai_lines": 6770,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EuclideanRamseyTransitive.json",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Transitive",
+      "transitive_oai_modules": 29,
+      "transitive_oai_lines": 6747,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EuclideanRamsey.json",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Main",
+      "transitive_oai_modules": 28,
+      "transitive_oai_lines": 6586,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MetricEntropyDuality.json",
+      "solution_module": "OAI.Analysis.MetricEntropy.Main",
+      "transitive_oai_modules": 52,
+      "transitive_oai_lines": 6572,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SmoothInitialForm.json",
+      "solution_module": "OAI.Algebra.Determinantal.InitialForm",
+      "transitive_oai_modules": 17,
+      "transitive_oai_lines": 6568,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/AmplitudeDamping.json",
+      "solution_module": "OAI.InformationTheory.AmplitudeDamping.Main",
+      "transitive_oai_modules": 35,
+      "transitive_oai_lines": 6241,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/IndividualStrongInfiniteness.json",
+      "solution_module": "OAI.Analysis.CStarAlgebra.PureInfiniteness.Main",
+      "transitive_oai_modules": 25,
+      "transitive_oai_lines": 6110,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PartialPermutation.json",
+      "solution_module": "OAI.RepresentationTheory.PartialPermutation.Main",
+      "transitive_oai_modules": 62,
+      "transitive_oai_lines": 6029,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ArnoldCounterexample.json",
+      "solution_module": "OAI.Geometry.Arnold.Main",
+      "transitive_oai_modules": 36,
+      "transitive_oai_lines": 5877,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BackwardIntertwiners.json",
+      "solution_module": "OAI.Analysis.BackwardIntertwiners.AlgebraCorollary",
+      "transitive_oai_modules": 23,
+      "transitive_oai_lines": 5825,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HyperbolicCones.json",
+      "solution_module": "OAI.Analysis.HyperbolicCones.Main",
+      "transitive_oai_modules": 86,
+      "transitive_oai_lines": 5735,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ComplexCancellation.json",
+      "solution_module": "OAI.Algebra.AffineCancellation.Main",
+      "transitive_oai_modules": 55,
+      "transitive_oai_lines": 5628,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CliqueFreeLog.json",
+      "solution_module": "OAI.Combinatorics.CliqueFree.Main",
+      "transitive_oai_modules": 31,
+      "transitive_oai_lines": 5570,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SATSharpness.json",
+      "solution_module": "OAI.Probability.SATVariance.Sharpness",
+      "transitive_oai_modules": 26,
+      "transitive_oai_lines": 5299,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SpinAngle.json",
+      "solution_module": "OAI.RepresentationTheory.SpinAngle.TypeAngle",
+      "transitive_oai_modules": 3,
+      "transitive_oai_lines": 5262,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CHObstruction.json",
+      "solution_module": "OAI.ModelTheory.Categoricity.Main",
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 5104,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FoulkesHowe.json",
+      "solution_module": "OAI.RepresentationTheory.FoulkesHowe.Stabilization",
+      "transitive_oai_modules": 63,
+      "transitive_oai_lines": 5092,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TreeEdit.json",
+      "solution_module": "OAI.Combinatorics.TreeEdit.TorusLowerBound",
+      "transitive_oai_modules": 22,
+      "transitive_oai_lines": 5080,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SeymourSecondNeighborhood.json",
+      "solution_module": "OAI.Combinatorics.SecondNeighborhood.Main",
+      "transitive_oai_modules": 43,
+      "transitive_oai_lines": 4904,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TalagrandExpectationThreshold.json",
+      "solution_module": "OAI.Combinatorics.ExpectationThreshold.Main",
+      "transitive_oai_modules": 47,
+      "transitive_oai_lines": 4881,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FixedClauseThreshold.json",
+      "solution_module": "OAI.Probability.RandomSAT.Main",
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 4833,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ParityLifts.json",
+      "solution_module": "OAI.Combinatorics.ParityLifts.Main",
+      "transitive_oai_modules": 22,
+      "transitive_oai_lines": 4722,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CompactBanach.json",
+      "solution_module": "OAI.Geometry.DoublingHilbert.CompactBanach",
+      "transitive_oai_modules": 28,
+      "transitive_oai_lines": 4692,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ForestSpace.json",
+      "solution_module": "OAI.Analysis.ForestSpace.Main",
+      "transitive_oai_modules": 20,
+      "transitive_oai_lines": 4651,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RealL1Renorming.json",
+      "solution_module": "OAI.Analysis.LipschitzFree.Renorming",
+      "transitive_oai_modules": 33,
+      "transitive_oai_lines": 4549,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/NoiselessRegression.json",
+      "solution_module": "OAI.Probability.GaussianRegression.Main",
+      "transitive_oai_modules": 22,
+      "transitive_oai_lines": 4512,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/InfiniteMatroidCorollaries.json",
+      "solution_module": "OAI.Combinatorics.InfiniteMatroid.Corollaries",
+      "transitive_oai_modules": 33,
+      "transitive_oai_lines": 4510,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DiscreteLipschitzFree.json",
+      "solution_module": "OAI.Analysis.LipschitzFree.Main",
+      "transitive_oai_modules": 32,
+      "transitive_oai_lines": 4373,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DaugavetModuli.json",
+      "solution_module": "OAI.Analysis.Daugavet.Main",
+      "transitive_oai_modules": 28,
+      "transitive_oai_lines": 4335,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RuledCovering.json",
+      "solution_module": "OAI.Geometry.RuledCovering.Main",
+      "transitive_oai_modules": 30,
+      "transitive_oai_lines": 4333,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TalagrandDiscreteConvexity.json",
+      "solution_module": "OAI.Combinatorics.DiscreteConvexity.Main",
+      "transitive_oai_modules": 36,
+      "transitive_oai_lines": 4295,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DixmierAllDiscrete.json",
+      "solution_module": "OAI.Analysis.Unitarizability.AllDiscrete",
+      "transitive_oai_modules": 39,
+      "transitive_oai_lines": 4131,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TwoWayComplementation.json",
+      "solution_module": "OAI.Combinatorics.TwoWayAutomata.Main",
+      "transitive_oai_modules": 19,
+      "transitive_oai_lines": 4107,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/OneWayLiveness.json",
+      "solution_module": "OAI.Combinatorics.Automata.Main",
+      "transitive_oai_modules": 16,
+      "transitive_oai_lines": 4070,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GotsmanLinial.json",
+      "solution_module": "OAI.Combinatorics.GotsmanLinial.Main",
+      "transitive_oai_modules": 22,
+      "transitive_oai_lines": 4044,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/InfiniteMatroid.json",
+      "solution_module": "OAI.Combinatorics.InfiniteMatroid.Main",
+      "transitive_oai_modules": 25,
+      "transitive_oai_lines": 4041,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/LogKodairaFiberNegative.json",
+      "solution_module": "OAI.AlgebraicGeometry.LogKodaira.FiberNegative",
+      "transitive_oai_modules": 14,
+      "transitive_oai_lines": 3932,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/IndependentProducts.json",
+      "solution_module": "OAI.Analysis.ProductSpaces.Main",
+      "transitive_oai_modules": 22,
+      "transitive_oai_lines": 3900,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SensitivitySeparation.json",
+      "solution_module": "OAI.Combinatorics.Sensitivity.Separation",
+      "transitive_oai_modules": 42,
+      "transitive_oai_lines": 3878,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/RegularParity.json",
+      "solution_module": "OAI.InformationTheory.QuantumCircuit.Main",
+      "transitive_oai_modules": 22,
+      "transitive_oai_lines": 3680,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/SquareRootDegree.json",
+      "solution_module": "OAI.Combinatorics.BooleanFunctions.Main",
+      "transitive_oai_modules": 21,
+      "transitive_oai_lines": 3662,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/QACParity.json",
+      "solution_module": "OAI.InformationTheory.QuantumCircuit.Parity",
+      "transitive_oai_modules": 21,
+      "transitive_oai_lines": 3634,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MatchingEntropy.json",
+      "solution_module": "OAI.Combinatorics.PerfectMatching.Main",
+      "transitive_oai_modules": 18,
+      "transitive_oai_lines": 3625,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/Dixmier.json",
+      "solution_module": "OAI.Analysis.Unitarizability.UniverseTransport",
+      "transitive_oai_modules": 32,
+      "transitive_oai_lines": 3591,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BalancedBoxRouting.json",
+      "solution_module": "OAI.Analysis.BoxTransport.Routing",
+      "transitive_oai_modules": 7,
+      "transitive_oai_lines": 3487,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/DoublingHilbert.json",
+      "solution_module": "OAI.Geometry.DoublingHilbert.Main",
+      "transitive_oai_modules": 12,
+      "transitive_oai_lines": 3471,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ProjectionCounterexample.json",
+      "solution_module": "OAI.Geometry.ProjectionBody.Counterexample",
+      "transitive_oai_modules": 41,
+      "transitive_oai_lines": 3419,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ThorpWeightedCompatibility.json",
+      "solution_module": "OAI.Probability.ThorpCompatibility.Main",
+      "transitive_oai_modules": 34,
+      "transitive_oai_lines": 3375,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BogomolovPopInjectivity.json",
+      "solution_module": "OAI.Algebra.BogomolovPop.Injectivity",
+      "transitive_oai_modules": 5,
+      "transitive_oai_lines": 3344,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/MidpointLenses.json",
+      "solution_module": "OAI.Analysis.SegmentLenses.Main",
+      "transitive_oai_modules": 11,
+      "transitive_oai_lines": 3308,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FormulaHitting.json",
+      "solution_module": "OAI.Algebra.FormulaHitting.Hitting",
+      "transitive_oai_modules": 24,
+      "transitive_oai_lines": 3305,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CommutingDerivations.json",
+      "solution_module": "OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain",
+      "transitive_oai_modules": 32,
+      "transitive_oai_lines": 3272,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/BufferedIsing.json",
+      "solution_module": "OAI.Probability.Ising.Main",
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 3129,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/ProjectionVolume.json",
+      "solution_module": "OAI.Geometry.ProjectionVolume.ProductCounterexample",
+      "transitive_oai_modules": 29,
+      "transitive_oai_lines": 3031,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GaussianFiniteEntropy.json",
+      "solution_module": "OAI.Probability.Localization.Main",
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 2428,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TriangularCovering.json",
+      "solution_module": "OAI.Geometry.TriangularCovering.Main",
+      "transitive_oai_modules": 9,
+      "transitive_oai_lines": 2256,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/EuclideanRamseyNine.json",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.NineStatement",
+      "transitive_oai_modules": 16,
+      "transitive_oai_lines": 1914,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/CartierChartCompactnessSupport.json",
+      "solution_module": "OAI.AlgebraicGeometry.CartierSections.ChartCompactness",
+      "transitive_oai_modules": 13,
+      "transitive_oai_lines": 1633,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/AbhyankarSathaye.json",
+      "solution_module": "OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample",
+      "transitive_oai_modules": 15,
+      "transitive_oai_lines": 1460,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TraceIdealTransportSupport.json",
+      "solution_module": "OAI.Analysis.TraceCone.IdealTransport",
+      "transitive_oai_modules": 3,
+      "transitive_oai_lines": 1150,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/GrahamSpherical.json",
+      "solution_module": "OAI.Combinatorics.SphericalRamsey.Main",
+      "transitive_oai_modules": 18,
+      "transitive_oai_lines": 987,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HadamardCubeFiber.json",
+      "solution_module": "OAI.LinearAlgebra.Hadamard.Main",
+      "transitive_oai_modules": 6,
+      "transitive_oai_lines": 986,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HoneycombFreeEnergy.json",
+      "solution_module": "OAI.Probability.Honeycomb.FreeEnergy",
+      "transitive_oai_modules": 1,
+      "transitive_oai_lines": 986,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/HilbertCrouzeix.json",
+      "solution_module": "OAI.Analysis.HilbertCrouzeix.Main",
+      "transitive_oai_modules": 7,
+      "transitive_oai_lines": 851,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PlanarAndersonSpectrum.json",
+      "solution_module": "OAI.MathematicalPhysics.PlanarAnderson.Spectrum",
+      "transitive_oai_modules": 1,
+      "transitive_oai_lines": 768,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FourRowPermanent.json",
+      "solution_module": "OAI.Combinatorics.Permanent.Main",
+      "transitive_oai_modules": 5,
+      "transitive_oai_lines": 627,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/PlaneColoring.json",
+      "solution_module": "OAI.Geometry.PlaneColoring.Main",
+      "transitive_oai_modules": 9,
+      "transitive_oai_lines": 528,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/FiniteCongruenceGraph.json",
+      "solution_module": "OAI.Algebra.Universal.GraphCriterion",
+      "transitive_oai_modules": 2,
+      "transitive_oai_lines": 471,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    },
+    {
+      "cfg": "ComparatorChallenges/TruffetCounterexample.json",
+      "solution_module": "OAI.Optimization.Tropical.TruffetCounterexample",
+      "transitive_oai_modules": 2,
+      "transitive_oai_lines": 271,
+      "missing_imported_modules": [],
+      "transitive_bad_tokens": {},
+      "transitive_bad_modules_sample": {},
+      "transitive_meta_tokens": {}
+    }
+  ]
+}

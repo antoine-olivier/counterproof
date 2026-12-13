@@ -1,7 +1,7 @@
 {
-  "title": "Counterproof-Formal: Independent Cross-Family Audit of Frontier AI Formalization Repositories (2026)",
+  "title": "Counterproof-Formal v2.0.0: Auditing the Verification Gap in Frontier AI Mathematics (2026)",
   "upload_type": "dataset",
-  "description": "<p>Offline-reproducible empirical audit of two flagship 2026 AI mathematical formalization repositories:</p><ul><li><strong>google-deepmind/formal-papers-2026 (commit 704d409):</strong> deterministic census of 4,829 2026 arXiv papers (23,173 across 2020-2026), 570 strict-refute entries matched 100% against the live arXiv API, and deep cross-family audit of 35 flagged papers (12 cross-domain pilot + 23/23 cs.LG Machine Learning) backed by 35/35 offline Python/SymPy/Z3/mpmath counterexample verifiers, blind Anthropic Claude defense-attorney audits, and informed GPT-6.2 Astra adjudication.</li><li><strong>github.com/openai/math (commit 0a7d702):</strong> exhaustive static structural and trust-boundary audit of all 456 ComparatorChallenges, 715 challenge files, and 479 top-level solution files (without local Lean compilation), plus 27 cross-family blind statement-fidelity audits.</li></ul><p>Run <code>python reproduce.py</code> offline (zero network, zero AI calls, ~13 s) to replay all 35 witnesses and recompute all census statistics, agreement matrices, and SHA-256 receipts.</p>",
+  "description": "<p>Offline-reproducible multi-family empirical audit of the two largest 2026 AI mathematical formalization repositories:</p><ul><li><strong>google-deepmind/formal-papers-2026 (commit 704d409):</strong> census of 4,829 2026 arXiv papers (23,173 across 2020-2026); 100% audit of six complete strict-refute arXiv strata (N=148: math.OC 50, cs.LG 23, quant-ph 22, cs.IT 19, cs.LO 19, cs.DS 15) plus 7 pilot papers = 155 unique papers (0/138 false refutations, 10/148 lexical scraper FPs, 71/138 major errata); blind cross-family audit across 80 unique pairs (72/80 = 90.0%, kappa=0.814); and first blind false-negative audit of 40 unflagged Verified papers (34 faithful, 4 missed errata including 2607.11781 confirmed high by GPT-6.2 Astra, 2 AI README errors contradicting faithful Lean).</li><li><strong>github.com/openai/math (commit 0a7d702):</strong> exhaustive static scan across all 211,642 .lean files (38,069,145 LOC; 0 real sorry/admit/axiom/unsafe/native_decide in OAI/, 3 proven @[csimp]); live local Lean 4.34.1 + #print axioms + Comparator + Rust nanoda_bin 0.4.19 replay on 22/22 challenges up to 3,471 LOC (21/22 originally had NanoDa disabled; 13/22 carry non-faithful statements including 7 blind-confirmed HIGH drops); and exhaustive 456/456 statement-fidelity audit calibrated by 76 unique blind Claude pairs (including 30/30 binary match on a shuffled 15-suspect / 15-control batch) and live GPT-6.2 Astra source adjudication.</li></ul><p>Run <code>python reproduce.py</code> offline (zero network, zero AI calls) to replay all 168 deterministic witnesses across 163 unique arXiv papers and recompute every census counter, agreement score, and SHA-256 receipt.</p>",
   "creators": [
     {
       "name": "Olivier, Antoine",
@@ -12,6 +12,7 @@
   "keywords": [
     "formal verification",
     "Lean 4",
+    "NanoDa",
     "AI for mathematics",
     "counterexamples",
     "DeepMind formal-papers-2026",
@@ -22,7 +23,7 @@
   "license": "CC-BY-4.0",
   "access_right": "open",
   "language": "eng",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-13",
   "related_identifiers": [
     {
