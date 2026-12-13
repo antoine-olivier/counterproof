@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "Counterproof-Formal: Independent Cross-Family Audit of Frontier AI Formalization Repositories"
+message: "If you use these datasets, offline verification scripts, or audit findings, please cite this repository."
+type: dataset
+authors:
+  - family-names: "Olivier"
+    given-names: "Antoine"
+    orcid: "https://orcid.org/0009-0009-9710-3682"
+    affiliation: "Independent Researcher"
+    website: "https://antoine-olivier.com"
+repository-code: "https://github.com/antoine-olivier/counterproof-formal"
+url: "https://github.com/antoine-olivier/counterproof-formal"
+abstract: >-
+  Offline-reproducible audit of two flagship 2026 AI mathematical formalization repositories:
+  google-deepmind/formal-papers-2026 (pinned commit 704d409: census of 4,829 arXiv papers,
+  570 strict-refute entries, live arXiv version-drift check, and 35/35 offline Python/SymPy/Z3/mpmath
+  counterexample witnesses including 100% of all 23 flagged cs.LG papers) and github.com/openai/math
+  (pinned commit 0a7d702: static trust-boundary and catalog scan of all 456 ComparatorChallenges,
+  715 challenge files, and 479 top-level solution files, plus 27 cross-family statement-fidelity audits).
+keywords:
+  - formal verification
+  - Lean 4
+  - AI for mathematics
+  - counterexamples
+  - reproducibility
+  - cross-family audit
+  - DeepMind formal-papers
+  - OpenAI math
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-13"

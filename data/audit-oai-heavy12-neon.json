@@ -1,0 +1,606 @@
+[
+  {
+    "name": "EffectiveVojta",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 138,
+    "enable_nanoda": null,
+    "nl_claim": "Proves an effective form of Vojta's truncated height conjecture over number fields: for points of bounded degree, computes both a proper exceptional set and an additive constant, where each nonexcluded prime of contact with the boundary counts once and the logarithmic root discriminant has coefficient one (history.md:22,25; overview.tex:142; CONTENTS.md:9405,9423).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/EffectiveVojta.lean",
+      "cfg_file": "cfgs/EffectiveVojta.json",
+      "solution_file": "mains/OAI__NumberTheory__EffectiveVojta__SolverTheorems.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_custom_defs": [
+        "OAI.NumberTheory.Vojta.Big (challenges/EffectiveVojta.lean:350-352)",
+        "OAI.NumberTheory.Vojta.Crossing (challenges/EffectiveVojta.lean:361-366)",
+        "OAI.NumberTheory.Vojta.LineOf (challenges/EffectiveVojta.lean:369-372)",
+        "OAI.NumberTheory.Vojta.FieldOfDefinition (challenges/EffectiveVojta.lean:409-416)",
+        "OAI.NumberTheory.Vojta.FixedRank.Canonical / logCanonicalBundle (challenges/EffectiveVojta.lean:433-442)",
+        "OAI.NumberTheory.EffectiveVojta.Presentation / Generator.height / Presentation.height (challenges/EffectiveVojta.lean:638-680)",
+        "OAI.NumberTheory.EffectiveVojta.Solvers.Contact / Contact.count (challenges/EffectiveVojta.lean:919-938)",
+        "OAI.NumberTheory.EffectiveVojta.Solvers.Problem / Encoded / Correct / Solved (challenges/EffectiveVojta.lean:954-1026)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.EffectiveVojta.Solvers.coverage",
+          "challenge_lines": "challenges/EffectiveVojta.lean:1035-1036",
+          "solution_lines": "mains/OAI__NumberTheory__EffectiveVojta__SolverTheorems.lean:368-370",
+          "signature_summary": "forall P : Problem, exists alpha u, P.Encoded alpha u",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.EffectiveVojta.Solvers.solve_correct",
+          "challenge_lines": "challenges/EffectiveVojta.lean:1042-1046",
+          "solution_lines": "mains/OAI__NumberTheory__EffectiveVojta__SolverTheorems.lean:376-384",
+          "signature_summary": "exists f : Input ->. Cut x Z, Partrec f /\\ forall u P alpha, P.Encoded alpha u -> exists e C, (e, C) in f u /\\ 0 < C /\\ P.Solved alpha e C",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.EffectiveVojta.Solvers.prescribed_correct",
+          "challenge_lines": "challenges/EffectiveVojta.lean:1049-1054",
+          "solution_lines": "mains/OAI__NumberTheory__EffectiveVojta__SolverTheorems.lean:387-396",
+          "signature_summary": "exists f : Input x Z ->. Cut, Partrec f /\\ forall u P alpha, P.Encoded alpha u -> 0 < topologicalKrullDim P.X -> forall C : Z, exists e in f (u, C), P.Solved alpha e C",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "LineOf (369-372) uses a global section vanishing along D, correctly giving O_X(+D), so logCanonicalBundle is O_X(K_X + D). Presentation (649-652) uses L tensor neg = pos, so height = h_pos - h_neg has the right sign. projectiveHeight (258-264) divides Mathlib Height.logHeight by jointDegree, matching the absolute normalization of normalizedLogDiscriminant (418-419) and Contact.count (936-938). Problem.Solved (1023-1026) enforces IsClosed Z and Z != Set.univ (strictly nonempty open patch.outside, ruling out empty patches). In prescribed_correct (1052), 0 < topologicalKrullDim P.X is genuinely necessary so finitely many low-height points can be absorbed into a proper closed Z. coverage (1035) formally proves P.Encoded is non-vacuous for every geometric Problem."
+    },
+    "findings": [
+      "All 3 target theorems (coverage, solve_correct, prescribed_correct) are declared directly in mains/OAI__NumberTheory__EffectiveVojta__SolverTheorems.lean:368-396 and match challenges/EffectiveVojta.lean:1035-1054 verbatim.",
+      "No definition loopholes, sign inversions, or vacuity: uniform Partrec solvers compute a proper Zariski-closed exceptional locus Z = (patch.outside alpha p)^c and integer constant C from finite polynomial/recipe encodings, and coverage rules out vacuous encoding hypotheses.",
+      "enable_nanoda is omitted in cfgs/EffectiveVojta.json (Comparator default: true); only standard axioms (propext, Classical.choice, Quot.sound) are permitted. Note: run_cmd resets Lean.Meta.auxLemmasExt (lines 217, 292, 684, 712, 756, 839) solely to keep auto-generated auxiliary lemma names synchronized across module boundaries (adds no axioms).",
+      "Unverified boundary: transitive OAI.NumberTheory.EffectiveVojta.* proof files are outside this local snapshot (not locally type-checked with Lean)."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "EffectiveZilberPink",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 152,
+    "enable_nanoda": null,
+    "nl_claim": "Proves an effective form of Pink's conjecture for complex mixed Shimura varieties: for fixed mixed Shimura variety and locally closed projective immersion, bounds the sum of degrees of all optimal subvarieties of irreducible locally closed Y by a recursive function of deg Y, and on a connected component with canonical model over Qbar lists every optimum with its defect and special closure even for reducible Y (history.md:22,26; overview.tex:142; CONTENTS.md:9405,9432).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/EffectiveZilberPink.lean",
+      "cfg_file": "cfgs/EffectiveZilberPink.json",
+      "solution_file": "mains/OAI__AlgebraicGeometry__ZilberPink__EffectiveTheorems.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_custom_defs": [
+        "OAI.AlgebraicGeometry.ZilberPink.Pink.QGrp / Hodge / QGrp.plus (challenges/EffectiveZilberPink.lean:356-450)",
+        "OAI.AlgebraicGeometry.ZilberPink.Effective.Variety / Form / SpecialSpec / Optimal / defect (challenges/EffectiveZilberPink.lean:563-656)",
+        "OAI.AlgebraicGeometry.ZilberPink.Effective.Types / Weights / MHS / Good / Datum (challenges/EffectiveZilberPink.lean:717-772)",
+        "OAI.AlgebraicGeometry.ZilberPink.Effective.AdelicPoints / Level / Space / System / Canonical (challenges/EffectiveZilberPink.lean:799-925)",
+        "OAI.AlgebraicGeometry.ZilberPink.Effective.Mixed / CanonicalModel (challenges/EffectiveZilberPink.lean:928-939)",
+        "OAI.AlgebraicGeometry.ZilberPink.Effective.ProjectiveImmersion / OverAlgebraicNumbers / hilbert / degree / decode / decodeList (challenges/EffectiveZilberPink.lean:947-991)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.AlgebraicGeometry.ZilberPink.Effective.computable_degree_bound",
+          "challenge_lines": "challenges/EffectiveZilberPink.lean:996-1005",
+          "solution_lines": "mains/OAI__AlgebraicGeometry__ZilberPink__EffectiveTheorems.lean:939-958",
+          "signature_summary": "forall S [Variety S] special, Mixed S special -> SpecialSpec special /\\ forall j, ProjectiveImmersion j -> exists F : N -> N, Computable F /\\ forall d Y, ZI Y -> ZLC Y -> degree (j '' Y) <= d -> exists opt : Finset (Set S), (forall Z, Z in opt <-> Optimal special Y Z) /\\ sum Z in opt, degree (j '' Z) <= F d",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.AlgebraicGeometry.ZilberPink.Effective.computable_optimal_listing",
+          "challenge_lines": "challenges/EffectiveZilberPink.lean:1008-1020",
+          "solution_lines": "mains/OAI__AlgebraicGeometry__ZilberPink__EffectiveTheorems.lean:961-981",
+          "signature_summary": "forall S [Variety S] [Form S] [ConnectedSpace S] special, CanonicalModel S special -> SpecialSpec special /\\ forall j, ProjectiveImmersion j -> OverAlgebraicNumbers j -> exists f : FormulaCode -> ListCode, Computable f /\\ forall p, ZLC (j^-1 (decode n p)) -> output.Nodup /\\ forall t, t in output <-> exists Z, Optimal special X Z /\\ t = (j '' Z, defect special Z, j '' specialClosure special Z)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Types (717-718: -1 <= p /\\ -1 <= q /\\ p + q <= 0) selects exactly Pink's 6 mixed-Shimura Hodge types {(-1,-1), (-1,0), (0,-1), (-1,1), (0,0), (1,-1)}. Space.proj_eq (856-859: b^-1 * diag g * a in K) matches right Hecke translation hecke_proj (881: a*r) with r^-1 * K * r <= L (874). AdelicPoints (799-814) is non-vacuous: mains/OAI__AlgebraicGeometry__ZilberPink__EffectiveTheorems.lean:522-581 explicitly constructs adeles : AdelicPoints and proves uniqueness. degree (981-983) computes floor(leadingCoeff * natDegree!) of the Hilbert polynomial, which is exact on every irreducible projective closure (including 0-dimensional points giving 1). Quantifier order fixes S and j before choosing Computable F / f, matching CONTENTS.md:9432 literally ('Fix such a variety and a locally closed embedding')."
+    },
+    "findings": [
+      "Both target theorems (computable_degree_bound, computable_optimal_listing) are declared directly in mains/OAI__AlgebraicGeometry__ZilberPink__EffectiveTheorems.lean:939-981 and match challenges/EffectiveZilberPink.lean:996-1020 verbatim.",
+      "The 152 custom definitions faithfully capture Pink's mixed Shimura data, adelic double quotients, canonical models over Qbar, Habegger-Pila optimal subvarieties, projective Hilbert degree, and isolating-interval encodings of Qbar constructible sets (FormulaCode/ListCode).",
+      "enable_nanoda is omitted in cfgs/EffectiveZilberPink.json (Comparator default: true); permitted_axioms are strictly standard. Note: run_cmd resets auxLemmasExt at line 552 only for auxiliary proof name alignment.",
+      "Unverified boundary: transitive OAI.AlgebraicGeometry.ZilberPink.* proof files are outside this local snapshot (not locally type-checked with Lean)."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "TruncatedVojta",
+    "verdict": "STRENGTH_DROP",
+    "custom_defs_count": 80,
+    "enable_nanoda": null,
+    "nl_claim": "Proves Vojta's truncated height inequality for bounded-degree points, Lang's geometric conjecture (the union of positive-dimensional subvarieties failing to be of general type is a proper closed subset), a height bound for ample bundles outside the geometric exceptional locus, and strong Bombieri-Lang over finitely generated fields of characteristic zero (history.md:22,25; overview.tex:142; CONTENTS.md:9405,9423).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/TruncatedVojta.lean",
+      "cfg_file": "cfgs/TruncatedVojta.json",
+      "solution_file": "mains/OAI__NumberTheory__Vojta__Main.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_custom_defs": [
+        "OAI.NumberTheory.Vojta.Big / Ample / HasNormalCrossings / logCanonicalBundle (challenges/TruncatedVojta.lean:65-148)",
+        "OAI.NumberTheory.Vojta.CountingModel / count / Model / Hermitian / IsOrder / formula / Weil (challenges/TruncatedVojta.lean:182-275)",
+        "OAI.NumberTheory.Vojta.Resolution / GeneralType / exceptionalUnion / Pair / E (challenges/TruncatedVojta.lean:303-330)",
+        "OAI.NumberTheory.Vojta.IsDegree / numClass / pseudoeff / slopes / samples / slopeThreshold (challenges/TruncatedVojta.lean:342-373)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Vojta.truncated_height_inequality",
+          "challenge_lines": "challenges/TruncatedVojta.lean:281-292",
+          "solution_lines": "mains/OAI__NumberTheory__Vojta__Main.lean:45-65",
+          "signature_summary": "Smooth proper integral X/K, normal crossings D, big line A, CountingModel M, r >= 1, eps > 0 -> exists Z closed, Z != univ, D.support <= Z, forall Weil h_KD h_A, exists C, forall x P with supp x notin Z and [P.F:K] <= r, h_KD x <= rd(P.F) + count M D P + eps * h_A x + C",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Vojta.height_bound_on_open",
+          "challenge_lines": "challenges/TruncatedVojta.lean:381-393",
+          "solution_lines": "mains/OAI__NumberTheory__Vojta__Main.lean:69-93",
+          "signature_summary": "Projective geometrically integral X/K, dim X > 0, closed D != univ, Pair pi D, ample line H, M, r >= 1, 0 < c < slopeThreshold pi D H, Weil H h_H -> exists C, forall x P with supp x notin E pi D and [P.F:K] <= r, c * h_H x <= rd(P.F) + count M D P + C",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Vojta.strong_bombieri_lang",
+          "challenge_lines": "challenges/TruncatedVojta.lean:405-423",
+          "solution_lines": "mains/OAI__NumberTheory__Vojta__Main.lean:97-118",
+          "signature_summary": "FG char-0 field K, projective geometrically integral X/K, closed D != univ, Pair pi D, FG extension K'/K -> (D = empty -> Finite {K'-points in (E pi D)^c}) /\\ (forall finite-type Z-model m of X\\D over A with Frac(A)=K', Finite {integral sections landing in (E pi D)^c})",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Signs and normalizations of Weil height formula (266-270) checked explicitly on P^1_Q with O(1) at [p:q]: finite sum gives +log|p| and archimedean term gives log max(|p|,|q|) - log|p|, totaling log max(|p|,|q|). Theorem A (281-292) is full-strength with explicit IsClosed Z /\\ Z != Set.univ. However, in Theorems B and C, neither IsClosed (E pi D) nor E pi D != Set.univ (Lang's geometric conjecture) is asserted, and Theorem B takes 0 < c < slopeThreshold pi D H as hypotheses without asserting 0 < slopeThreshold pi D H. On curves of genus >= 2 (where E pi empty = empty and slopeThreshold = (2g-2)/deg H > 0), Theorems B and C remain genuinely strong (implying Mordell-Faltings over FG char-0 fields), but on general higher-dimensional varieties the formal statements alone do not rule out E pi D = Set.univ or slopeThreshold = 0."
+    },
+    "findings": [
+      "STRENGTH_DROP on Theorems B and C vs overview.tex:142 and CONTENTS.md:9423: Lang's geometric conjecture ('the union of positive-dimensional subvarieties that fail to be of general type is a proper closed subset', i.e. IsClosed (E pi D) /\\ E pi D != Set.univ) is NOT stated in any theorem of challenges/TruncatedVojta.lean (nor in any other challenge file in challenges/).",
+      "challenges/TruncatedVojta.lean:388 (height_bound_on_open) takes 0 < c and c < slopeThreshold pi D H as hypotheses without asserting 0 < slopeThreshold pi D H or E pi D != Set.univ; challenges/TruncatedVojta.lean:410-422 (strong_bombieri_lang) asserts finiteness in good := (E pi D)^c without asserting that good is a nonempty Zariski open subset.",
+      "Theorem A (challenges/TruncatedVojta.lean:281-292, truncated_height_inequality) IS full-strength and faithful (explicitly proves IsClosed Z /\\ Z != Set.univ /\\ D.support <= Z), and all 3 theorems are declared in mains/OAI__NumberTheory__Vojta__Main.lean:45-118.",
+      "enable_nanoda is omitted in cfgs/TruncatedVojta.json (Comparator default: true); transitive OAI.NumberTheory.Vojta.* proof files are outside this local snapshot."
+    ],
+    "severity": "medium",
+    "confidence": "high"
+  },
+  {
+    "name": "UnboundedVojta",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 55,
+    "enable_nanoda": null,
+    "nl_claim": "Relative truncated Vojta height inequality over a varying number field base F with bounded point degree [F(P):F] <= b, explicit base-field cost [F:Q]^u (1 + rd(F)) for arbitrary u > 0, and relative ramification charge T(E/F) (challenges/UnboundedVojta.lean:262-298; formalization.yaml:2244-2246; companion to family 383).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/UnboundedVojta.lean",
+      "cfg_file": "cfgs/UnboundedVojta.json",
+      "solution_file": "mains/OAI__NumberTheory__Vojta__Unbounded__RelativeTruncatedHeight.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_custom_defs": [
+        "OAI.NumberTheory.Vojta.Weil / count / logCanonicalBundle / Big / HasNormalCrossings (challenges/UnboundedVojta.lean:56-250)",
+        "OAI.NumberTheory.Vojta.Unbounded.cost (challenges/UnboundedVojta.lean:263-264)",
+        "OAI.NumberTheory.Vojta.Unbounded.charge (challenges/UnboundedVojta.lean:267-271)",
+        "OAI.NumberTheory.Vojta.Unbounded.pointField (challenges/UnboundedVojta.lean:278-281)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Vojta.Unbounded.relative_truncated_height_inequality",
+          "challenge_lines": "challenges/UnboundedVojta.lean:284-299",
+          "solution_lines": "mains/OAI__NumberTheory__Vojta__Unbounded__RelativeTruncatedHeight.lean:16-31",
+          "signature_summary": "Smooth proper integral X/K, normal crossings D, big line L, CountingModel M, b >= 1, eta > 0 -> exists Z closed, Z != univ, D.support <= Z, forall Weil hKD hL, forall u > 0, exists C, forall number fields F <= E (with K <= E), P : Pt pi E, sigma : E ->_K Kbar, supp P notin Z -> [pointField F P : F] <= b -> hKD x <= count M D P + charge F E + eta * hL x + C * cost u F",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "charge F E (267-271) sums (e(w|v) - 1) * log N(w) / [E:Q], which vanishes for unramified primes (finite finsum) and is <= relative log-discriminant rd(E) - rd(F) (even tighter at wildly ramified primes). For F = Q, cost u Q = 1 and the bound specializes to truncated Vojta in bounded degree <= b. Since both F and E are NumberField instances, pointField F P <= E is guaranteed finite-dimensional over F (no finrank = 0 degeneracy). Z is explicitly proved closed and Z != Set.univ, independent of hKD, hL, u, F, E."
+    },
+    "findings": [
+      "Target theorem relative_truncated_height_inequality is declared directly in mains/OAI__NumberTheory__Vojta__Unbounded__RelativeTruncatedHeight.lean:16-31 and matches challenges/UnboundedVojta.lean:284-299 verbatim.",
+      "Strong, clean relative generalization of truncated Vojta over arbitrary varying base number fields F with no definition loopholes, sign errors, or vacuous hypotheses.",
+      "enable_nanoda is omitted in cfgs/UnboundedVojta.json (Comparator default: true); permitted_axioms are strictly standard. Note: run_cmd resets auxLemmasExt at line 258 for auxiliary proof name alignment only.",
+      "Unverified boundary: transitive OAI.NumberTheory.Vojta.Unbounded.* proof files are outside this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "SmoothPoincare",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 1,
+    "enable_nanoda": false,
+    "nl_claim": "The smooth four-dimensional Poincare conjecture is false; the accompanying Lean proof establishes that a smooth four-manifold exists which is homeomorphic but not diffeomorphic to the standard four-sphere (history.md:36,45; overview.tex:750; CONTENTS.md:9265,9310).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/SmoothPoincare.lean",
+      "cfg_file": "cfgs/SmoothPoincare.json",
+      "solution_file": "mains/OAI__Geometry__SmoothPoincare.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "key_custom_defs": [
+        "OAI.Geometry.SmoothPoincare.SmoothConjectureFor (challenges/SmoothPoincare.lean:37-39)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false",
+          "challenge_lines": "challenges/SmoothPoincare.lean:42-43",
+          "solution_lines": "mains/OAI__Geometry__SmoothPoincare.lean:71-79",
+          "signature_summary": "not SmoothConjectureFor.{u} 4, where SmoothConjectureFor n := forall (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (R^n) M] [IsManifold (R n) infty M], M ~_h S^n -> Nonempty (M ~_diff S^n)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Critically audited the omission of [CompactSpace M] and [SecondCountableTopology M] from SmoothConjectureFor (37-39): this is NOT a loophole. Proof: if M is Hausdorff (T2Space), locally R^4 (ChartedSpace), and homotopy equivalent to S^4, then M is path-connected with H_4(M; Z/2) = Z/2 != 0. A nonzero singular 4-cycle z has compact support K, which can be covered (together with connecting paths) by finitely many R^4-charts whose union V is a connected, open, Hausdorff, second-countable 4-manifold. If V were non-compact then H_4(V; Z/2) = 0 (Hatcher Prop. 3.29), contradicting [z] != 0; hence V is compact, therefore closed in Hausdorff M, so V = M is necessarily both compact and second-countable (and by Freedman 1982 homeomorphic to S^4). Adapted from FormalConjectures.Millennium.Poincare / Mathlib.Geometry.Manifold.PoincareConjecture."
+    },
+    "findings": [
+      "Faithfully formalizes the standard Mathlib/FormalConjectures smooth 4D Poincare conjecture negation (not SmoothConjectureFor.{u} 4); omission of [CompactSpace M] and [SecondCountableTopology M] does NOT admit pathological non-compact or non-second-countable counterexamples because T2Space + locally R^4 + M ~_h S^4 mathematically forces compactness and second-countability.",
+      "Minor NL-vs-Comparator-surface precision note: history.md:45 states the Lean proof establishes a smooth 4-manifold 'homeomorphic but not diffeomorphic' to S^4. In mains/OAI__Geometry__SmoothPoincare.lean:73-78 (and SmoothPoincareClearing.lean:52-75), the internal lemma Yamabe.exotic_four_sphere_exists DOES provide a homeomorphism e : M ~_t S^4, which is weakened via g.toHomotopyEquiv to match the Comparator target SmoothConjectureFor (homotopy equivalence ~_h, mathematically equivalent to ~_t via Freedman's theorem).",
+      "Trust boundary: cfgs/SmoothPoincare.json:13 sets enable_nanoda: false, and OAI.Yamabe.ExoticSphere is outside this local snapshot."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "VPVNP",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 6,
+    "enable_nanoda": false,
+    "nl_claim": "Proves that VP and VNP are different over every field (history.md:63,74; overview.tex:371; CONTENTS.md:9188).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/VPVNP.lean",
+      "cfg_file": "cfgs/VPVNP.json",
+      "solution_file": "mains/OAI__Computability__VPVNP__ClassSeparation.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "key_custom_defs": [
+        "OAI.Computability.VPVNP.Valiant.Project.Computes (challenges/VPVNP.lean:13-19)",
+        "OAI.Computability.VPVNP.Valiant.Project.PolynomiallyBounded (challenges/VPVNP.lean:22)",
+        "OAI.Computability.VPVNP.Valiant.Project.Family / PFamily (challenges/VPVNP.lean:25,30-32)",
+        "OAI.Computability.VPVNP.Valiant.Project.IsVP / IsVNP (challenges/VPVNP.lean:35-43)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.Computability.VPVNP.Standalone.vp_ne_vnp",
+          "challenge_lines": "challenges/VPVNP.lean:52-55",
+          "solution_lines": "mains/OAI__Computability__VPVNP__ClassSeparation.lean:15-23",
+          "signature_summary": "forall (F : Type u) [Field F], (IsVP : Family F (fun n => Fin n x Bool) -> Prop) != IsVNP",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Computes uses standard exact binary arithmetic circuits (+, -, *, free variables and arbitrary field scalars, gate reuse, no divisions) on formal MvPolynomial (essential over finite fields). PFamily enforces polynomial degree bound alongside polynomial arity, matching Valiant's definition of VP. IsVNP sums a VP verifier over {0,1}^{W n} with polynomially bounded witness count. Because IsVP p -> IsVNP p trivially (take W n = Empty), IsVP != IsVNP is logically equivalent to exists p, IsVNP p /\\ not IsVP p; restricting to linear-arity families (Fin n x Bool, 2n variables) is at least as strong as arbitrary polynomial-arity families."
+    },
+    "findings": [
+      "Textbook, 59-line faithful formalization of Valiant's VP != VNP over every field F : Type u (including characteristic 2 and finite fields), with zero loopholes or edge-case defects.",
+      "Target theorem vp_ne_vnp is declared directly in mains/OAI__Computability__VPVNP__ClassSeparation.lean:15-23.",
+      "Trust boundary: cfgs/VPVNP.json:13 sets enable_nanoda: false, and transitive OAI.Computability.VPVNP.* proof modules are outside this local snapshot."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "SubexponentialSAT",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 35,
+    "enable_nanoda": false,
+    "nl_claim": "For every fixed k >= 2, a deterministic algorithm exactly counts satisfying assignments of any k-CNF formula (and decides k-SAT, refuting ETH for k = 3) in polynomial space and time (n+m)^{O_k(1)} * 2^{n / (log n)^{1/2 + o(1)}} (history.md:89; overview.tex:369; CONTENTS.md:9154,9163).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/SubexponentialSAT.lean",
+      "cfg_file": "cfgs/SubexponentialSAT.json",
+      "solution_file": "mains/OAI__Algorithms__SubexponentialSAT__Main.lean (re-exports mains/OAI__Algorithms__SubexponentialSAT__SqrtLogSpace__Final.lean)",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "key_custom_defs": [
+        "OAI.Algorithms.SubexponentialSAT.SAT.CNF / WidthAtMost / satisfyingAssignments / count (challenges/SubexponentialSAT.lean:24-47)",
+        "OAI.Algorithms.SubexponentialSAT.Encoding.encodeNat / encodeCNF / formulaBitLength (challenges/SubexponentialSAT.lean:55-79)",
+        "OAI.Algorithms.SubexponentialSAT.Computation.Trace / PrimitiveMachine (challenges/SubexponentialSAT.lean:87-125)",
+        "OAI.Algorithms.SubexponentialSAT.SqrtLog.Statement.runtimeScale / runtimeBound (challenges/SubexponentialSAT.lean:132-139)",
+        "OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.LocatedCfg / locatedStep / visitedSpace (challenges/SubexponentialSAT.lean:149-189)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact_count_and_sat",
+          "challenge_lines": "challenges/SubexponentialSAT.lean:194-218",
+          "solution_lines": "mains/OAI__Algorithms__SubexponentialSAT__SqrtLogSpace__Final.lean:74-102 (imported at mains/OAI__Algorithms__SubexponentialSAT__Main.lean:2)",
+          "signature_summary": "forall k >= 2, exists fixed PrimitiveMachine, countTape, answerTape, C A S > 0, d e > 0, forall n and k-CNF F on Fin n, halts in time <= C*(|enc F|+1)^d * 2^{A * n * (log log(n+16))^2 / sqrt(log(n+16))}, writes exact binary countWord (count F) and SAT bit, and visits <= S*(|enc F|+1)^e tape cells across all prefixes",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Audited unary Encoding.encodeNat (55): literalCode <= 2n, so each k-clause encodes in O(k*n) bits and formulaBitLength F = O(k*n*m), which is polynomial in n + m (explicitly bounded by (8k+7)*(n+m+1)^2 in Final.lean:145); thus unary variable indices do NOT smuggle exponential slack into (formulaBitLength F + 1)^d. runtimeScale n = n*(log log(n+16))^2 / sqrt(log(n+16)) is strictly positive and o(n), matching 2^{n / (log n)^{1/2 + o(1)}}. PrimitiveMachine is a standard fixed deterministic multi-tape TM over Option Bool, and LocatedCfg.monitor tracks min/max visited cells on every tape at every step prefix."
+    },
+    "findings": [
+      "Faithfully formalizes exact #k-SAT and k-SAT (including 3-SAT refuting ETH) in subexponential time 2^{O(n (log log n)^2 / sqrt(log n))} * poly(n, m) and polynomial visited space on a standard deterministic multitape Turing machine.",
+      "exact_count_and_sat is not declared inline in mains/OAI__Algorithms__SubexponentialSAT__Main.lean (barrel file) but is imported at Main.lean:2 from mains/OAI__Algorithms__SubexponentialSAT__SqrtLogSpace__Final.lean:74-102 (consistent with formalization.yaml:2128-2130).",
+      "Minor note: overview.tex:369 also mentions the corollary 'superlinear circuit lower bounds for a language in E^NP', which is not part of this Comparator target.",
+      "Trust boundary: cfgs/SubexponentialSAT.json:13 sets enable_nanoda: false; transitive proof modules beyond Final.lean are outside this local snapshot."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "LinearProgramming",
+    "verdict": "STRENGTH_DROP",
+    "custom_defs_count": 21,
+    "enable_nanoda": false,
+    "nl_claim": "Gives a deterministic strongly polynomial algorithm solving linear programs with arbitrary real coefficients in a number of steps polynomial in the numbers of variables and constraints, answering Smale's ninth problem; for rational data, every intermediate number has bit length polynomial in the binary input length (history.md:67; overview.tex:373; CONTENTS.md:9240,9249).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/LinearProgramming.lean",
+      "cfg_file": "cfgs/LinearProgramming.json",
+      "solution_file": "mains/OAI__Optimization__LinearProgramming__Optimization.lean (imports mains/OAI__Optimization__LinearProgramming__Feasibility.lean)",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "key_custom_defs": [
+        "OAI.Optimization.LinearProgramming.RAM.Instr / State / execInstr / step / Trace (challenges/LinearProgramming.lean:12-86)",
+        "OAI.Optimization.LinearProgramming.RAM.polyBound / ratBits / totalBits / scalarBound (challenges/LinearProgramming.lean:89-97)",
+        "OAI.Optimization.LinearProgramming.Feasible / Certificate / FeasibilityOutput / OptimizationOutput (challenges/LinearProgramming.lean:119-144)",
+        "OAI.Optimization.LinearProgramming.StronglyPolynomialFeasibility / StronglyPolynomialOptimization (challenges/LinearProgramming.lean:147-164)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility",
+          "challenge_lines": "challenges/LinearProgramming.lean:167",
+          "solution_lines": "mains/OAI__Optimization__LinearProgramming__Feasibility.lean:13-15 (imported at Optimization.lean:1)",
+          "signature_summary": "StronglyPolynomialFeasibility: exists fixed RAM program p and c e bC bE, forall m d > 0, A : Matrix (Fin m) (Fin d) Q, b : Fin m -> Q, halts in k <= poly(m+d) steps with all scalar ratBits <= poly(totalBits input) and outputs primal feasible x or sparse Farkas certificate y",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.Optimization.LinearProgramming.strongly_polynomial_optimization",
+          "challenge_lines": "challenges/LinearProgramming.lean:170",
+          "solution_lines": "mains/OAI__Optimization__LinearProgramming__Optimization.lean:13-14",
+          "signature_summary": "StronglyPolynomialOptimization: exists fixed RAM program p and c e bC bE, forall m d > 0, A, b, obj over Q, halts in k <= poly(m+d) steps with all scalar ratBits <= poly(totalBits input) and certifies infeasibility, primal-dual optimum, or improving ray",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Audited RAM model for loopholes: scalar bank supports only exact field ops (+,-,*,/,<) and indirect load/store from a separate Nat address bank whose only arithmetic is +1/-1 (no floor, no bit-extraction, no data-to-index conversion), so address values stay poly(m+d). ratBits (93) uses canonical reduced numerator/denominator log2, and scalarBound holds at every intermediate state t i. FeasibilityOutput and OptimizationOutput (128-144) enforce genuine primal feasibility, sparse Farkas certificate (0 <= y, A^T y = 0, b.y < 0, |supp y| <= rank A + 1), primal-dual optimality (c.x = b.y = val, all feasible z have c.z <= val), or unboundedness ray (A v <= 0, c.v = 1). However, despite RAM being defined polymorphically over any ordered field K (54-86), OptimizationOutput and both main theorems (135, 149, 159) specialize strictly to Q, omitting arbitrary real coefficients R (Smale's 9th problem)."
+    },
+    "findings": [
+      "STRENGTH_DROP (domain restriction Q vs R): overview.tex:373 and CONTENTS.md:9240,9249 explicitly claim a deterministic strongly polynomial algorithm for 'arbitrary real coefficients' answering Smale's ninth problem, whereas challenges/LinearProgramming.lean:135,149,159 restricts inputs (A, b, obj) and machine states strictly to Q (even though RAM.execInstr/Trace at lines 54-86 are polymorphic over ordered fields K).",
+      "Within the rational domain Q, both theorems faithfully and rigorously formalize strongly polynomial rational linear programming (Grötschel-Lovász-Schrijver model: step count polynomial in m + d independent of bit-lengths, plus polynomial bit-length bound on every intermediate scalar); no RAM loopholes found.",
+      "strongly_polynomial_feasibility is imported into solution_module Optimization.lean:1 from Feasibility.lean:13-15 (matching formalization.yaml:1704-1710). Trust boundary: cfgs/LinearProgramming.json:14 sets enable_nanoda: false; transitive proof modules are outside this local snapshot."
+    ],
+    "severity": "medium",
+    "confidence": "high"
+  },
+  {
+    "name": "MultitapeWeakETH",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 69,
+    "enable_nanoda": false,
+    "nl_claim": "Under the variable-count Weak Exponential Time Hypothesis for 3-SAT, every deterministic (and randomized with <= n/100 errors or sound nondeterministic with success >= 2^{-n/100}) multitape integer multiplier requires Omega(n sqrt(log n)) steps, and combining with the n(1+log n)^{1/2+o(1)} upper bound gives optimal logarithmic exponent 1/2 (history.md:11,59; overview.tex:371; CONTENTS.md:9215).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/MultitapeWeakETH.lean",
+      "cfg_file": "cfgs/MultitapeWeakETH.json",
+      "solution_file": "mains/OAI__Computability__MultitapeWeakETH__NearRoot.lean (imports mains/OAI__Computability__MultitapeWeakETH__Main.lean)",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "key_custom_defs": [
+        "OAI.DepthThreeLowerBound.FiniteMultiTapeMachine / MultiTapeHaltsIn (challenges/MultitapeWeakETH.lean:53-92)",
+        "OAI.Computability.MultitapeWeakETH.PowerSavingDecision / WeakETH (challenges/MultitapeWeakETH.lean:163-173)",
+        "OAI.Computability.IntegerMultiplication.TM.Tape / apply / advance / whole (challenges/MultitapeWeakETH.lean:199-235)",
+        "OAI.Computability.MultitapeWeakETH.InputLayout / Machine / timely / accurateDensity / CoinLaw / success / Sound / nondetDensity (challenges/MultitapeWeakETH.lean:271-365)",
+        "OAI.Computability.MultitapeWeakETH.MainStatement / ExactClock / Achievable (challenges/MultitapeWeakETH.lean:378-398)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.Computability.MultitapeWeakETH.main_of_weakETH",
+          "challenge_lines": "challenges/MultitapeWeakETH.lean:382-383",
+          "solution_lines": "mains/OAI__Computability__MultitapeWeakETH__Main.lean:31-32 (imported at NearRoot.lean:2)",
+          "signature_summary": "WeakETH -> MainStatement (for every finite multitape Machine with arbitrary InputLayout, randomized <= n/100 errors or sound nondeterministic with threshold 2^{-n/100} requires T >= c * n * sqrt(log_2 n) for n >= n_0)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.Computability.MultitapeWeakETH.optimal_exponent_of_weakETH",
+          "challenge_lines": "challenges/MultitapeWeakETH.lean:400-402",
+          "solution_lines": "mains/OAI__Computability__MultitapeWeakETH__NearRoot.lean:11-13",
+          "signature_summary": "WeakETH -> IsGLB {r | Achievable r} (1 / 2 : R), where Achievable r means a fixed deterministic multitape TM computes exact 2n-bit products in O(n * (1 + log n)^r) steps",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Checked consistency between WeakETH (163-173: no 2^{C v^{1-eta}} * poly(|enc F|) deterministic 3-SAT solver for eta in (0,1)) and SubexponentialSAT (2^{n/sqrt(log n)}): completely consistent since n/sqrt(log n) >> n^{1-eta}, so WeakETH is not vacuous/contradicted by OpenAI's own ETH disproof. Checked unary encodeCNF length on 3-CNF Finset (at most O(v^3) clauses -> O(v^4) bits, strictly poly(v)). Verified TM.Tape.apply (207-209) coordinate shift algebra: absolute cell c has offset i = c - (pos + shift) so i + shift = c - pos, exact. IsGLB {r | Achievable r} (1/2) encodes both the n(1+log n)^{1/2+o(1)} deterministic upper bound and the conditional 1/2 lower bound."
+    },
+    "findings": [
+      "Faithfully formalizes variable-count Weak ETH, the strong randomized/nondeterministic Omega(n sqrt(log n)) multitape multiplication lower bound (allowing custom input layouts and n/100 bit errors), and the optimal logarithmic exponent IsGLB = 1/2.",
+      "main_of_weakETH is imported into solution_module NearRoot.lean:2 from Main.lean:31-32 (matching formalization.yaml:1816-1822). Note: run_cmd resets auxLemmasExt at line 369 only for proof-cache alignment.",
+      "Minor note: CONTENTS.md:9215 also mentions O(n) tape space and integer division/square-root corollaries not included in this Comparator target.",
+      "Trust boundary: cfgs/MultitapeWeakETH.json:14 sets enable_nanoda: false; transitive proof modules are outside this local snapshot."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "BalancedThreeStack",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 50,
+    "enable_nanoda": false,
+    "nl_claim": "A balanced three-stack recorder assigns every Turing machine and finite input a smooth 3D incompressible Navier-Stokes force with one compact spatial support, periodic after a loading interval, at any fixed positive computable viscosity; starting from rest, the unique solution in a stated comparison class sends one fixed particle into one fixed open cube iff the machine halts (overview.tex:869; CONTENTS.md:9129-9131).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/BalancedThreeStack.lean",
+      "cfg_file": "cfgs/BalancedThreeStack.json",
+      "solution_file": "mains/OAI__MathematicalPhysics__NavierStokes__BalancedTransport__MainResult.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "key_custom_defs": [
+        "OAI.BalancedTransport.FiniteMachine / initialConfiguration / machineStep / Halts / inputCode (challenges/BalancedThreeStack.lean:20-59)",
+        "OAI.BalancedTransport.Smooth / BoundedMixed / CH / C1L2 / div / laplacian / convection / gradient (challenges/BalancedThreeStack.lean:92-122)",
+        "OAI.BalancedTransport.ZeroDataSolution / ComparisonClass / UniqueInComparison (challenges/BalancedThreeStack.lean:133-153)",
+        "OAI.BalancedTransport.CommonCompactSupport / PeriodicAfterOne / IsMaterialFlow / fixedLabel / observer (challenges/BalancedThreeStack.lean:155-169)",
+        "OAI.BalancedTransport.EffectiveFamily / EffectiveFieldIn / ComputableReal (challenges/BalancedThreeStack.lean:175-204)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.BalancedTransport.balanced_three_stack_realization",
+          "challenge_lines": "challenges/BalancedThreeStack.lean:211-235",
+          "solution_lines": "mains/OAI__MathematicalPhysics__NavierStokes__BalancedTransport__MainResult.lean:12-83",
+          "signature_summary": "Exists computable EffectiveFamily U, f0, f1, material flow X, period-1 repeated M such that for every FiniteMachine M and Input w: U, f0, f1 are smooth with common compact support, f0 = inertial(U), f1 = viscous(U), U(t,x) = repeated M t x for t >= 1, particle X(t, (4,0,0)) enters (-1,2)^3 iff Halts M w, and for every nu > 0, (U, p=0) is the unique ZeroDataSolution of Navier-Stokes with force f = f0 + nu*f1 in ComparisonClass, effective in nu",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Audited the prescribed-residual forcing construction (f0 = d_t U + (U.grad)U, f1 = -Delta U, p = 0, f = f0 + nu*f1): this is NOT a halting-oracle cheat because (1) EffectiveFamily enforces total Mathlib Computable evaluators, derivative bounds, and support radii in (M, w), (2) PeriodicAfterOne + U(t,x) = repeated M t x for t >= 1 forces the flow/force after the loading interval [0,1] to be strictly period-1 and independent of the input w (in MainResult.lean:64 even independent of M), and (3) UniqueInComparison rules out non-unique solutions in C([0,infty), H^2) cap C^1([0,infty), L^2). Smooth uses ContDiffOn R (top : N_infty) (genuine C^infty). Holds for ALL nu > 0 (stronger than computable nu alone)."
+    },
+    "findings": [
+      "Faithfully formalizes the main balanced three-stack Navier-Stokes universality theorem of 'Incompressible Box Transport and Finite Computation' (CONTENTS.md:9131), with strict anti-cheat guarantees (EffectiveFamily Computable, PeriodicAfterOne, input-independent post-loading flow, and UniqueInComparison).",
+      "Target theorem balanced_three_stack_realization is declared directly in mains/OAI__MathematicalPhysics__NavierStokes__BalancedTransport__MainResult.lean:12-83.",
+      "Metadata/trust notes: cfgs/BalancedThreeStack.json:13 sets enable_nanoda: false, and BalancedThreeStack is NOT listed in formalization.yaml (0 matches); transitive proof modules are outside this local snapshot."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "NavierStokesVelocity",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "custom_defs_count": 189,
+    "enable_nanoda": false,
+    "nl_claim": "Constructs smooth forces for 3D incompressible Navier-Stokes flow from rest at any fixed positive computable viscosity whose velocity field detects Turing machine halting: on the unit flat 3-torus via a pointwise test of u_3 with successively shorter stirring intervals in a fixed region, and on R^2 x T via an integral test of u_3 with globally bounded force derivatives; vertical velocity u_3 solves an advection-diffusion equation (overview.tex:869; CONTENTS.md:9111-9113).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/NavierStokesVelocity.lean",
+      "cfg_file": "cfgs/NavierStokesVelocity.json",
+      "solution_file": "mains/OAI__MathematicalPhysics__NavierStokes__VelocityDetection__Main.lean (7-line import stub; imports OAI.MathematicalPhysics.NavierStokes.VelocityDetection.MainResult, not present in local mains/)",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "key_custom_defs": [
+        "OAI.VelocityDetection.NavierStokes (challenges/NavierStokesVelocity.lean:37-43)",
+        "OAI.VelocityDetection.Observation.torusEvent / planeMass / planeEvent (challenges/NavierStokesVelocity.lean:112-125)",
+        "OAI.VelocityDetection.Cylinder.ComparisonClass (challenges/NavierStokesVelocity.lean:315-335)",
+        "OAI.VelocityDetection.TapeCodes.half (challenges/NavierStokesVelocity.lean:453-454 — contains sorry!)",
+        "OAI.VelocityDetection.TorusClass.ComparisonClass (challenges/NavierStokesVelocity.lean:736-755)",
+        "OAI.VelocityDetection.Effective.Expr / Ball / ArrayRecipe / ChartRecipe / MachineRecipe / Program.Represents (challenges/NavierStokesVelocity.lean:541-1212)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.VelocityDetection.main_result",
+          "challenge_lines": "challenges/NavierStokesVelocity.lean:1232-1270",
+          "solution_lines": "UNVERIFIED ON DISK: solution_module mains/OAI__MathematicalPhysics__NavierStokes__VelocityDetection__Main.lean:7 only imports OAI.MathematicalPhysics.NavierStokes.VelocityDetection.MainResult (absent from mains/ and formalization.yaml)",
+          "signature_summary": "Exists B > 0 bounding SmoothBump.profile'', forall computable nu > 0, TM0 machine M and input w, exists Ftor and Fcyl represented by concrete symbolic-interval compiler (compile B M w), solving 3D Navier-Stokes from rest (p=0, unique in TorusClass/Cylinder ComparisonClass) with torusEvent u <-> (TM0.eval M w).Dom and planeEvent u <-> (TM0.eval M w).Dom, with globally bounded derivatives for Fcyl",
+          "solution_declared": false,
+          "sorry_or_axiom_in_main": null
+        }
+      ],
+      "edge_cases_checked": "Mathematical statement audit: main_result (1232-1270) is mathematically faithful to CONTENTS.md:9113 without loopholes — compile B M w is a concrete finite symbolic-expression + interval-arithmetic evaluator (no halting oracle), and while horizontal force components f_1, f_2 are 2D Navier-Stokes residuals (residualCode, 1025-1029), the vertical force f_3 is a fixed injection source (1078-1086) so u_3 genuinely obeys advection-diffusion. Trust/hygiene audit uncovered four gaps: (1) challenges/NavierStokesVelocity.lean:453-454 contains a stray 'by sorry' inside a definition (def half := w.liftOn word (by sorry)) — verified dead code unused by main_result (Prop-valued quotient proof), unique among all 12 audited challenges; (2) solution_module VelocityDetection.Main is a 7-line import-only stub whose imported MainResult.lean is absent from mains/, leaving OAI.VelocityDetection.main_result unverified on disk; (3) absent from formalization.yaml (0 matches); (4) cfgs/NavierStokesVelocity.json:13 sets enable_nanoda: false."
+    },
+    "findings": [
+      "TRUST/HYGIENE GAP (stray sorry in def): challenges/NavierStokesVelocity.lean:453-454 has 'def half (w : ListBlank (Fin b)) : N := w.liftOn word (by sorry)' — the ONLY sorry inside a definition across all 12 targets (58k+ lines). Direct grep confirms TapeCodes.half and TapeCodes.tape (456) are dead code unreferenced by main_result, and the sorry sits in a proof-irrelevant Prop slot, so it does not mathematically invalidate main_result, but it is a Comparator challenge-extraction hygiene defect.",
+      "VERIFICATION GAP (unverified theorem declaration on disk): cfgs/NavierStokesVelocity.json:3 points to OAI.MathematicalPhysics.NavierStokes.VelocityDetection.Main, whose file in mains/ (lines 1-7) contains only 7 import lines (importing MainResult, not present in mains/). Combined with 0 entries in formalization.yaml and enable_nanoda: false (cfgs/NavierStokesVelocity.json:13), OAI.VelocityDetection.main_result is unverified in the local snapshot.",
+      "Mathematical statement fidelity: main_result itself (challenges/NavierStokesVelocity.lean:1232-1270) is non-vacuous and faithfully formalizes both torus pointwise and R^2 x T integral velocity detection from CONTENTS.md:9113, including concrete symbolic-interval effectivity (compile B M w) and uniqueness in both comparison classes."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "HodgeConjectureCMAbelianVarieties",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 1070,
+    "enable_nanoda": false,
+    "nl_claim": "Proves the rational Hodge conjecture for every complex CM abelian variety, in every dimension and codimension (history.md:80,93; overview.tex:148; CONTENTS.md:755,764).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/HodgeConjectureCMAbelianVarieties__Challenge.lean (+ 259 companion files: CM.lean, Solution.lean, and 257 vendored FormalConjectures/HodgeConjecture files)",
+      "cfg_file": "cfgs/HodgeConjectureCMAbelianVarieties__main.json",
+      "solution_file": "mains/ComparatorChallenges__HodgeConjectureCMAbelianVarieties__Solution.lean",
+      "imports": [
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.CM",
+        "HodgeConjecture.Variants",
+        "Mathlib.NumberTheory.NumberField.CMField",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "key_custom_defs": [
+        "OAI.AlgebraicGeometry.ComplexMultiplication.Definitions.diagonalAction (challenges/HodgeConjectureCMAbelianVarieties__CM.lean:25-28)",
+        "OAI.AlgebraicGeometry.ComplexMultiplication.Definitions.h1Comparison (challenges/HodgeConjectureCMAbelianVarieties__CM.lean:33-36)",
+        "OAI.AlgebraicGeometry.ComplexMultiplication.Definitions.CMH1Data / HasComplexMultiplication (challenges/HodgeConjectureCMAbelianVarieties__CM.lean:41-58)",
+        "OAI.AlgebraicGeometry.Foundations.ProjectiveSpaceIs.IsProjective (challenges/...__ProjectiveSpace.lean:152-154)",
+        "OAI.AlgebraicGeometry.ComplexPoint.Basic.ComplexSchemePoint.hodgeClasses / Hdg^p(X; Q) (challenges/...__Hodge__Filtration.lean:953-962)",
+        "OAI.AlgebraicGeometry.ComplexPoint.Basic.ComplexSchemePoint.algebraicCycleClassSpan (challenges/...__Cycle__FundamentalClass.lean:157-159)"
+      ],
+      "theorems": [
+        {
+          "name": "HodgeCM.hodge_conjecture_for_cm_abelian_varieties",
+          "challenge_lines": "challenges/HodgeConjectureCMAbelianVarieties__Challenge.lean:38-43",
+          "solution_lines": "mains/ComparatorChallenges__HodgeConjectureCMAbelianVarieties__Solution.lean:11-16",
+          "signature_summary": "forall (X : Over (Spec C)) [IsIntegral X.left] [Smooth X.hom] [IsProjective X.hom] [GrpObj X], HasComplexMultiplication X -> forall p : N, Hdg^p(X; Q) <= algebraicCycleClassSpan X p",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Audited the custom CM predicate HasComplexMultiplication (CM.lean:41-58): requires H^1(X; Q) ~= Prod_{i : Fin factors} K_i with each K_i a NumberField satisfying Mathlib's IsCMField, whose diagonal action preserves F^1 H^1_dR(X) under h1Comparison (checked exact type: Algebra.lsmul Q Q H_dR^1(X) lifts C x H^1(X;Q) -> H_dR^1(X) via c * fieldToDeRham v). By Albert's classification + Shimura-Taniyama, every simple CM abelian variety has End^0(A) a CM field of degree 2*dim(A) (Type IV division algebra degree d satisfies d^2*e_0 | g and d*e_0 = g => d = 1), so HasComplexMultiplication is mathematically an exact iff characterization of complex CM abelian varieties (including g = 0 via factors = 0). Checked all 260 challenge files (52,169 lines): 0 custom axioms, and only 1 sorry (the target theorem at Challenge.lean:43). Checked Order.coheight x = p in algebraicCycleClassSpan: verified codimension p (SmoothSupportCoclassSection.lean:43-55). Namespace fix noted in history.md:80 verified (HodgeCM matches in Challenge, Solution, cfg)."
+    },
+    "findings": [
+      "Faithfully formalizes the rational Hodge conjecture for every complex CM abelian variety in every dimension and codimension, building directly on the upstream FormalConjectures / Paul-Lez/HodgeConjecture statement library (257 files, 0 sorries, 0 axioms) with a mathematically exact iff characterization HasComplexMultiplication (CM.lean:41-58).",
+      "Target theorem HodgeCM.hodge_conjecture_for_cm_abelian_varieties is declared in mains/ComparatorChallenges__HodgeConjectureCMAbelianVarieties__Solution.lean:11-16 (delegating to OAI.AlgebraicGeometry.HodgeConjecture.MainSolution.hodge_conjecture_for_cm_abelian_varieties).",
+      "Note: overview.tex:148 also mentions downstream consequences via Milne's theorems (Tate conjecture over finite fields, Hodge standard conjecture), which are not separate Comparator theorems here.",
+      "Trust boundary: cfgs/HodgeConjectureCMAbelianVarieties__main.json:13 sets enable_nanoda: false, and OAI.AlgebraicGeometry.HodgeConjecture.MainSolution is outside this local snapshot (also noted in README.md:46 as produced outside the fixed 3-hour Pro procedure)."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  }
+]

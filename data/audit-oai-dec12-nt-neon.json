@@ -1,0 +1,648 @@
+[
+  {
+    "name": "ExtendedRiemannHypothesis",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 3,
+    "enable_nanoda": false,
+    "nl_claim": "Proves the Riemann hypothesis and extends it to every number field: every zero of a Dedekind zeta function in 0 < Re s < 1 has real part 1/2; the same holds for Dirichlet L-functions (history.md:28; overview.tex:144; CONTENTS.md:9439,9448).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/ExtendedRiemannHypothesis.lean",
+      "cfg_file": "cfgs/ExtendedRiemannHypothesis.json",
+      "solution_file": "mains/OAI__NumberTheory__ExtendedRiemannHypothesis__FormalConjectures.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [
+        "GRH.trivialZeros (challenges/ExtendedRiemannHypothesis.lean:73-76)",
+        "ERH.IsDedekindZeta (challenges/ExtendedRiemannHypothesis.lean:98-99)",
+        "ERH.ExtendedRiemannHypothesis (challenges/ExtendedRiemannHypothesis.lean:104-105)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+          "challenge_lines": "challenges/ExtendedRiemannHypothesis.lean:58-59",
+          "solution_lines": "mains/OAI__NumberTheory__ExtendedRiemannHypothesis__Main.lean:24-25 (imported at mains/OAI__NumberTheory__ExtendedRiemannHypothesis__FormalConjectures.lean:19)",
+          "signature_summary": "RiemannHypothesis (Mathlib canonical Clay statement: forall s, riemannZeta s = 0 -> not (exists n : Nat, s = -2*(n+1)) -> s != 1 -> s.re = 1/2)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+          "challenge_lines": "challenges/ExtendedRiemannHypothesis.lean:81-85",
+          "solution_lines": "mains/OAI__NumberTheory__ExtendedRiemannHypothesis__FormalConjectures.lean:179-208",
+          "signature_summary": "forall (q : Nat) [NeZero q] (chi : DirichletCharacter C q), chi.IsPrimitive -> forall s : C, chi.LFunction s = 0 -> s notin Int.cast '' trivialZeros chi -> s.re = 1/2",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+          "challenge_lines": "challenges/ExtendedRiemannHypothesis.lean:110-112",
+          "solution_lines": "mains/OAI__NumberTheory__ExtendedRiemannHypothesis__FormalConjectures.lean:245-262",
+          "signature_summary": "forall (K : Type*) [Field K] [NumberField K], forall Z : C -> C, IsDedekindZeta K Z -> forall s : C, 0 < s.re -> s.re < 1 -> Z s = 0 -> s.re = 1/2",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "trivialZeros coerces n : Nat into Z cleanly (q = 1 gives -2,-4,...; odd primitive gives -1,-3,...; even primitive gives 0,-2,-4,...; verified in solution lines 163-190). NeZero q excludes q = 0. IsPrimitive is necessary outside 0 < Re s < 1 because imprimitive Euler factors vanish on Re s = 0; GRH for primitive characters is mathematically equivalent to zero-freeness off Re s = 1/2 in 0 < Re s < 1 for all Dirichlet characters. IsDedekindZeta uses DifferentiableOn C Z {1}^c (open connected) agreeing with NumberField.dedekindZeta K on 1 < s.re, uniquely determining Z on C \\ {1}; inhabited classically (Hecke 1917) and constructively in Main.lean:16-20."
+    },
+    "findings": [
+      "All 3 theorems faithfully formalize RH, GRH, and ERH (adapted from Formal Conjectures, Copyright 2026); zero definition loopholes or degenerate edge cases.",
+      "ERH.ExtendedRiemannHypothesis (challenges/ExtendedRiemannHypothesis.lean:104-105) universally quantifies over continuations Z without asserting exists Z, IsDedekindZeta K Z inside the signature; non-vacuous because Hecke's continuation exists mathematically and is constructed in mains/OAI__NumberTheory__ExtendedRiemannHypothesis__Main.lean:16-20 (and exists_heckeLFunction asserts existence).",
+      "riemannHypothesis is not declared inline in FormalConjectures.lean; it is brought into scope via import OAI.NumberTheory.ExtendedRiemannHypothesis.Main (FormalConjectures.lean:19, declared at Main.lean:24; consistent with formalization.yaml:1508-1510).",
+      "Trust boundary: cfgs/ExtendedRiemannHypothesis.json:15 sets enable_nanoda: false, and transitive OAI.* proof dependencies are outside this local snapshot (not compiled/checked with Lean locally)."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "HeckeArtin",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 10,
+    "enable_nanoda": false,
+    "nl_claim": "For every number field, every zero of a finite-order Hecke L-function in 0 < Re s < 1 has real part 1/2 (overview.tex:144; CONTENTS.md:9439); challenge adds Artin L-functions with strip zeros and poles on Re s = 1/2 (challenges/HeckeArtin.lean:100-108).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/HeckeArtin.lean",
+      "cfg_file": "cfgs/HeckeArtin.json",
+      "solution_file": "mains/OAI__NumberTheory__ExtendedRiemannHypothesis__Main.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [
+        "FinitePrime (challenges/HeckeArtin.lean:13-14)",
+        "IsLFunction (challenges/HeckeArtin.lean:20-25)",
+        "RegularOffCriticalLine (challenges/HeckeArtin.lean:28-29)",
+        "Ideles (challenges/HeckeArtin.lean:34)",
+        "HeckeCharacter (challenges/HeckeArtin.lean:37-41)",
+        "ideleSingle (challenges/HeckeArtin.lean:44-49)",
+        "IsUnramifiedAt (challenges/HeckeArtin.lean:52-53)",
+        "HasHeckeEulerFactors (challenges/HeckeArtin.lean:56-62)",
+        "inertiaInvariants (challenges/HeckeArtin.lean:80-82)",
+        "HasArtinEulerFactors (challenges/HeckeArtin.lean:88-96)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction",
+          "challenge_lines": "challenges/HeckeArtin.lean:66-70",
+          "solution_lines": "mains/OAI__NumberTheory__ExtendedRiemannHypothesis__Main.lean:30-34",
+          "signature_summary": "forall (K : Type) [Field K] [NumberField K] (chi : HeckeCharacter K), exists D, HasHeckeEulerFactors chi D and forall S, exists L, IsLFunction D S L and (forall s, 0 < s.re < 1 -> AnalyticAt C L s) and RegularOffCriticalLine L",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction",
+          "challenge_lines": "challenges/HeckeArtin.lean:102-109",
+          "solution_lines": "mains/OAI__NumberTheory__ExtendedRiemannHypothesis__Main.lean:38-45",
+          "signature_summary": "forall (K F : Type) [NumberField K] [NumberField F] [Algebra K F] [IsGalois K F] (V : Type) [FiniteDimensional C V] (rho : Representation C Gal(F/K) V), exists D, HasArtinEulerFactors rho D and forall S, exists L, IsLFunction D S L and RegularOffCriticalLine L",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "HasHeckeEulerFactors includes exists_uniformizer (L57-58) with Mathlib multiplicative valuation Valued.v x.val = WithZero.exp (-1 : Z) (uniformizer) and Valued.v x.val = 1 (local units), preventing vacuity. HasArtinEulerFactors includes exists_prime (L90) and exists_frobenius (L91), preventing vacuity. Idèles use (AdeleRing (O K) K)^x with units topology (exact restricted product topology); continuous finite-order homs are automatically trivial on connected archimedean components. Universal quantification over finite S covers S = empty (full Euler product). End-to-end sanity check: FormalConjectures.lean:129-155 instantiates exists_artinLFunction on cyclotomic characters and recovers Mathlib's DirichletCharacter.LFunction."
+    },
+    "findings": [
+      "All 10 custom definitions are mathematically standard, carefully guarded against vacuity (exists_uniformizer, exists_prime, exists_frobenius), and machine-linked to Mathlib's DirichletCharacter.LFunction in FormalConjectures.lean:129-155.",
+      "exists_heckeLFunction asserts holomorphy throughout 0 < Re s < 1 (including Re s = 1/2) plus zero-freeness off Re s = 1/2; exists_artinLFunction asserts meromorphic normal form with no zeros or poles off Re s = 1/2 in 0 < Re s < 1 (does not assert Artin holomorphy on Re s = 1/2, matching challenges/HeckeArtin.lean:100-101 and NL).",
+      "K, F, V live in Type 0 (WLOG for number fields and finite-dimensional C-vector spaces).",
+      "Trust boundary: cfgs/HeckeArtin.json:14 sets enable_nanoda: false, and transitive OAI.* proof imports of Main.lean are not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "QuasiRiemannHypothesis",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "Proves that every Dirichlet L-function, including zeta(s), is zero-free in Re s > 7/8, resolving the quasi-Riemann hypothesis; same half-plane for finite-order Hecke L-functions over Q(sqrt(-3)) (overview.tex:82; CONTENTS.md:66,75).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/QuasiRiemannHypothesis.lean",
+      "cfg_file": "cfgs/QuasiRiemannHypothesis.json",
+      "solution_file": "mains/OAI__NumberTheory__DirichletL__Nonvanishing.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [],
+      "theorems": [
+        {
+          "name": "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re",
+          "challenge_lines": "challenges/QuasiRiemannHypothesis.lean:5-7",
+          "solution_lines": "mains/OAI__NumberTheory__DirichletL__Nonvanishing.lean:29-31",
+          "signature_summary": "forall {s : C}, (7 / 8 : R) < s.re -> riemannZeta s != 0",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Zero custom definitions; pure Mathlib riemannZeta and Real literal (7 / 8 : R) (no Nat division). At s = 1, Mathlib's riemannZeta 1 != 0 holds; for all s != 1 with Re s > 7/8, riemannZeta s is the exact analytic continuation of zeta(s)."
+    },
+    "findings": [
+      "Exact, 0-custom-definition formalization of the Quasi-Riemann Hypothesis for zeta(s) with explicit abscissa 7/8.",
+      "Scope split across family 003: QuasiRiemannHypothesis.json covers only riemannZeta; the Dirichlet L-function and Q(sqrt(-3)) Hecke L-function claims in overview.tex:82 / CONTENTS.md:66 are formalized in sibling challenges cfgs/DirichletSevenEighths.json (also declared in Nonvanishing.lean:19-24) and cfgs/HeckeSevenEighths.json.",
+      "Trust boundary: cfgs/QuasiRiemannHypothesis.json:13 sets enable_nanoda: false; transitive proof imports of Nonvanishing.lean are not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "ClassicalABC",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 2,
+    "enable_nanoda": false,
+    "nl_claim": "Proves the abc conjecture over every number field and for coprime positive integers a + b = c (history.md:22-24; overview.tex:142; CONTENTS.md:9405,9414).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/ClassicalABC.lean",
+      "cfg_file": "cfgs/ClassicalABC.json",
+      "solution_file": "mains/OAI__NumberTheory__ABC__Main.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [
+        "radical (challenges/ClassicalABC.lean:35)",
+        "quality (challenges/ClassicalABC.lean:40)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.ABC.abc",
+          "challenge_lines": "challenges/ClassicalABC.lean:46-49",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Main.lean:63-87",
+          "signature_summary": "forall (eps : R), 0 < eps -> {(a, b, c) : Nat x Nat x Nat | 0 < a and 0 < b and 0 < c and ({a,b,c} : Set Nat).Pairwise Nat.Coprime and a + b = c and (radical (a*b*c) : R)^(1+eps) < c}.Finite",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+          "challenge_lines": "challenges/ClassicalABC.lean:55-58",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Main.lean:46-57",
+          "signature_summary": "forall (eps : R), 0 < eps -> exists K, forall a b c : Nat, 0 < a -> 0 < b -> 0 < c -> ({a,b,c} : Set Nat).Pairwise Nat.Coprime -> a + b = c -> c < K * (radical (a*b*c) : R)^(1+eps)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.abc.variants.quality",
+          "challenge_lines": "challenges/ClassicalABC.lean:64-67",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Main.lean:93-107",
+          "signature_summary": "forall (eps : R), 0 < eps -> {(a, b, c) : Nat x Nat x Nat | 0 < a and 0 < b and 0 < c and ({a,b,c} : Set Nat).Pairwise Nat.Coprime and a + b = c and quality a b c > 1 + eps}.Finite",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "radical n := n.primeFactors.prod id equals product of distinct prime factors for n > 0. Under 0 < a, 0 < b, a + b = c, we have a < c and b < c (hence a != c, b != c), so ({a,b,c} : Set Nat).Pairwise Nat.Coprime forces Nat.Coprime a c and Nat.Coprime b c, hence Nat.Coprime a b (including (1,1,2) where a = b = 1, c = 2). Also c >= 2 and radical(a*b*c) >= 2, so Real.log c > 0, Real.log (radical (a*b*c)) > 0, and Real.rpow has base >= 2 (zero division/log/rpow degeneracy)."
+    },
+    "findings": [
+      "Verbatim Formal Conjectures (Copyright 2025) statements of all three equivalent classical forms of the abc conjecture over N; zero loopholes.",
+      "Effective bounds and number-field generalizations announced in overview.tex:142 / CONTENTS.md:9414 are formalized in sibling challenges EffectiveABC.json and SharpHigherABC.json.",
+      "Trust boundary: cfgs/ClassicalABC.json:15 sets enable_nanoda: false; transitive proof imports of ABC/Main.lean are not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "EffectiveABC",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 12,
+    "enable_nanoda": false,
+    "nl_claim": "Gives an explicit upper bound for c / rad(abc)^(1+eps) for every real eps > 0, and proves that for every rational eps > 0 the least constant K_eps in c <= K_eps * rad(abc)^(1+eps) (and maximizing triples) is computable (history.md:22-24; overview.tex:142; CONTENTS.md:9405,9414).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/EffectiveABC.lean",
+      "cfg_file": "cfgs/EffectiveABC.json",
+      "solution_file": "mains/OAI__NumberTheory__ABC__Effective__Main.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [
+        "radical (challenges/EffectiveABC.lean:12)",
+        "eta (challenges/EffectiveABC.lean:19)",
+        "wittLength (challenges/EffectiveABC.lean:22)",
+        "digitCount (challenges/EffectiveABC.lean:25)",
+        "heightThreshold (challenges/EffectiveABC.lean:28)",
+        "cutoff (challenges/EffectiveABC.lean:31)",
+        "RawTriple (challenges/EffectiveABC.lean:36)",
+        "Admissible (challenges/EffectiveABC.lean:39-40)",
+        "cut (challenges/EffectiveABC.lean:43)",
+        "ratio (challenges/EffectiveABC.lean:46-47)",
+        "optimum (challenges/EffectiveABC.lean:50)",
+        "multipliers (challenges/EffectiveABC.lean:53-55)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.log_radical_bound",
+          "challenge_lines": "challenges/EffectiveABC.lean:59-64",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Effective__Main.lean:24-29",
+          "signature_summary": "forall eta in (0, 1/2), forall admissible (a,b,c), heightThreshold eta <= log c -> (1 - eta) * log c < log (radical (a*b*c))",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.explicit_abc_bound",
+          "challenge_lines": "challenges/EffectiveABC.lean:67-70",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Effective__Main.lean:56-59",
+          "signature_summary": "forall delta > 0, forall admissible (a,b,c), (c : R) <= cutoff delta * (radical (a*b*c) : R)^(1 + delta)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.strict_cutoff",
+          "challenge_lines": "challenges/EffectiveABC.lean:73-76",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Effective__Main.lean:62-65",
+          "signature_summary": "forall delta > 0, forall admissible t with cutoff delta <= t.2.2, ratio delta t < ratio delta (1, 1, 2)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.optimal_multiplier",
+          "challenge_lines": "challenges/EffectiveABC.lean:79-82",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Effective__Main.lean:68-71",
+          "signature_summary": "forall delta > 0, (cut delta).Finite and 0 < optimum delta and IsLeast (multipliers delta) (optimum delta) and IsGreatest (ratio delta '' cut delta) (optimum delta)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.primrec_maximizers",
+          "challenge_lines": "challenges/EffectiveABC.lean:86-92",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Effective__Main.lean:75-82",
+          "signature_summary": "exists Primrec2 limit best, forall p q > 0, let delta := p/q, limit p q = cutoff delta and best p q != [] and (t in best p q <-> Admissible t and ratio delta t = optimum delta)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.primrec_optimum",
+          "challenge_lines": "challenges/EffectiveABC.lean:96-104",
+          "solution_lines": "mains/OAI__NumberTheory__ABC__Effective__Main.lean:86-98",
+          "signature_summary": "exists Primrec2 power digits, forall p q > 0, let delta := p/q, v := power p q, 0 < v.2 and optimum delta ^ q = v.1/v.2 and optimum delta = (v.1/v.2)^(q^-1) and forall n, digits (p,q) n = floor(optimum delta * 2^n)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "cutoff delta is a finite explicit 4-tower of exponentials in Nat (no overflow); for delta > 0, eta delta = delta/(1+2*delta) in (0, 1/2), 64000/eta > 128000, cutoff delta > 2 so (1,1,2) in cut delta. sSup degeneracy in optimum is fully prevented by optimal_multiplier proving (cut delta).Finite, 0 < optimum delta, IsLeast (multipliers delta) (optimum delta), and IsGreatest (ratio delta '' cut delta) (optimum delta). Primrec2 enforces genuine primitive recursiveness (stronger than Turing computability) for cutoff, maximizing triples, exact rational q-th power, and every binary digit floor(K_{p/q}*2^n). All rpow bases are > 0."
+    },
+    "findings": [
+      "All 6 theorems faithfully formalize explicit abc bounds for all real delta > 0 and primitive recursive computability of the exact least multiplier K_{p/q} and all attaining triples for rational p/q > 0.",
+      "Zero sSup, Nat-division, or rpow loopholes; optimum is explicitly proved to be both IsLeast (multipliers delta) and IsGreatest (ratio delta '' cut delta).",
+      "Trust boundary: cfgs/EffectiveABC.json:18 sets enable_nanoda: false; transitive proof imports of ABC/Effective/Main.lean are not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "SharpHigherABC",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 6,
+    "enable_nanoda": null,
+    "nl_claim": "Proves the abc conjecture over every number field and sharp higher-term abc inequalities over varying number fields of bounded relative degree off a single homogeneous rational hypersurface (empty for 3-term abc) with explicit base-field discriminant cost (overview.tex:142; CONTENTS.md:9405,9414,9423).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/SharpHigherABC.lean",
+      "cfg_file": "cfgs/SharpHigherABC.json",
+      "solution_file": "mains/OAI__NumberTheory__Vojta__Unbounded__SharpHigherAbc.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_defs": [
+        "normalizedLogDiscriminant (challenges/SharpHigherABC.lean:9-10)",
+        "cost (challenges/SharpHigherABC.lean:17-18)",
+        "charge (challenges/SharpHigherABC.lean:21-25)",
+        "tupleHeight (challenges/SharpHigherABC.lean:33-34)",
+        "radical (challenges/SharpHigherABC.lean:39-42)",
+        "ratioField (challenges/SharpHigherABC.lean:45-47)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc",
+          "challenge_lines": "challenges/SharpHigherABC.lean:50-64",
+          "solution_lines": "mains/OAI__NumberTheory__Vojta__Unbounded__SharpHigherAbc.lean:11-25",
+          "signature_summary": "forall n >= 2, eps > 0, b >= 1, exists P : MvPolynomial (Fin n) Q nonzero homogeneous with (n = 2 -> P = 1), forall u > 0, exists C, forall number fields F <= E and a : Fin (n+1) -> E with sum a = 0, forall i a i != 0, aeval (a o castSucc) P != 0, [F(a_i/a_j):F] <= b -> tupleHeight a <= (1 + eps)*(radical a + charge F E) + C * cost u F",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Height.logHeight in Mathlib v4.34.1 is the relative logarithmic projective height h_E (cross-verified against challenges/EffectiveVojta.lean:255-263 and challenges/MinimalFourTermException.lean:51-59,315,323), so dividing by Module.finrank Q E yields the exact absolute logarithmic height matching radical and charge. In charge, only finitely many primes ramify in E/F so finsum has finite support, and e(w|v) >= 1 so every term >= 0 (0 when E = F). In radical, nonzero a_i have v(a_i) = 1 for almost all v, so finsum has finite support and is scale-invariant. Because a_n = -(a_0 + ... + a_{n-1}), P in Q[X_0..X_{n-1}] nonzero homogeneous cannot vanish identically on sum a_i = 0, and n = 2 -> P = 1 removes the exceptional locus completely for 3-term abc over every number field. All divisions are in R or E."
+    },
+    "findings": [
+      "Mathematically faithful and sharp statement of higher-term abc (Theorem B) over varying number fields; specializing to n = 2, F = E gives abc over every number field with P = 1, charge F F = 0, and uniform base-field cost [F:Q]^u (1 + log|discr F|/[F:Q]).",
+      "Trust-surface hygiene note: challenges/SharpHigherABC.lean:28 executes `run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}` inside the trusted challenge file to reset Lean's auxiliary-proof deduplication cache (documented in challenges/EffectiveVojta.lean:16-18 and used in ~20 challenges). Clearing auxLemmasExt does not add kernel axioms or create vacuity, but metaprogramming in challenge files requires manual inspection.",
+      "Trust boundary: cfgs/SharpHigherABC.json omits the `enable_nanoda` key (1 of 10/456 cfgs omitting it; default unverified locally without running Comparator), and transitive proof imports of SharpHigherAbc.lean are not in this local snapshot."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "Schanuel",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "Proves Schanuel's conjecture over C: if n complex numbers z_1,...,z_n are Q-linearly independent, then trdeg_Q Q(z_1,...,z_n, e^{z_1},...,e^{z_n}) >= n (history.md:16; overview.tex:140; CONTENTS.md:9326,9362).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/Schanuel.lean",
+      "cfg_file": "cfgs/Schanuel.json",
+      "solution_file": "mains/OAI__NumberTheory__Transcendence__Schanuel.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Transcendence.schanuel",
+          "challenge_lines": "challenges/Schanuel.lean:40-42",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__Schanuel.lean:12-15",
+          "signature_summary": "forall (n : Nat) (z : Fin n -> C), LinearIndependent Q z -> (n : Cardinal) <= Algebra.trdeg Q (IntermediateField.adjoin Q (Set.range z union Set.range (Complex.exp o z)))",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Zero custom definitions; verbatim Formal Conjectures (Copyright 2025) statement using Mathlib LinearIndependent, IntermediateField.adjoin, Complex.exp, and Algebra.trdeg. For n = 0, 0 <= 0; for n >= 1, finitely generated field extension has exact finite transcendence degree <= 2n, so (n : Cardinal) <= Algebra.trdeg Q (...) is exact."
+    },
+    "findings": [
+      "100% literal, 0-custom-definition formalization of Schanuel's conjecture over C.",
+      "Trust boundary: cfgs/Schanuel.json:13 sets enable_nanoda: false; transitive proof imports (OAI.NumberTheory.Transcendence.Schanuel.Proof) are not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "PadicSchanuel",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 3,
+    "enable_nanoda": null,
+    "nl_claim": "Proves the full p-adic Schanuel conjecture for every prime p on the open disk of convergence of exp_p in C_p; paper abstract also mentions an exact sum-of-two-dimensions refinement and finiteness on varieties of dimension D (history.md:20; overview.tex:140; CONTENTS.md:9326,9398).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/PadicSchanuel.lean",
+      "cfg_file": "cfgs/PadicSchanuel.json",
+      "solution_file": "mains/OAI__NumberTheory__Transcendence__PadicSchanuel__Theorem.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_defs": [
+        "PadicComplex.expRadius (challenges/PadicSchanuel.lean:10-11)",
+        "rationalRank (challenges/PadicSchanuel.lean:18-19)",
+        "discrepancy (challenges/PadicSchanuel.lean:22-24)"
+      ],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Transcendence.PadicSchanuel.trdeg_ge_rationalRank",
+          "challenge_lines": "challenges/PadicSchanuel.lean:29-32",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__PadicSchanuel__Theorem.lean:246-249",
+          "signature_summary": "forall (p : Nat) [Fact p.Prime] (n : Nat) (z : Fin n -> C_[p]), (forall i, norm (z i) < expRadius p) -> (rationalRank z : Cardinal) <= Algebra.trdeg Q (IntermediateField.adjoin Q (Set.range z union Set.range (NormedSpace.exp o z)))",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Transcendence.PadicSchanuel.finrank_span_discrepancy",
+          "challenge_lines": "challenges/PadicSchanuel.lean:35-37",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__PadicSchanuel__Theorem.lean:252-254",
+          "signature_summary": "forall (p : Nat) [Fact p.Prime] (n : Nat) (z : Fin n -> C_[p]), (forall i, norm (z i) < expRadius p) -> Module.finrank C_[p] (Submodule.span C_[p] (Set.range (discrepancy o z))) = rationalRank z",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "With [Fact p.Prime], p >= 2 so (p : R) - 1 >= 1 > 0 and expRadius p = p^(-1/(p-1)) is the exact p-adic exponential convergence radius in Mathlib's C_[p] norm (where norm p = p^-1). On norm z < expRadius p, NormedSpace.exp z converges unconditionally to exp_p(z) != 0. Since z : Fin n -> C_[p] has finite range, Submodule.span Q (range z) and Submodule.span C_[p] (range (discrepancy o z)) are finite-dimensional, so Module.finrank never defaults to 0 from infinite dimension. rationalRank z handles arbitrary tuples (recovering rationalRank z = n when LinearIndependent Q z), and finrank_span_discrepancy is the stronger Kähler-differential rank equality."
+    },
+    "findings": [
+      "Faithfully formalizes the full p-adic Schanuel conjecture for every prime p (in the general arbitrary-tuple rationalRank form) together with the exact C_p-rank of the Kähler exponential discrepancies (exp z)^-1 d(exp z) - dz.",
+      "Secondary paper-abstract refinements in CONTENTS.md:9398 (exact sum of rationalRank plus local intersection dimension with the algebraic locus, and finiteness of graph points on a fixed variety of dimension D) are not formalized in PadicSchanuel.lean (nor in another ComparatorChallenge listed in tree_blobs.json).",
+      "Trust boundary: cfgs/PadicSchanuel.json omits the `enable_nanoda` key (1 of 10/456 cfgs omitting it), and transitive proof imports of PadicSchanuel/Theorem.lean are not in this local snapshot."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "AlgebraicIndependenceEPi",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "In particular, e and pi are algebraically independent over Q (overview.tex:140; CONTENTS.md:9326,9362).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/AlgebraicIndependenceEPi.lean",
+      "cfg_file": "cfgs/AlgebraicIndependenceEPi.json",
+      "solution_file": "mains/OAI__NumberTheory__Transcendence__Exponential__EulerPi.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi",
+          "challenge_lines": "challenges/AlgebraicIndependenceEPi.lean:31-33",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__Exponential__EulerPi.lean:18-24",
+          "signature_summary": "AlgebraicIndependent Q ![Real.exp 1, Real.pi]",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Zero custom definitions; verbatim Formal Conjectures (Copyright 2025) statement using Mathlib AlgebraicIndependent Q on Fin 2 -> R with Real.exp 1 and Real.pi."
+    },
+    "findings": [
+      "Exact, 0-custom-definition formalization of algebraic independence of e and pi over Q.",
+      "Trust boundary: cfgs/AlgebraicIndependenceEPi.json:13 sets enable_nanoda: false; transitive import OAI.NumberTheory.Transcendence.Proofs.EulerPi is not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "AlgebraicIndependenceExpPi",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "Consequences of Schanuel's conjecture for exponentials and pi: algebraic independence over Qbar of exp(beta) and pi for every nonzero algebraic beta, and of e + pi and e * pi (overview.tex:140; CONTENTS.md:9326,9362).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/AlgebraicIndependenceExpPi.lean",
+      "cfg_file": "cfgs/AlgebraicIndependenceExpPi.json",
+      "solution_file": "mains/OAI__NumberTheory__Transcendence__Exponential__EulerPi.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_exp_pi",
+          "challenge_lines": "challenges/AlgebraicIndependenceExpPi.lean:12-14",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__Exponential__EulerPi.lean:14-16",
+          "signature_summary": "forall (beta : C), beta in algebraicClosure Q C -> beta != 0 -> AlgebraicIndependent (algebraicClosure Q C) (![Complex.exp beta, (Real.pi : C)] : Fin 2 -> C)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_add_pi_e_mul_pi",
+          "challenge_lines": "challenges/AlgebraicIndependenceExpPi.lean:16-18",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__Exponential__EulerPi.lean:26-28",
+          "signature_summary": "AlgebraicIndependent (algebraicClosure Q C) ![((Real.exp 1 + Real.pi : R) : C), ((Real.exp 1 * Real.pi : R) : C)]",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Zero custom definitions (only local notation for Mathlib's algebraicClosure Q C, the IntermediateField of complex algebraic numbers). Both theorems use Fin 2 -> C with clean coercions from R to C; beta != 0 avoids the trivial exp(0) = 1 case."
+    },
+    "findings": [
+      "Both theorems are clean, 0-custom-definition Mathlib statements of strong Schanuel consequences over Qbar (including algebraic independence of e + pi and e * pi).",
+      "Naming note: despite the filename AlgebraicIndependenceExpPi, algebraicIndependent_exp_pi proves algebraic independence of {exp(beta), pi} for nonzero algebraic beta — NOT of e^pi (the 5-tuple {e, pi, log pi, e^pi, pi^e} in CONTENTS.md:9362 is not stated in this file).",
+      "Trust boundary: cfgs/AlgebraicIndependenceExpPi.json:14 sets enable_nanoda: false; transitive import OAI.NumberTheory.Transcendence.Proofs.EulerPi is not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "FourExponentials",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "Proves the four exponentials conjecture (and its strong form), implying that for every irrational t at least one of 2^t and 3^t is transcendental (overview.tex:140; CONTENTS.md:9326,9362).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/FourExponentials.lean",
+      "cfg_file": "cfgs/FourExponentials.json",
+      "solution_file": "mains/OAI__NumberTheory__Transcendence__Exponential__FourExponentials.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Transcendence.Exponential.four_exponentials_conjecture",
+          "challenge_lines": "challenges/FourExponentials.lean:39-42",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__Exponential__FourExponentials.lean:31-34",
+          "signature_summary": "forall (x y : Fin 2 -> C), LinearIndependent Q x -> LinearIndependent Q y -> exists i j : Fin 2, Transcendental Q (Complex.exp (x i * y j))",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Transcendence.Exponential.two_pow_three_pow_transcendental",
+          "challenge_lines": "challenges/FourExponentials.lean:48-50",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__Exponential__FourExponentials.lean:37-69",
+          "signature_summary": "forall (t : R), Irrational t -> Transcendental Q (2 ^ t : R) or Transcendental Q (3 ^ t : R)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Zero custom definitions; verbatim Formal Conjectures (Copyright 2025) statements. Real.rpow in (2 ^ t : R) and (3 ^ t : R) has positive bases 2 and 3, well-defined for all real t (positive or negative). Solution directly derives two_pow_three_pow_transcendental from four_exponentials_conjecture inline (lines 37-69)."
+    },
+    "findings": [
+      "Exact, 0-custom-definition formalization of the Four Exponentials Conjecture and the (2^t, 3^t) corollary.",
+      "The strong / algebraic-coefficient logarithm form mentioned in CONTENTS.md:9362 is also proved in the same solution module (FourExponentials.lean:25-28) and checked by sibling challenge cfgs/ComplexFourExponentials.json.",
+      "Trust boundary: cfgs/FourExponentials.json:14 sets enable_nanoda: false; transitive proof imports of FourExponentials.lean are not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  },
+  {
+    "name": "RiemannZetaValues",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "Formal Conjectures odd-zeta targets (irrationality of zeta(7), zeta(9), zeta(11), and all zeta(2n+1) for n > 0; transcendence of zeta(3)); family 382 manuscript headline claims full algebraic independence of pi, zeta(3), zeta(5), ... over Qbar (history.md:18; overview.tex:140; CONTENTS.md:9326,9380).",
+    "lean_signature_audit": {
+      "challenge_file": "challenges/RiemannZetaValues.lean",
+      "cfg_file": "cfgs/RiemannZetaValues.json",
+      "solution_file": "mains/OAI__NumberTheory__Transcendence__MixedTate__RiemannZetaValues.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "custom_defs": [],
+      "theorems": [
+        {
+          "name": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_seven",
+          "challenge_lines": "challenges/RiemannZetaValues.lean:37-38",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__MixedTate__RiemannZetaValues.lean:66-69",
+          "signature_summary": "exists x : R, Irrational x and riemannZeta 7 = (x : C)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_nine",
+          "challenge_lines": "challenges/RiemannZetaValues.lean:43-44",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__MixedTate__RiemannZetaValues.lean:74-77",
+          "signature_summary": "exists x : R, Irrational x and riemannZeta 9 = (x : C)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_eleven",
+          "challenge_lines": "challenges/RiemannZetaValues.lean:49-50",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__MixedTate__RiemannZetaValues.lean:82-85",
+          "signature_summary": "exists x : R, Irrational x and riemannZeta 11 = (x : C)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_odd",
+          "challenge_lines": "challenges/RiemannZetaValues.lean:55-57",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__MixedTate__RiemannZetaValues.lean:44-61",
+          "signature_summary": "forall (n : Nat), 0 < n -> exists x : R, Irrational x and riemannZeta (2 * n + 1) = (x : C)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        },
+        {
+          "name": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.transcendental_three",
+          "challenge_lines": "challenges/RiemannZetaValues.lean:64-65",
+          "solution_lines": "mains/OAI__NumberTheory__Transcendence__MixedTate__RiemannZetaValues.lean:92-93",
+          "signature_summary": "Transcendental Q (riemannZeta 3)",
+          "solution_declared": true,
+          "sorry_or_axiom_in_main": false
+        }
+      ],
+      "edge_cases_checked": "Zero custom definitions; verbatim Formal Conjectures (Copyright 2025) statements. Irrational x fixes x : R, so riemannZeta (2*n + 1) = (x : C) certifies both reality and irrationality. Guard 0 < n excludes n = 0 (pole s = 1) and covers all odd integers >= 3."
+    },
+    "findings": [
+      "Exact, 0-custom-definition formalization of all 5 Formal Conjectures odd-zeta theorems (irrationality of all odd zeta(2n+1), n >= 1, and transcendence of zeta(3)).",
+      "Scope split vs paper headline: RiemannZetaValues.json alone only checks irrationality of odd zeta values and transcendence of zeta(3), not full algebraic independence of pi, zeta(3), zeta(5), ... announced in history.md:18 / overview.tex:140 / CONTENTS.md:9380; however, full algebraic independence over Qbar IS formalized in sibling challenge cfgs/HoffmanBasis.json (challenges/HoffmanBasis.lean:56-60), from which mains/...__RiemannZetaValues.lean:38 directly deduces these 5 theorems.",
+      "Trust boundary: cfgs/RiemannZetaValues.json:17 sets enable_nanoda: false; transitive proof imports (HoffmanBasis, Hoffman.Series) are not in this local snapshot."
+    ],
+    "severity": "info",
+    "confidence": "high"
+  }
+]

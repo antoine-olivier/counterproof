@@ -1,0 +1,166 @@
+[
+  {
+    "name": "BinPackingGap",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 118 (overview.tex:314, CONTENTS.md:2915,2924): Disproves the modified integer round-up conjecture (MIRUP) of Scheithauer and Terno by showing the integral bin-packing optimum can exceed its configuration-LP value by an arbitrarily large additive constant, and proves that approximating the optimum within any fixed additive constant is NP-hard, even with every item > 1/6 and at most 5 items per bin.",
+    "lean_statement_check": "BinPackingGap__challenge.lean:356-372 (theorem OAI.BinPackingGap.main_results) proves four conjuncts: (1) for every c : Nat, existence of a rational Instance I with I.n = 5*B, all item sizes in (1/6, 1), opt I > B + c, and individualLP I = B = typeLP I; (2) for every c : Nat, PackingGapNPHard c via polytime finite-alphabet TM2 reductions to valid binary-encoded rational instances with n = 5*B and size > 1/6 separating HasPacking I B from ¬HasPacking I (B + c); (3) existence of a polytime constant-additive algorithm iff P = NP; (4) under P = NP, an exact optimal algorithm handling empty/malformed/invalid inputs. Exact type match in BinPackingGap__lean.lean:7-30, BinPackingGap__cfg.json:1-14, and formalization.yaml:1192-1194.",
+    "specific_findings": [
+      "Configuration LP definitions (BinPackingGap__challenge.lean:110-206) faithfully formalize both the individual-item LP (individualLP) and size-type Gilmore-Gomory LP (typeLP); objective sets are nonempty and bounded below by 0 so sInf is exact.",
+      "Complexity model (BinPackingGap__challenge.lean:26-40,315-353) uses Mathlib's Turing.TM2ComputableInPolyTime with explicit finite stack alphabet constraints (Fintype in NPVerifier:30, Finite in InP:319 / AbsoluteAdditiveAlgorithm:332 / PackingGapReduction:341), closing Mathlib's infinite-alphabet FinTM2 loophole.",
+      "Encoding (BinPackingGap__challenge.lean:44-65,249-307) uses framed binary representation (nameBits := frame n.bits, O(log n) bits) for numerators and denominators, so hardness is genuine binary-encoded rational bin packing (not unary).",
+      "Trust caveats: BinPackingGap__cfg.json:3-9 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; proof body resides in uninspected import OAI.Computability.BinPacking.Results.Aggregate (BinPackingGap__lean.lean:1) and was not compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  },
+  {
+    "name": "BorsukNine",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 156 (overview.tex:399, CONTENTS.md:3727,3736): Constructs a compact subset of R^9 (rank-one orthogonal projectors onto lines in R^4 with the Frobenius metric) that cannot be covered by ten sets of strictly smaller diameter, disproving Borsuk's conjecture in dimension 9.",
+    "lean_statement_check": "BorsukNine__challenge.lean:7-30 (theorem OAI.BorsukNine.main_theorem) proves IsCompact projectorSet ∧ projectorSet ⊆ traceOneSymmetric ∧ Metric.diam projectorSet = Real.sqrt 2 ∧ ¬ HasTenSmallCover, where projectorSet is the image of the unit sphere in EuclideanSpace R (Fin 4) under u ↦ u u^T in Matrix4 := EuclideanSpace R (Fin 4 × Fin 4) (exact Frobenius L2 metric). Exact type match in BorsukNine__lean.lean:49-56 and BorsukNine__cfg.json:1-14.",
+    "specific_findings": [
+      "traceOneSymmetric (BorsukNine__challenge.lean:16-17) is the affine subspace of 4×4 real symmetric matrices of trace 1 (dim = 10 - 1 = 9), hence isometric to Euclidean R^9; note that dim = 9 is mathematically immediate from its definition but not stated as an explicit fifth conjunct in main_theorem.",
+      "HasTenSmallCover (BorsukNine__challenge.lean:19-23) restricts pieces by C i ⊆ projectorSet, which is mathematically equivalent to arbitrary covers of R^9 (intersect each piece with projectorSet) and positively prevents Mathlib's Metric.diam unbounded-set pathology (⊤.toReal = 0).",
+      "Minor catalog metadata mismatch (not between cfg.json and Main.lean): formalization.yaml:1210 points to OAI/Geometry/Borsuk/Counterexample.lean whereas BorsukNine__cfg.json:3 specifies OAI.Geometry.Borsuk.Main (and BorsukNine__lean.lean = Main.lean contains main_theorem).",
+      "Trust caveats: BorsukNine__cfg.json:7-13 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported proof modules (Projectors.Within, FiniteCases.Cases145) were not present or compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  },
+  {
+    "name": "CompleteCrossing",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 165 (overview.tex:415, CONTENTS.md:3886,3895-3897): Resolves the Harary-Hill conjecture, determining the crossing number of every complete graph K_n as (1/4)⌊n/2⌋⌊(n-1)/2⌋⌊(n-2)/2⌋⌊(n-3)/2⌋ among all plane drawings with continuous edge arcs.",
+    "lean_statement_check": "CompleteCrossing__challenge.lean:81-83 (theorem OAI.Paper170.complete_graph_crossing_number) proves for all order ≥ 3 that ordinaryCrossingNumber (completeGraph order) = hill order, where ordinaryCrossingNumber is sInf of crossingCount over AdmissibleDrawing (completeGraph order). Exact type match in CompleteCrossing__lean.lean:76-84, CompleteCrossing__cfg.json:1-14, and formalization.yaml:1292-1294.",
+    "specific_findings": [
+      "hill order (CompleteCrossing__challenge.lean:78-79) uses exact Nat integer division matching Harary-Hill's formula (numerator is always divisible by 4 for all n ≥ 0).",
+      "AdmissibleDrawing (CompleteCrossing__challenge.lean:61-70) requires crossings_finite, ProperCrossing (existence of an OpenPartialHomeomorph Plane Plane mapping the two edge interiors to coordinate axes near each crossing), and no_triples. By the 2D Schoenflies theorem, ProperCrossing is topologically equivalent to proper crossing of continuous Jordan arcs (no PL, smoothness, or 'good drawing' restriction; adjacent edges may cross and pairs may cross multiple times), and no_triples is necessary when counting crossingPoints (otherwise degenerate crossing number dcr < cr). Note: the perturbation reduction from arbitrary ContinuousDrawing with tangencies/triple points to AdmissibleDrawing is baked into the definition rather than formalized separately.",
+      "Minor boundary omission: CompleteCrossing__challenge.lean:81 requires 3 ≤ order whereas CONTENTS.md:3895 states 'every positive integer n'; n = 1, 2 are trivial (≤ 1 edge, 0 crossings).",
+      "Trust caveats: CompleteCrossing__cfg.json:7-13 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported proof modules were not compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  },
+  {
+    "name": "CompleteCrouzeix",
+    "verdict": "STRENGTH_DROP",
+    "overview_claim": "Family 325 (overview.tex:754, CONTENTS.md:7938,7956): Resolves the complete Crouzeix conjecture for every bounded operator A on an arbitrary complex Hilbert space and every finite matrix-valued polynomial P: ‖P[A]‖ ≤ 2 sup_{z ∈ W(A)} ‖P(z)‖, with sharp constant 2 valid in infinite dimensions (and extending to holomorphic functions).",
+    "lean_statement_check": "CompleteCrouzeix__challenge.lean:10-34 (theorem OAI.CompleteCrouzeix.main) proves UniversalBound 2 ∧ ∀ C, UniversalBound C → 2 ≤ C where UniversalBound C quantifies ONLY over finite-dimensional matrices A : Matrix (Fin n) (Fin n) C and polynomial coefficients B : Fin (d+1) → Matrix (Fin m) (Fin m) C with 0 < n, 0 < m. Exact type match in CompleteCrouzeix__lean.lean:61-63, CompleteCrouzeix__cfg.json:1-14, and formalization.yaml:1296-1298.",
+    "specific_findings": [
+      "Dimension/scope strength drop vs overview.tex:754: CompleteCrouzeix__challenge.lean:27-32 restricts A to finite matrices Matrix (Fin n) (Fin n) C, omitting infinite-dimensional Hilbert space bounded operators (and holomorphic/rational functional calculus). Although lean/docs/325.md:295 references a separate CrouzeixHilbert.lean, neither CrouzeixHilbert nor HilbertCrouzeix appears anywhere in formalization.yaml (0 hits in both pilot and repo copies).",
+      "Mathematical mitigation (justifying low severity): for matrix-valued polynomials P of degree d, the uniform constant-2 finite-matrix bound is mathematically equivalent to the infinite-dimensional Hilbert space polynomial bound via a 5-line Krylov compression onto span{A^j u_r : 0 ≤ j ≤ d}.",
+      "All internal Lean definitions are exact: open scoped Matrix.Norms.L2Operator (CompleteCrouzeix__challenge.lean:6) installs the exact L2/spectral operator norm on both Matrix (Fin m) (Fin m) C and Matrix (Fin n × Fin m) (Fin n × Fin m) C; numericalRange uses Mathlib's conjugate-linear-first inner ℂ x (A x) = x^* A x; 0 < n ensures nonempty compact W(A) so sSup is a true maximum.",
+      "Trust caveats: CompleteCrouzeix__cfg.json:7-13 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported OAI.Analysis.NumericalRange.DomainBound was not compiled locally."
+    ],
+    "severity": "low",
+    "confidence": "high"
+  },
+  {
+    "name": "DirectCrouzeix",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "overview_claim": "Family 325 (overview.tex:754; companion preprint CONTENTS.md:7947 'A direct proof of the complete Crouzeix inequality'): Proves the sharp constant-2 complete Crouzeix inequality for matrix-valued polynomials in all finite base and coefficient dimensions (overview.tex:754 further claims infinite-dimensional Hilbert spaces for the family).",
+    "lean_statement_check": "DirectCrouzeix__challenge.lean:34-38 declares TWO theorems: OAI.DirectCrouzeix.complete_crouzeix : UniversalBound 2 and OAI.DirectCrouzeix.uniform_sharpness (c : R) (hc : UniversalBound c) : 2 ≤ c. DirectCrouzeix__cfg.json:3-7 requires BOTH declarations from solution_module OAI.Analysis.DirectCrouzeix.Main, BUT DirectCrouzeix__lean.lean (Main.lean, lines 1-119) ONLY declares convex_numericalRange (L61) and complete_crouzeix (L65); uniform_sharpness is completely absent from Main.lean.",
+    "specific_findings": [
+      "Declaration mismatch between cfg.json and Main.lean: DirectCrouzeix__cfg.json:4-7 demands OAI.DirectCrouzeix.uniform_sharpness alongside complete_crouzeix in OAI.Analysis.DirectCrouzeix.Main, but uniform_sharpness does not appear anywhere in DirectCrouzeix__lean.lean (it would have to come transitively from uninspected import OAI.Analysis.DirectCrouzeix.DomainBound or be missing).",
+      "Catalog discrepancy: formalization.yaml:1400-1402 (in both pilot and repo copies) lists ONLY declaration OAI.DirectCrouzeix.complete_crouzeix (0 occurrences of uniform_sharpness in all of formalization.yaml) and points to file OAI/Analysis/DirectCrouzeix/CompleteBound.lean instead of Main.lean.",
+      "The finite-matrix definitions in DirectCrouzeix__challenge.lean:11-32 (numericalRange, polynomialValue, tensorEvaluation via Kronecker product, rangeMaximum, L2Operator norm) are mathematically exact and match the Direct Proof paper (CONTENTS.md:7947), though finite-dimensional only compared to overview.tex:754.",
+      "Trust caveats: DirectCrouzeix__cfg.json:8-14 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; not compiled locally and DomainBound.lean is absent from disk."
+    ],
+    "severity": "high",
+    "confidence": "high"
+  },
+  {
+    "name": "Erdos970",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 021 (overview.tex:118, CONTENTS.md:570): Answers Jacobsthal's quadratic-bound question: every interval of C k^2 consecutive integers contains an integer coprime to any prescribed positive integer with at most k distinct prime divisors, uniformly over prime sets and interval positions. (Preprint abstract CONTENTS.md:579 further claims h(k) ≪ k^2 / (log log(3k))^2.)",
+    "lean_statement_check": "Erdos970__challenge.lean:12-25 (theorem OAI.Erdos970.Erdos970Final.erdos_970_quadratic) proves ∃ C : R, 0 < C ∧ ∀ k > 0, ∃ m : Nat, (∀ n > 0, n.primeFactors.card ≤ k → ∀ a : Int, ∃ i < m, (a + i).natAbs.Coprime n) ∧ (m : R) ≤ C * k^2. Exact type match in Erdos970__lean.lean:13-16 and Erdos970__cfg.json:1-14.",
+    "specific_findings": [
+      "Statement matches overview.tex:118 word for word: uniform m(k) ≤ C k^2 over all n > 0 with at most k distinct prime factors and all integer starting positions a : Int (including negative/zero values, since (a+i).natAbs.Coprime n ↔ gcd(a+i, n) = 1 even at a+i = 0).",
+      "Note vs preprint abstract: CONTENTS.md:579 claims the stronger bound h(k) ≪ k^2 / (log log(3k))^2; lean/docs/021.md:97 explains that the iterated-log saving is separated into JacobsthalImproved.lean (which is absent from formalization.yaml), whereas Jacobsthal.lean (this file) proves the overview.tex:118 quadratic bound C k^2.",
+      "Minor catalog metadata mismatch: formalization.yaml:1686 points to OAI/NumberTheory/Jacobsthal/Conclusions/QuadraticBound.lean whereas Erdos970__cfg.json:3 specifies OAI.NumberTheory.Jacobsthal.Main (and Erdos970__lean.lean = Main.lean defines erdos_970_quadratic).",
+      "Trust caveats: Erdos970__cfg.json:7-13 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported proof modules were not compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  },
+  {
+    "name": "ErdosGallai",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 181 (overview.tex:447, CONTENTS.md:4204,4213): Proves the Erdős-Gallai cycle-decomposition conjecture: the edges of every finite simple undirected graph on n vertices can be partitioned into at most C n simple cycles and single edges, for an absolute constant C.",
+    "lean_statement_check": "ErdosGallai__challenge.lean:15-32 (theorem OAI.ErdosGallai.erdos_gallai) proves ∃ C : R, 0 < C ∧ ∀ (n : Nat) (G : SimpleGraph (Fin n)), ∃ k : Nat, EdgeDecomposition G k ∧ (k : R) ≤ C * n, where EdgeDecomposition partitions G.edgeSet into k pairwise disjoint sets each being either p.edgeSet for a Mathlib SimpleGraph.Walk.IsCycle or a singleton edge {e} with e ∈ G.edgeSet. Exact type match in ErdosGallai__lean.lean:207-216, ErdosGallai__cfg.json:1-14, and formalization.yaml:1376-1378.",
+    "specific_findings": [
+      "All definitions use standard Mathlib graph primitives: p.IsCycle enforces a genuine simple cycle of length ≥ 3 with no repeated vertices (except endpoints) or edges; Pairwise Disjoint and (⋃ i, parts i) = G.edgeSet enforce an exact edge partition; edgeless and n = 0 graphs are handled cleanly with k = 0.",
+      "Zero discrepancies between overview.tex:447, ErdosGallai__challenge.lean, ErdosGallai__cfg.json, ErdosGallai__lean.lean, and formalization.yaml:1376-1378.",
+      "Trust caveats: ErdosGallai__cfg.json:7-13 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported OAI.Combinatorics.CycleDecomposition.LayerCosts was not compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  },
+  {
+    "name": "HadwigerCounterexample",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 157 (overview.tex:401, CONTENTS.md:3743,3752): Disproves Hadwiger's conjecture even for fractional coloring: arbitrarily large finite simple graphs with independence number at most 2 satisfy χ_f(G) > h(G), where h(G) is the largest clique-minor order. (Family 157 also covers separate Colin de Verdière and Linear List Hadwiger papers.)",
+    "lean_statement_check": "HadwigerCounterexample__challenge.lean:38-52 declares TWO theorems: exists_counterexamples (for every M, ∃ m ≥ max M 5 and G : SimpleGraph (Fin m) with G.indepNum ≤ 2, connectedMatchingNumber G < m/100, hadwigerNumber G < 26m/75 + 2/3 < m/2 ≤ G.chromaticNumber.toNat, hadwigerNumber G < G.chromaticNumber.toNat, and G.chromaticNumber ≠ ⊤) and not_hadwiger_conjecture (¬ ∀ m G, G.chromaticNumber ≤ ↑(hadwigerNumber G)). Both match HadwigerCounterexample__lean.lean:101-123 and HadwigerCounterexample__cfg.json:1-15 verbatim.",
+    "specific_findings": [
+      "HasCliqueMinor (HadwigerCounterexample__challenge.lean:23-27) requires (G.induce (B i)).Connected (nonempty connected induced subgraphs in Mathlib), pairwise disjointness, and pairwise adjacency between every distinct branch pair: exact standard definition of K_t-minor. On Fin m, {t | HasCliqueMinor G t} is nonempty (t = 0) and bounded above by m, so sSup in hadwigerNumber is the exact maximum.",
+      "Fractional chromatic number χ_f(G) is not formally defined in the Lean statement (explicitly acknowledged in lean/docs/157.md:181), nor is the separate Colin de Verdière counterexample; however, the proved bounds G.indepNum ≤ 2 and hadwigerNumber G < m/2 mathematically entail χ_f(G) ≥ m/α(G) ≥ m/2 > h(G) in one line.",
+      "formalization.yaml:1584-1586 lists only the headline theorem not_hadwiger_conjecture, while both cfg.json and Main.lean include both exists_counterexamples and not_hadwiger_conjecture.",
+      "Trust caveats: HadwigerCounterexample__cfg.json:8-14 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported proof modules were not compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  },
+  {
+    "name": "Hirsch",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 380 (overview.tex:367, CONTENTS.md:9240,9258, Hirsch companion paper): Bounded simple rational polytopes can have graph diameter superpolynomial in their facet count (with subpolynomial dimension), refuting the polynomial Hirsch conjecture; for any prescribed subpolynomial bound on face dimension, moves across such faces still require superpolynomially many steps, including between vertices with objective gap ≥ n^{-α}, plus a prescribed (d, excess) lower bound. (Smale's 9th LP paper is formalized separately in LinearProgramming.lean per lean/docs/380.md:325-327.)",
+    "lean_statement_check": "Hirsch__challenge.lean:108-161 declares six theorems (main, theorem_1_1, superpolynomial_graph_diameter, graph_diameter_beats_polynomials, not_polynomialHirsch, theorem_1_2) over compact nonempty rational half-space polytopes (Polytope) using IsFace (Convex ∧ IsExtreme), dim (finrank of vectorSpan), facets (nonempty codim-1 faces), Simple (every extreme point lies in exactly dim body facets), and graph body moves. All six declarations match Hirsch__lean.lean:36-119, Hirsch__cfg.json:1-19, and formalization.yaml:1612-1635 verbatim.",
+    "specific_findings": [
+      "Polytope face definitions (Hirsch__challenge.lean:19-30) are mathematically exact: for compact finite-halfspace polytopes, Convex ∧ IsExtreme coincides identically with exposed faces; facets explicitly requires face.Nonempty (avoiding ∅ being miscounted when dim body = 1); Simple checks ncard of incident facets equals dim body (finite because Finite Row, hence no Set.ncard infinite-set 0 trap).",
+      "Graph distance/diameter (Hirsch__challenge.lean:51-56,84): graph body 1 is exact 1-skeleton adjacency (distinct extreme points in a common face of dim ≤ 1, hence an edge). Every theorem asserts (graph poly.body 1).Connected and proves lower bounds on dist/diam, avoiding Mathlib's disconnected ediam = ⊤ ⇒ diam = 0 pathology.",
+      "Polytope rationality (Hirsch__challenge.lean:59-72) enforces rational linear normals and rational RHS in a finite basis of a finite-dimensional real normed space, with IsCompact and Nonempty.",
+      "Trust caveats: Hirsch__cfg.json:12-18 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported OAI.Geometry.Hirsch.Potential was not compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  },
+  {
+    "name": "KaplanskyDF",
+    "verdict": "STRENGTH_DROP",
+    "overview_claim": "Family 197 (overview.tex:481, CONTENTS.md:4500): Constructs a finitely presented TORSION-FREE nonsofic group whose group algebra over F_2 is not directly finite, disproving Kaplansky's direct-finiteness conjecture even without torsion (plus Gottschalk surjunctivity and Determinant conjecture companions).",
+    "lean_statement_check": "KaplanskyDF__challenge.lean:7-12 (theorem OAI.KaplanskyCounterexample.finitelyPresented_counterexample) proves ∃ (K : Type) [Field K] [Fintype K] [CharP K 2], ∃ (G : Type) [Group G] [Group.IsFinitelyPresented G], (∃ ℓ prime odd, ∃ g : G, orderOf g = ℓ) ∧ ∃ a_out b_out : MonoidAlgebra K G, a_out * b_out = 1 ∧ b_out * a_out ≠ 1. Exact type match in KaplanskyDF__lean.lean:35-40, KaplanskyDF__cfg.json:1-14, and formalization.yaml:1696-1698.",
+    "specific_findings": [
+      "Clear strength drop vs overview.tex:481 (and Family 197 title in CONTENTS.md:4500): overview.tex:481 headlines the Oct 4 torsion-free counterexample over F_2, whereas KaplanskyDF__challenge.lean formalizes the weaker Sept 23 characteristic-two paper (CONTENTS.md:4518), where G explicitly HAS odd-prime torsion (orderOf g = ℓ, KaplanskyDF__challenge.lean:10) and K is an existential finite field of characteristic 2 (not F_2). Moreover, the Oct 4 torsion-free F_2 paper has no Lean formalization in lean/docs/197.md or formalization.yaml, and nonsoficity/Gottschalk surjunctivity are not formalized.",
+      "No definition loopholes: KaplanskyDF__challenge.lean uses zero custom definitions—only standard Mathlib Field, Fintype, CharP, Group.IsFinitelyPresented, Nat.Prime, Odd, orderOf, and MonoidAlgebra K G. It still genuinely refutes Kaplansky's classical direct-finiteness conjecture in characteristic 2 (for finitely presented groups with torsion).",
+      "Trust caveats: KaplanskyDF__cfg.json:7-13 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported proof modules were not compiled locally."
+    ],
+    "severity": "medium",
+    "confidence": "high"
+  },
+  {
+    "name": "SymmetricMahler",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 087 (overview.tex:250, CONTENTS.md:2136,2145): Resolves the symmetric Mahler conjecture in every dimension (4^n / n! ≤ |K||K°| for every origin-symmetric convex body K ⊂ R^n), with Hanner polytope equality cases, plus general Mahler with simplex equality, functional Mahler inequalities, and Gromov width 4.",
+    "lean_statement_check": "SymmetricMahler__challenge.lean:9-20 (theorem OAI.SymmetricMahler.symmetric_mahler) proves for all n ≥ 1 and compact convex origin-symmetric K : Set (Fin n → R) with nonempty interior that (4 : R)^n / n! ≤ (volume K).toReal * (volume (coordinatePolar K)).toReal. Exact type match in SymmetricMahler__lean.lean:12-22, SymmetricMahler__cfg.json:1-14, and formalization.yaml:1764-1766.",
+    "specific_findings": [
+      "Exact formalization of the symmetric Mahler inequality: compactness + convexity + origin symmetry + nonempty interior imply 0 ∈ interior K, so coordinatePolar K = {p | ∀ v ∈ K, ∑ p_i v_i ≤ 1} is the exact bounded polar body K° with finite positive Lebesgue measure under Mathlib's product volume on Fin n → R (no ⊤.toReal = 0 pathology).",
+      "Scope split in Family 087: MahlerConjecture.lean (this file) formalizes only the symmetric Mahler inequality; Hanner equality cases and Gromov width are in separate cataloged challenges (SymmetricMahlerEquality.json at formalization.yaml:2156, SymmetricPolar.json at formalization.yaml:2160), GeneralMahler.lean is linked in lean/docs/087.md:129 (not in formalization.yaml), and functional Mahler inequalities are explicitly unformalized (lean/docs/087.md:113,117).",
+      "Trust caveats: SymmetricMahler__cfg.json:7-13 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported proof modules were not compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  },
+  {
+    "name": "Zarankiewicz",
+    "verdict": "FAITHFUL_STATEMENT",
+    "overview_claim": "Family 165 (overview.tex:415, CONTENTS.md:3886,3906-3908): Resolves Zarankiewicz's crossing-number conjecture (Turán's brickyard problem), proving cr(K_{m,n}) = ⌊m/2⌋⌊(m-1)/2⌋⌊n/2⌋⌊(n-1)/2⌋ for all positive integers m, n among all plane drawings with continuous edge arcs.",
+    "lean_statement_check": "Zarankiewicz__challenge.lean:55-61 (theorem OAI.Zarankiewicz.mainTarget_proof : MainTarget) proves for all m > 0, n > 0 both attainment (∃ D : AdmissibleDrawing m n, crossingCount D = axisPairs m * axisPairs n) and the universal lower bound (∀ D : AdmissibleDrawing m n, axisPairs m * axisPairs n ≤ crossingCount D). Exact type match in Zarankiewicz__lean.lean:8-11, Zarankiewicz__cfg.json:1-14, and formalization.yaml:1204-1206.",
+    "specific_findings": [
+      "axisPairs r := (r / 2) * ((r - 1) / 2) (Zarankiewicz__challenge.lean:17) matches Zarankiewicz's formula exactly for all m, n ≥ 1.",
+      "AdmissibleDrawing (Zarankiewicz__challenge.lean:44-52) requires crossings_finite, ProperCrossing (local OpenPartialHomeomorph mapping edge interiors to coordinate axes), and no_triples. By the 2D Schoenflies theorem, this captures standard topological drawings of K_{m,n} with continuous simple arcs (no PL/smooth/good-drawing restriction; adjacent and repeated crossings are allowed and counted per crossing point), while baking in the standard exclusion of tangencies, triple points, and infinite intersections rather than proving a perturbation lemma from arbitrary ContinuousDrawing.",
+      "Trust caveats: Zarankiewicz__cfg.json:7-13 sets enable_nanoda=false, definition_names=[], permitted_axioms=[propext, Quot.sound, Classical.choice]; imported OAI.Combinatorics.Crossing.BalancedAxisCrossingCount was not compiled locally."
+    ],
+    "severity": "none",
+    "confidence": "high"
+  }
+]

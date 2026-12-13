@@ -1,0 +1,489 @@
+[
+  {
+    "name": "EffectiveVojta",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "low",
+    "confidence": 0.6,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:9423 (also overview.tex:142, history.md:22)",
+    "lean_theorems": [
+      {
+        "name": "OAI.NumberTheory.EffectiveVojta.Solvers.coverage",
+        "challenge_lines": "challenges/EffectiveVojta.lean:1035",
+        "solution_lines": "mains/OAI__NumberTheory__EffectiveVojta__SolverTheorems.lean:368",
+        "matches_challenge": true
+      },
+      {
+        "name": "OAI.NumberTheory.EffectiveVojta.Solvers.solve_correct",
+        "challenge_lines": "challenges/EffectiveVojta.lean:1042-1045",
+        "solution_lines": "mains/OAI__NumberTheory__EffectiveVojta__SolverTheorems.lean:376-379",
+        "matches_challenge": true
+      },
+      {
+        "name": "OAI.NumberTheory.EffectiveVojta.Solvers.prescribed_correct",
+        "challenge_lines": "challenges/EffectiveVojta.lean:1049-1053",
+        "solution_lines": "mains/OAI__NumberTheory__EffectiveVojta__SolverTheorems.lean:387-391",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/EffectiveVojta.lean:217,292,684,712,756,839: six `run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}` inside the challenge file (protocol red flag). Header challenges/EffectiveVojta.lean:16-18 says it only resets the auxiliary-lemma cache so proof names match; it cannot add axioms, hence low severity",
+      "math otherwise faithful: effectivity is a real `Partrec` function on finite codes (challenges/EffectiveVojta.lean:1042-1045), not a collapsed `exists C`; exceptional set must be closed and proper (challenges/EffectiveVojta.lean:1026); log root discriminant has coefficient one and the contact count is truncated (challenges/EffectiveVojta.lean:1019), as claimed at CONTENTS.md:9423",
+      "challenges/EffectiveVojta.lean:1035 `coverage` guarantees every Problem has an encoding, so `Encoded` cannot make solve_correct vacuous",
+      "challenges/EffectiveVojta.lean:1049-1053 prescribed_correct accepts any integer C (even negative) in positive dimension; consistent with the header challenges/EffectiveVojta.lean:10-12, mathematically plausible via Northcott in bounded degree",
+      "trust note (info): cfgs/EffectiveVojta.json has no enable_nanoda key (default unknown from sources); solution imports OAI.* modules not present in the sources"
+    ],
+    "edge_cases_checked": [
+      "effective vs ineffective (Partrec present)",
+      "vacuity of the Encoded promise (coverage theorem)",
+      "closedness and properness of Z inside Solved",
+      "coefficient of normalizedLogDiscriminant",
+      "challenge vs solution statement text identical (3/3)"
+    ]
+  },
+  {
+    "name": "EffectiveZilberPink",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "low",
+    "confidence": 0.6,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:9432 (also overview.tex:142, history.md:22)",
+    "lean_theorems": [
+      {
+        "name": "OAI.AlgebraicGeometry.ZilberPink.Effective.computable_degree_bound",
+        "challenge_lines": "challenges/EffectiveZilberPink.lean:996-1005",
+        "solution_lines": "mains/OAI__AlgebraicGeometry__ZilberPink__EffectiveTheorems.lean:939-947",
+        "matches_challenge": true
+      },
+      {
+        "name": "OAI.AlgebraicGeometry.ZilberPink.Effective.computable_optimal_listing",
+        "challenge_lines": "challenges/EffectiveZilberPink.lean:1008-1020",
+        "solution_lines": "mains/OAI__AlgebraicGeometry__ZilberPink__EffectiveTheorems.lean:961-967",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/EffectiveZilberPink.lean:552: `run_cmd Lean.modifyEnv` (aux-lemma cache reset) inside the challenge file; protocol red flag, low severity",
+      "math otherwise faithful to CONTENTS.md:9432: degree bound is a `Computable F : ℕ → ℕ` of deg Y (challenges/EffectiveZilberPink.lean:1000-1004) and the listing is a `Computable` map on formula codes, without repetition, for reducible locally closed inputs (challenges/EffectiveZilberPink.lean:1012-1019)",
+      "challenges/EffectiveZilberPink.lean:651-655 `Optimal` matches the abstract definition (defect strictly smaller than every larger relatively closed irreducible set)",
+      "challenges/EffectiveZilberPink.lean:928-932 `Mixed` hypothesis is a non-trivial existential over adelic data; its satisfiability was not checked (large definition block lines 737-925)",
+      "challenges/EffectiveZilberPink.lean:981-983 `degree` uses Classical.epsilon on the Hilbert polynomial; junk value 0 only if no polynomial exists",
+      "trust note (info): cfgs/EffectiveZilberPink.json has no enable_nanoda key (default unknown from sources); solution imports OAI.* modules not present in the sources"
+    ],
+    "edge_cases_checked": [
+      "Computable vs plain existence",
+      "order of quantifiers (variety and immersion fixed before the algorithm)",
+      "reducible Y in the listing theorem",
+      "points included among optima",
+      "challenge vs solution statement text identical (2/2)"
+    ]
+  },
+  {
+    "name": "TruncatedVojta",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.7,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:9423 (also overview.tex:142)",
+    "lean_theorems": [
+      {
+        "name": "OAI.NumberTheory.Vojta.truncated_height_inequality",
+        "challenge_lines": "challenges/TruncatedVojta.lean:281-292",
+        "solution_lines": "mains/OAI__NumberTheory__Vojta__Main.lean:45-55",
+        "matches_challenge": true
+      },
+      {
+        "name": "OAI.NumberTheory.Vojta.height_bound_on_open",
+        "challenge_lines": "challenges/TruncatedVojta.lean:381-393",
+        "solution_lines": "mains/OAI__NumberTheory__Vojta__Main.lean:69-80",
+        "matches_challenge": true
+      },
+      {
+        "name": "OAI.NumberTheory.Vojta.strong_bombieri_lang",
+        "challenge_lines": "challenges/TruncatedVojta.lean:405-423",
+        "solution_lines": "mains/OAI__NumberTheory__Vojta__Main.lean:97-102",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "Lang's geometric conjecture, claimed at CONTENTS.md:9423 ('the union of positive-dimensional subvarieties that fail to be of general type is a proper closed subset'), is not stated: the exceptional locus `E π D` (challenges/TruncatedVojta.lean:329-330) is never asserted closed or ≠ univ",
+      "consequence: height_bound_on_open (challenges/TruncatedVojta.lean:389) and strong_bombieri_lang (challenges/TruncatedVojta.lean:411-422) only speak about points outside `E π D`; without properness of E they would hold trivially if E covered X, so the formal theorems carry less than the advertised 'strong Bombieri–Lang'",
+      "challenges/TruncatedVojta.lean:281-291 Theorem A is ineffective (`∃ Z`, `∃ C`) although CONTENTS.md:9423 and overview.tex:142 advertise an effective form; effectivity lives only in the separate EffectiveVojta challenge",
+      "overview.tex:142 also claims a bound on rational points of genus ≥ 2 curves depending only on genus and number field; not formalized in this cfg",
+      "challenges/TruncatedVojta.lean:372-373 slopeThreshold = sInf (sSup '' samples) in ℝ: junk value 0 when samples is empty or unbounded makes the hypothesis `c < slopeThreshold` unsatisfiable (degenerate vacuity edge case, low)",
+      "positive: domain of strong_bombieri_lang is finitely generated fields of characteristic zero (challenges/TruncatedVojta.lean:406), matching overview.tex:142; normalized log discriminant has coefficient one (challenges/TruncatedVojta.lean:291)",
+      "trust note (info): cfgs/TruncatedVojta.json has no enable_nanoda key (default unknown from sources); solution imports OAI.* modules not present in the sources"
+    ],
+    "edge_cases_checked": [
+      "properness/closedness of the exceptional locus E",
+      "effective vs ineffective constants",
+      "number fields vs finitely generated char-0 fields",
+      "sInf/sSup junk values in slopeThreshold",
+      "existence of Weil height functions (Weil predicate) not vacuous a priori",
+      "challenge vs solution statement text identical (3/3)"
+    ]
+  },
+  {
+    "name": "UnboundedVojta",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "low",
+    "confidence": 0.5,
+    "nl_claim": "openai/math@0a7d702/lean/overview.tex:142 and CONTENTS.md:9423 (family 383; no abstract in the sources describes the varying-base, unbounded-degree statement)",
+    "lean_theorems": [
+      {
+        "name": "OAI.NumberTheory.Vojta.Unbounded.relative_truncated_height_inequality",
+        "challenge_lines": "challenges/UnboundedVojta.lean:284-299",
+        "solution_lines": "mains/OAI__NumberTheory__Vojta__Unbounded__RelativeTruncatedHeight.lean:16-30",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/UnboundedVojta.lean:258: `run_cmd Lean.modifyEnv` (aux-lemma cache reset) inside the challenge file; protocol red flag, low severity",
+      "no natural-language claim in the sources matches this theorem: the family abstracts speak only of bounded degree (CONTENTS.md:9423), so fidelity cannot be fully judged",
+      "challenges/UnboundedVojta.lean:297 error term is `C * cost u F` with cost = [F:ℚ]^u·(1 + d_F) (challenges/UnboundedVojta.lean:263-264): coefficient on the base discriminant is C, not one; with F = E this is weaker than the coefficient-one form, with F = K it is a ramification-truncated strengthening",
+      "challenges/UnboundedVojta.lean:292-293: `[Algebra F E] [Algebra K E]` with no compatibility (no IsScalarTower) — F is any number field mapping into E; a generalization, not a loophole",
+      "trust note (info): cfgs/UnboundedVojta.json has no enable_nanoda key (default unknown from sources); solution imports OAI.* modules not present in the sources"
+    ],
+    "edge_cases_checked": [
+      "specialization F = E and F = K",
+      "dependence of C on u",
+      "compatibility of F, K, E algebra structures",
+      "challenge vs solution statement text identical (1/1)"
+    ]
+  },
+  {
+    "name": "SmoothPoincare",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.75,
+    "nl_claim": "openai/math@0a7d702/lean/overview.tex:750; CONTENTS.md:9274 and CONTENTS.md:9310; history.md:45",
+    "lean_theorems": [
+      {
+        "name": "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false",
+        "challenge_lines": "challenges/SmoothPoincare.lean:42-43",
+        "solution_lines": "mains/OAI__Geometry__SmoothPoincare.lean:71-79",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/SmoothPoincare.lean:37-39 is the Mathlib-style smooth Poincaré statement; the theorem is its negation in dimension 4, exactly overview.tex:750",
+      "challenges/SmoothPoincare.lean:38 the definition requires no compactness or second countability, which would make the negation easier; not exploited: the witness is homeomorphic to S⁴ (mains/OAI__Geometry__SmoothPoincare.lean:73-77, `f.toHomeomorph.trans e`)",
+      "history.md:45 claims 'homeomorphic but not diffeomorphic'; the exported theorem only states ¬SmoothConjectureFor 4 (homotopy-equivalence form), the homeomorphism stays inside the proof",
+      "mains/OAI__Geometry__SmoothPoincare.lean:23 witness comes from OAI.Yamabe.ExoticSphere (Yamabe paper, CONTENTS.md:9310), a module absent from the sources",
+      "challenges/SmoothPoincareClearing.lean:37-43 duplicates the same statement under another namespace (formalization.yaml:2096-2098)",
+      "trust note (info): cfgs/SmoothPoincare.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "universe polymorphism (ULift transfer, mains:44-79)",
+      "missing compactness / second countability in the definition",
+      "smoothness level ∞ and model 𝓡 4 without boundary",
+      "challenge vs solution statement text identical (1/1)"
+    ]
+  },
+  {
+    "name": "VPVNP",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "low",
+    "confidence": 0.7,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:9188 (also overview.tex:371, history.md:63 and history.md:74)",
+    "lean_theorems": [
+      {
+        "name": "OAI.Computability.VPVNP.Standalone.vp_ne_vnp",
+        "challenge_lines": "challenges/VPVNP.lean:52-55",
+        "solution_lines": "mains/OAI__Computability__VPVNP__ClassSeparation.lean:15-23",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/VPVNP.lean:13-43 definitions match Valiant's nonuniform classes: polynomial-size exact circuits with +,−,× and free constants, polynomially bounded arity and degree, VNP as Boolean sums of a VP family over polynomially many witness variables; VP ⊆ VNP holds via an empty witness type",
+      "challenges/VPVNP.lean:52-54 states VP ≠ VNP over every field, matching CONTENTS.md:9188; the quantitative lower bound n^{Ω((log n)^{1/12})}, the grid state-sum witness and the border-complexity strengthening are omitted (info)",
+      "mains/OAI__Computability__VPVNP__ClassSeparation.lean:22-23 transfers through `isVP_iff`/`isVNP_iff` from OAI modules absent in the sources",
+      "trust note (info): cfgs/VPVNP.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "Computes with exactly s gates (padding possible, not restrictive)",
+      "fixed variable type Fin n × Bool",
+      "VP ⊆ VNP sanity (empty witness type)",
+      "finite fields included",
+      "challenge vs solution statement text identical (1/1)"
+    ]
+  },
+  {
+    "name": "SubexponentialSAT",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.75,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:9163 (also overview.tex:369, history.md:89)",
+    "lean_theorems": [
+      {
+        "name": "OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact_count_and_sat",
+        "challenge_lines": "challenges/SubexponentialSAT.lean:194-218",
+        "solution_lines": "mains/OAI__Algorithms__SubexponentialSAT__SqrtLogSpace__Final.lean:74-97",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/SubexponentialSAT.lean:194-199 one fixed deterministic multitape machine per width k ≥ 2, as in CONTENTS.md:9163",
+      "challenges/SubexponentialSAT.lean:203-209 output is the exact count in binary plus the SAT decision, i.e. counting, not only deciding",
+      "challenges/SubexponentialSAT.lean:132-139 time scale A·n·(log log n)²/√log n equals n/(log n)^{1/2+o(1)} with a negative o(1); consistent with the o-notation of the abstract",
+      "challenges/SubexponentialSAT.lean:212-217 polynomial visited space at every prefix matches 'polynomial space' (history.md:89)",
+      "challenges/SubexponentialSAT.lean:55,64-77 unary encoding of literal indices inflates the input length only polynomially, absorbed by the (inputBits+1)^d factor",
+      "overview.tex:369 circuit lower bounds for E^NP not formalized (info); mains/OAI__Algorithms__SubexponentialSAT__Main.lean:1 imports a module named ExecutionNativeFinal (possible native code), harmless only if comparator's axiom check passes — not verifiable here",
+      "trust note (info): cfgs/SubexponentialSAT.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "count vs decide",
+      "determinism and machine fixed per k",
+      "o(1) sign in the runtime exponent",
+      "space bound on all prefixes",
+      "input encoding size",
+      "challenge vs solution statement text identical (1/1)"
+    ]
+  },
+  {
+    "name": "LinearProgramming",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.8,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:9249 (also overview.tex:373, history.md:67)",
+    "lean_theorems": [
+      {
+        "name": "OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility",
+        "challenge_lines": "challenges/LinearProgramming.lean:167",
+        "solution_lines": "mains/OAI__Optimization__LinearProgramming__Feasibility.lean:13",
+        "matches_challenge": true
+      },
+      {
+        "name": "OAI.Optimization.LinearProgramming.strongly_polynomial_optimization",
+        "challenge_lines": "challenges/LinearProgramming.lean:170",
+        "solution_lines": "mains/OAI__Optimization__LinearProgramming__Optimization.lean:13-14",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "domain restricted to ℚ: challenges/LinearProgramming.lean:149 and :159 quantify only over `Matrix (Fin m) (Fin d) ℚ` and run the RAM on `State ℚ`, while CONTENTS.md:9249 and overview.tex:373 claim 'arbitrary real coefficients' and Smale's ninth problem (a real-number-model question); no transfer from ℚ to ℝ is automatic for a branching field-operation program",
+      "challenges/LinearProgramming.lean:3 header itself says 'rational linear programming'",
+      "positive: step bound depends only on m+d (challenges/LinearProgramming.lean:151,162), scalar bit length polynomial in input bits (challenges/LinearProgramming.lean:152,163), unit-cost ops are only field ops, comparisons and address incr/decr (challenges/LinearProgramming.lean:54-74), no floor — so 'strongly polynomial over ℚ' is faithfully modelled",
+      "convex quadratic programming and mean-payoff games (CONTENTS.md:9249) not formalized (info); polynomial Hirsch counterexample is a separate cfg",
+      "trust note (info): cfgs/LinearProgramming.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "ℚ vs ℝ inputs",
+      "unit-cost operation set (no floor / bit ops on scalars)",
+      "who increments the step counter (Trace length k)",
+      "division by zero halts the trace",
+      "certificate sparsity ≤ rank+1",
+      "challenge vs solution statement text identical (2/2)"
+    ]
+  },
+  {
+    "name": "MultitapeWeakETH",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "low",
+    "confidence": 0.6,
+    "nl_claim": "openai/math@0a7d702/lean/overview.tex:371 and CONTENTS.md:9170 (family 379)",
+    "lean_theorems": [
+      {
+        "name": "OAI.Computability.MultitapeWeakETH.main_of_weakETH",
+        "challenge_lines": "challenges/MultitapeWeakETH.lean:382-383",
+        "solution_lines": "mains/OAI__Computability__MultitapeWeakETH__Main.lean:31",
+        "matches_challenge": true
+      },
+      {
+        "name": "OAI.Computability.MultitapeWeakETH.optimal_exponent_of_weakETH",
+        "challenge_lines": "challenges/MultitapeWeakETH.lean:400-402",
+        "solution_lines": "mains/OAI__Computability__MultitapeWeakETH__NearRoot.lean:11-13",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/MultitapeWeakETH.lean:369: `run_cmd Lean.modifyEnv` (aux-lemma cache reset, comment at :367-368) inside the challenge file; protocol red flag, low severity",
+      "conditional hypothesis is not vacuous by the repo's own results: WeakETH (challenges/MultitapeWeakETH.lean:163-173) forbids 3-SAT in time 2^{C·v^{1-η}}·poly, whereas the repo's SAT algorithm (overview.tex:369) runs in 2^{v/(log v)^{1/2+o(1)}}, which is not power-saving",
+      "math otherwise faithful: IsGLB {r | Achievable r} = 1/2 (challenges/MultitapeWeakETH.lean:400-401) encodes 'n(1+log n)^{1/2+o(1)} achievable and optimal under Weak ETH' (overview.tex:371)",
+      "challenges/MultitapeWeakETH.lean:294-316 lower-bound machine model allows nonuniform length-dependent layout and offsets, randomness and nondeterminism: a stronger lower bound than the claim (fine)",
+      "trust note (info): cfgs/MultitapeWeakETH.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "satisfiability of the WeakETH hypothesis vs the repo's SubexponentialSAT bound",
+      "IsGLB vs attained exponent",
+      "randomized/nondeterministic machines in the lower bound",
+      "challenge vs solution statement text identical (2/2)"
+    ]
+  },
+  {
+    "name": "BalancedThreeStack",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "low",
+    "confidence": 0.65,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:9131 (family 376: overview.tex:869, CONTENTS.md:9050; revision history.md:120)",
+    "lean_theorems": [
+      {
+        "name": "OAI.BalancedTransport.balanced_three_stack_realization",
+        "challenge_lines": "challenges/BalancedThreeStack.lean:211-235",
+        "solution_lines": "mains/OAI__MathematicalPhysics__NavierStokes__BalancedTransport__MainResult.lean:12-35",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "the Navier–Stokes equation holds by construction: challenges/BalancedThreeStack.lean:219-220 force f₀ = ∂tU + (U·∇)U and f₁ = −ΔU, and :229-230 f = f₀ + ν f₁ with zero pressure; the PDE content reduces to kinematics of U plus the uniqueness clause (:232) and effectivity (:215, :233-234). Transparent in the statement and consistent with a forced-flow claim, so not counted as a loophole, but the fluid dynamics does no computational work",
+      "matches CONTENTS.md:9131: from rest (challenges/BalancedThreeStack.lean:135), one compact support (:221), periodic after a loading interval with an input-independent tail (:223-224), fixed particle enters a fixed open cube iff the machine halts (:166-169, :227), any positive computable viscosity (:228, :233)",
+      "uniqueness is within a comparison class (challenges/BalancedThreeStack.lean:146-153), as the abstract states",
+      "catalogue gap: no formalization.yaml entry for BalancedThreeStack (low)",
+      "trust note (info): cfgs/BalancedThreeStack.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "real NS equations vs toy model (real 3D NS, derivatives via fderiv)",
+      "solution notion (smooth classical, zero data)",
+      "viscosity fixed, positive, computable",
+      "start from rest",
+      "force reverse-engineered from the velocity",
+      "challenge vs solution statement identical (full diff of lines 211-234)"
+    ]
+  },
+  {
+    "name": "NavierStokesVelocity",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "severity": "low",
+    "confidence": 0.55,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:9113 (family 376: overview.tex:869)",
+    "lean_theorems": [
+      {
+        "name": "OAI.VelocityDetection.main_result",
+        "challenge_lines": "challenges/NavierStokesVelocity.lean:1232-1270",
+        "solution_lines": "not in sources: mains/OAI__MathematicalPhysics__NavierStokes__VelocityDetection__Main.lean:1-7 only imports …VelocityDetection.MainResult",
+        "matches_challenge": null
+      }
+    ],
+    "key_findings": [
+      "challenges/NavierStokesVelocity.lean:453-454: `def half … := w.liftOn word (by sorry)` — a `sorry` inside a definition of the challenge file (protocol red flag). By text search it feeds only `TapeCodes.tape` (:456-457), which main_result does not appear to use (MachineHistory uses TapeCodes.table and TapeCodes.word, :509-514); without compiling, the dependency closure cannot be confirmed",
+      "math otherwise faithful to CONTENTS.md:9113: real 3D NS with zero initial data (challenges/NavierStokesVelocity.lean:37-43), torus pointwise test on the third velocity component (:112-115) and cylinder ℝ²×T integral test (:119-125), both ↔ halting (TM0.eval Dom, :1255, :1264), uniqueness in a comparison class, positive computable viscosity (:1235)",
+      "challenges/NavierStokesVelocity.lean:1176-1177 `compile` just packs (B, M, w); the effective content sits in `Represents` (:1201-1213), which requires halting evaluators with error bounds",
+      "solution theorem text not available in the sources (MainResult module absent), so matches_challenge is unknown",
+      "catalogue gap: no formalization.yaml entry for NavierStokesVelocity (low)",
+      "trust note (info): cfgs/NavierStokesVelocity.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "sorry inside def and its reachability from main_result",
+      "start from rest",
+      "domains torus and ℝ²×T",
+      "computable viscosity",
+      "observation via velocity, not particles"
+    ]
+  },
+  {
+    "name": "HodgeConjectureCMAbelianVarieties",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "low",
+    "confidence": 0.65,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:764 (also overview.tex:148)",
+    "lean_theorems": [
+      {
+        "name": "HodgeCM.hodge_conjecture_for_cm_abelian_varieties",
+        "challenge_lines": "challenges/HodgeConjectureCMAbelianVarieties__Challenge.lean:38-43",
+        "solution_lines": "mains/ComparatorChallenges__HodgeConjectureCMAbelianVarieties__Solution.lean:11-16",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/HodgeConjectureCMAbelianVarieties__Challenge.lean:38-42 rational Hodge classes ≤ span of algebraic cycle classes, every codimension p, abelian variety = integral smooth projective group object over Spec ℂ — matches CONTENTS.md:764",
+      "CM encoded on H¹ (challenges/HodgeConjectureCMAbelianVarieties__CM.lean:41-58): H¹(X;ℚ) ≅ product of CM fields acting diagonally and preserving F¹; by Riemann's theorem this is equivalent to CM",
+      "non-vacuity spot checks: H^n is Mathlib sheaf cohomology of the constant sheaf on X(ℂ) (challenges/HodgeConjectureCMAbelianVarieties__HodgeConjecture__Definitions__AlgebraicGeometry__Hodge__Filtration.lean:343-344); Hdg^p = (p,p) classes (:953-956); cycle classes are orientation-normalized supported classes (challenges/HodgeConjectureCMAbelianVarieties__HodgeConjecture__Definitions__AlgebraicGeometry__Cycle__FundamentalClass.lean:157-159). The ~250-file definition library was not audited in full",
+      "consequences claimed at CONTENTS.md:764 and overview.tex:148 (generalized Hodge, Tate for abelian varieties over finite fields, Hodge standard conjecture) are not formalized (info)",
+      "cfg name mapping: cfgs/HodgeConjectureCMAbelianVarieties__main.json (no cfgs/HodgeConjectureCMAbelianVarieties.json)",
+      "trust note (info): cfgs/HodgeConjectureCMAbelianVarieties__main.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "triviality of H^n or of the cycle class span",
+      "CM definition via H¹ data vs endomorphism algebra",
+      "every dimension and codimension",
+      "grep false positive: 'extern' in a comment of …Singular__Sheaf__Chain.lean:40 is not a sorry",
+      "challenge vs solution statement text identical (1/1)"
+    ]
+  },
+  {
+    "name": "DirectCrouzeix",
+    "verdict": "FAITHFUL_STATEMENT",
+    "severity": "info",
+    "confidence": 0.85,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:7947",
+    "lean_theorems": [
+      {
+        "name": "OAI.DirectCrouzeix.complete_crouzeix",
+        "challenge_lines": "challenges/DirectCrouzeix.lean:34-35",
+        "solution_lines": "mains/OAI__Analysis__DirectCrouzeix__CompleteBound.lean:65",
+        "matches_challenge": true
+      },
+      {
+        "name": "OAI.DirectCrouzeix.uniform_sharpness",
+        "challenge_lines": "challenges/DirectCrouzeix.lean:37-38",
+        "solution_lines": "DirectCrouzeix_Sharpness.lean:75-89",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/DirectCrouzeix.lean:28-32 universal bound over all finite base sizes n>0 and coefficient sizes m>0, operator norm via Matrix.Norms.L2Operator, P[A] = Σ A^k ⊗ B_k — exactly the 'matrix formulation, all finite base and coefficient dimensions' of CONTENTS.md:7947",
+      "DirectCrouzeix_Sharpness.lean:32-34,75-89 sharpness witness A = [[0,2],[0,0]], P(z) = z: W(A) is the closed unit disk and ‖A‖ = 2, so any valid constant is ≥ 2 (textual check, not compiled)",
+      "catalogue gap: uniform_sharpness has no formalization.yaml entry (only complete_crouzeix at formalization.yaml:1400-1402) (low)",
+      "trust note (info): cfgs/DirectCrouzeix.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "degenerate numerical ranges (points, segments) covered by n>0 generality",
+      "norm choice (L2 operator)",
+      "sSup on compact image (bounded)",
+      "challenge vs solution statement text identical (2/2)"
+    ]
+  },
+  {
+    "name": "KaplanskyDF",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.8,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:4518 (characteristic-two paper); headline CONTENTS.md:4500, CONTENTS.md:4509 and overview.tex:487",
+    "lean_theorems": [
+      {
+        "name": "OAI.KaplanskyCounterexample.main_theorem",
+        "challenge_lines": "challenges/KaplanskyDirectFiniteness.lean:12-13",
+        "solution_lines": "mains/OAI__RingTheory__DirectFiniteness__Main.lean:9",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/KaplanskyDirectFiniteness.lean:9 requires only `Group.FG G`, while CONTENTS.md:4518 claims a finitely presented, nonsofic G; FG is automatic from any counterexample (finite supports), so it adds nothing",
+      "nonsofic omitted; torsion-free (headline of family 197, overview.tex:487 and CONTENTS.md:4509) omitted — and the sibling challenges/KaplanskyFinitelyPresented.lean:10 even asserts an element of odd prime order, so the torsion-free claim is formalized in none of the provided challenges",
+      "what is formalized is still a genuine disproof of Kaplansky's direct-finiteness conjecture over a finite field of characteristic 2 (challenges/KaplanskyDirectFiniteness.lean:7-10); the Gottschalk surjunctivity consequence is not formalized",
+      "cfg name mapping: KaplanskyDF → cfgs/KaplanskyDirectFiniteness.json (no cfgs/KaplanskyDF.json exists); catalogue gap: no formalization.yaml main_results entry for KaplanskyDirectFiniteness (only KaplanskyFinitelyPresented at formalization.yaml:1696-1698) (low)",
+      "trust note (info): cfgs/KaplanskyDirectFiniteness.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "FG vs finitely presented",
+      "torsion-free and nonsofic properties",
+      "characteristic 2 and finiteness of K",
+      "sibling challenge KaplanskyFinitelyPresented",
+      "challenge vs solution statement text identical (1/1)"
+    ]
+  },
+  {
+    "name": "CompleteCrouzeix",
+    "verdict": "STRENGTH_DROP",
+    "severity": "medium",
+    "confidence": 0.75,
+    "nl_claim": "openai/math@0a7d702/lean/CONTENTS.md:7956 (structural paper); also CONTENTS.md:7938 and overview.tex:760",
+    "lean_theorems": [
+      {
+        "name": "OAI.CompleteCrouzeix.main",
+        "challenge_lines": "challenges/CompleteCrouzeix.lean:33-34",
+        "solution_lines": "mains/OAI__Analysis__NumericalRange__Main.lean:61-63",
+        "matches_challenge": true
+      }
+    ],
+    "key_findings": [
+      "challenges/CompleteCrouzeix.lean:27-31 quantify only over finite matrices `Matrix (Fin n) (Fin n) ℂ`; CONTENTS.md:7956 and overview.tex:760 claim the bound for every bounded operator on a complex Hilbert space, no separability, 'valid in infinite dimensions' — not formalized in this or the DirectCrouzeix challenge",
+      "also omitted from CONTENTS.md:7956: complete 2-spectral set for holomorphic functions near the closure, optimal similarity with condition number ≤ 2, common positive boundary representation",
+      "what is formalized is faithful for matrices: constant 2 and its optimality (challenges/CompleteCrouzeix.lean:33), same statement as DirectCrouzeix in another namespace",
+      "trust note (info): cfgs/CompleteCrouzeix.json sets enable_nanoda=false (second kernel check off); solution imports OAI.* modules not present in the sources, so the proof bodies are unaudited here"
+    ],
+    "edge_cases_checked": [
+      "finite vs infinite dimension",
+      "matrix-valued vs scalar polynomials",
+      "sharpness included",
+      "challenge vs solution statement text identical (1/1)"
+    ]
+  }
+]

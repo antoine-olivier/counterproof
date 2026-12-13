@@ -1,0 +1,325 @@
+{
+  "suite": "Counterproof-Formal",
+  "version": "1.0",
+  "offline_only": true,
+  "total_deterministic_witnesses_passed": 35,
+  "total_elapsed_seconds": 12.342,
+  "witnesses": [
+    {
+      "script": "verify_pilot_12.py",
+      "sha256": "70ae5df0b6192f274b16052ebc134493582505eae1011542bfe0cc710b973d04",
+      "verified_papers": 12,
+      "elapsed_seconds": 4.035,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_cslg_part1.py",
+      "sha256": "b88783900d9fa154ac398452673d584fb45460263aecdf30e1644b265fc24df1",
+      "verified_papers": 12,
+      "elapsed_seconds": 3.865,
+      "exit_code": 0
+    },
+    {
+      "script": "verify_cslg_part2.py",
+      "sha256": "8960a1a67e20fbe4cbad07b3e6107b0c241f7316a9e5a29b3714ec421182ed89",
+      "verified_papers": 11,
+      "elapsed_seconds": 4.427,
+      "exit_code": 0
+    }
+  ],
+  "deepmind_census": {
+    "pinned_repo": "google-deepmind/formal-papers-2026",
+    "pinned_sha": "704d409a167f1834d9c4b31e8c03bba27373ed83",
+    "total_2026_arxiv_papers": 4829,
+    "total_2020_2026_arxiv_papers": 23173,
+    "strict_refute_2026": 570,
+    "matches_latest_arxiv": 535,
+    "version_drift_newer_on_arxiv": 31,
+    "no_version_in_readme": 4,
+    "mentions_megatheorem": 118,
+    "explicit_lean_refute_symbols": 446,
+    "cslg_strict_refute_count": 23,
+    "sha256_census": "7efff9531c01c11b6bc5c71b7dcec874867791562e0db50747732e547627ca8f",
+    "sha256_years": "56197b926ca084b00cebb1557a0a7cc2eeaa33494b2f31e5b43d2189768eeccf"
+  },
+  "openai_census": {
+    "pinned_repo": "openai/math",
+    "pinned_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "head_date": "2026-12-12T17:28:30Z",
+    "total_cfgs": 456,
+    "total_challenge_lean_files": 715,
+    "total_solution_main_lean_files": 479,
+    "solution_bad_tokens": 0,
+    "non_standard_axioms": 0,
+    "nanoda_off_total": 454,
+    "nanoda_explicit_false": 444,
+    "nanoda_omitted_default_false": 10,
+    "nanoda_true": 2,
+    "definition_names_empty": 455,
+    "challenge_imports_oai": [
+      "ComparatorChallenges/CartierChartCompactnessSupport.json",
+      "ComparatorChallenges/CharacterVarietiesAllSeamsSupport.json"
+    ],
+    "cfg_not_in_formalization_yaml": 227,
+    "yaml_omits_cfg_theorem": 13,
+    "yaml_file_mismatch": 28,
+    "accidental_sorry_in_def": [
+      "NavierStokesVelocity.lean:454 (TapeCodes.half)"
+    ],
+    "sha256_audit": "3119d8c618ba99729126126f11a543b777e09c58a2c153bd31005cf25c3641d3"
+  },
+  "cross_family_audits": {
+    "deepmind_pilot_12": {
+      "n": 12,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Fable-5.2-Blind",
+      "left_counts": {
+        "TRUE_MAJOR_ERRATUM": 8,
+        "AMBIGUOUS": 1,
+        "TRUE_MINOR_OR_TYPO": 3
+      },
+      "right_counts": {
+        "TRUE_MAJOR_ERRATUM": 7,
+        "VERSION_DRIFT": 1,
+        "TRUE_MINOR_OR_TYPO": 4
+      },
+      "exact_matches": 10,
+      "exact_rate": 0.8333,
+      "cohen_kappa": 0.6842,
+      "disagreements": [
+        {
+          "id": "2601.04490",
+          "Gemini-4-Neon": "AMBIGUOUS",
+          "Claude-Fable-5.2-Blind": "VERSION_DRIFT"
+        },
+        {
+          "id": "2601.07116",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Fable-5.2-Blind": "TRUE_MINOR_OR_TYPO"
+        }
+      ]
+    },
+    "deepmind_cslg_23": {
+      "n": 23,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Opus-5.5-Blind",
+      "left_counts": {
+        "TRUE_MINOR_OR_TYPO": 13,
+        "TRUE_MAJOR_ERRATUM": 10
+      },
+      "right_counts": {
+        "TRUE_MINOR_OR_TYPO": 15,
+        "TRUE_MAJOR_ERRATUM": 8
+      },
+      "exact_matches": 21,
+      "exact_rate": 0.913,
+      "cohen_kappa": 0.8189,
+      "disagreements": [
+        {
+          "id": "2602.09127",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Opus-5.5-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
+          "id": "2602.18297",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Opus-5.5-Blind": "TRUE_MINOR_OR_TYPO"
+        }
+      ]
+    },
+    "deepmind_all_35": {
+      "n": 35,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Blind",
+      "left_counts": {
+        "TRUE_MAJOR_ERRATUM": 18,
+        "AMBIGUOUS": 1,
+        "TRUE_MINOR_OR_TYPO": 16
+      },
+      "right_counts": {
+        "TRUE_MAJOR_ERRATUM": 15,
+        "VERSION_DRIFT": 1,
+        "TRUE_MINOR_OR_TYPO": 19
+      },
+      "exact_matches": 31,
+      "exact_rate": 0.8857,
+      "cohen_kappa": 0.7849,
+      "disagreements": [
+        {
+          "id": "2601.04490",
+          "Gemini-4-Neon": "AMBIGUOUS",
+          "Claude-Blind": "VERSION_DRIFT"
+        },
+        {
+          "id": "2601.07116",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
+          "id": "2602.09127",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Blind": "TRUE_MINOR_OR_TYPO"
+        },
+        {
+          "id": "2602.18297",
+          "Gemini-4-Neon": "TRUE_MAJOR_ERRATUM",
+          "Claude-Blind": "TRUE_MINOR_OR_TYPO"
+        }
+      ]
+    },
+    "openai_dec12_nt_12": {
+      "n": 12,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Fable-5.2-Blind",
+      "left_counts": {
+        "FAITHFUL_STATEMENT": 12
+      },
+      "right_counts": {
+        "FAITHFUL_STATEMENT": 10,
+        "STRENGTH_DROP": 1,
+        "VACUITY_OR_TRUST_GAP": 1
+      },
+      "exact_matches": 10,
+      "exact_rate": 0.8333,
+      "cohen_kappa": 0.0,
+      "disagreements": [
+        {
+          "id": "RiemannZetaValues",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Fable-5.2-Blind": "STRENGTH_DROP"
+        },
+        {
+          "id": "SharpHigherABC",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Fable-5.2-Blind": "VACUITY_OR_TRUST_GAP"
+        }
+      ]
+    },
+    "openai_heavy_15": {
+      "n": 15,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Blind",
+      "left_counts": {
+        "FAITHFUL_STATEMENT": 9,
+        "STRENGTH_DROP": 4,
+        "VACUITY_OR_TRUST_GAP": 2
+      },
+      "right_counts": {
+        "FAITHFUL_STATEMENT": 6,
+        "STRENGTH_DROP": 4,
+        "VACUITY_OR_TRUST_GAP": 5
+      },
+      "exact_matches": 10,
+      "exact_rate": 0.6667,
+      "cohen_kappa": 0.4828,
+      "disagreements": [
+        {
+          "id": "DirectCrouzeix",
+          "Gemini-4-Neon": "VACUITY_OR_TRUST_GAP",
+          "Claude-Blind": "FAITHFUL_STATEMENT"
+        },
+        {
+          "id": "EffectiveVojta",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "EffectiveZilberPink",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "MultitapeWeakETH",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "UnboundedVojta",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        }
+      ]
+    },
+    "openai_all_27": {
+      "n": 27,
+      "left_auditor": "Gemini-4-Neon",
+      "right_auditor": "Claude-Blind",
+      "left_counts": {
+        "FAITHFUL_STATEMENT": 21,
+        "STRENGTH_DROP": 4,
+        "VACUITY_OR_TRUST_GAP": 2
+      },
+      "right_counts": {
+        "FAITHFUL_STATEMENT": 16,
+        "STRENGTH_DROP": 5,
+        "VACUITY_OR_TRUST_GAP": 6
+      },
+      "exact_matches": 20,
+      "exact_rate": 0.7407,
+      "cohen_kappa": 0.4765,
+      "disagreements": [
+        {
+          "id": "DirectCrouzeix",
+          "Gemini-4-Neon": "VACUITY_OR_TRUST_GAP",
+          "Claude-Blind": "FAITHFUL_STATEMENT"
+        },
+        {
+          "id": "EffectiveVojta",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "EffectiveZilberPink",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "MultitapeWeakETH",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "RiemannZetaValues",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "STRENGTH_DROP"
+        },
+        {
+          "id": "SharpHigherABC",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        },
+        {
+          "id": "UnboundedVojta",
+          "Gemini-4-Neon": "FAITHFUL_STATEMENT",
+          "Claude-Blind": "VACUITY_OR_TRUST_GAP"
+        }
+      ]
+    },
+    "tiebreaker_3rd_family": {
+      "model": "gpt-6.2-astra",
+      "protocol": "informed_adjudication_non_blind",
+      "sha256": "e12880570f29f03dbaf2dcba5bd1fec78a54cdb7ae16bc10ee8eefc333e70650",
+      "cases_adjudicated": 3,
+      "votes": {
+        "2601.07116": "TRUE_MAJOR_ERRATUM",
+        "2602.09127": "TRUE_MAJOR_ERRATUM",
+        "2602.18297": "TRUE_MAJOR_ERRATUM"
+      },
+      "threats_to_validity_logged": 4
+    }
+  },
+  "figures": {
+    "fig1_deepmind_570_census.png": {
+      "bytes": 334294,
+      "sha256": "a29126d676f95e7276a749ce278a8811828c6fbe2bd6aaaae485e5809c6572dc"
+    },
+    "fig2_openai_456_trust_boundaries.png": {
+      "bytes": 462364,
+      "sha256": "dab99c494a2fd2729ec0611120e30ce40c2e237285650008040e5fb771c5a780"
+    },
+    "fig3_cross_family_audit_matrix.png": {
+      "bytes": 397990,
+      "sha256": "a6dc77b836591d691a7d8e1b1b0a0ce96a12aa3fbd13687559145dcdf2e9e0c0"
+    }
+  }
+}

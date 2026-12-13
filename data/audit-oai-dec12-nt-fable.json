@@ -1,0 +1,219 @@
+[
+  {
+    "name": "ExtendedRiemannHypothesis",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 3,
+    "enable_nanoda": false,
+    "nl_claim": "history.md:28 « For every number field, the nontrivial zeros of its Dedekind zeta function lie on the critical line. The case of the rational numbers gives the Riemann hypothesis. » ; overview.tex:144 « Every zero of a Dedekind zeta function in the strip 0<Re s<1 has real part 1/2. The same holds for Dirichlet L-functions and for finite-order Hecke L-functions over any number field. »",
+    "lean_signature_audit": "Trois théorèmes (cfgs/ExtendedRiemannHypothesis.json:4-8). (1) `riemannHypothesis : RiemannHypothesis` (challenges/ExtendedRiemannHypothesis.lean:58) : définition Mathlib, aucune définition locale. (2) `generalized_riemann_hypothesis` (l.81-84) : q non nul, χ primitif, zéro de `χ.LFunction` hors `trivialZeros` (l.73-76) donne Re s = 1/2 ; les zéros triviaux sont corrects pour un caractère primitif (q=1 : -2(n+1) ; impair : -2n-1 ; pair non trivial : -2n, 0 inclus). (3) `extended_riemann_hypothesis (K : Type*)` (l.110-111) : pour toute fonction Z holomorphe sur le complémentaire de {1} et égale à la série `NumberField.dedekindZeta K` sur Re s > 1 (`IsDedekindZeta`, l.98-99), tout zéro dans la bande ouverte est sur la droite 1/2 (l.104-105). Z est unique par prolongement analytique et existe mathématiquement, donc la quantification universelle n'est pas vacante. Univers polymorphe. Énoncés et définitions de la solution identiques au texte près (mains/OAI__NumberTheory__ExtendedRiemannHypothesis__FormalConjectures.lean:46-49, 179-182, 221-222, 227-228, 245-246).",
+    "findings": [
+      "Énoncé fidèle : RH au format Mathlib, GRH pour les caractères de Dirichlet primitifs, ERH pour toute extension finie de Q ; aucune hypothèse cachée, aucun affaiblissement par rapport à history.md:28 et overview.tex:144.",
+      "Choix de formalisation sain : la valeur parasite 0 de `dedekindZeta` hors de Re s > 1 est contournée en quantifiant sur les prolongements (challenges/ExtendedRiemannHypothesis.lean:95-99) ; la valeur de Z en 1 est libre mais s=1 est hors de la bande.",
+      "Le théorème `riemannHypothesis` vit dans le module importé Main et non dans `solution_module` (formalization.yaml:1509-1510 ; mains/OAI__NumberTheory__ExtendedRiemannHypothesis__Main.lean:24-25) : cohérent, pas un écart.",
+      "Fichier solution non `module` (import simple, mains/...FormalConjectures.lean:18-21) alors que le challenge l'est (challenges/ExtendedRiemannHypothesis.lean:18-20) : mélange de styles, sans effet sur l'énoncé.",
+      "Preuve opaque : tout repose sur `dedekindZeta_criticalLine := critical_line_of_comparison Primes.primeTarget hasDigitPrimes arithmeticBound gainLowerBound` (mains/...__Main.lean:16-21), modules non fournis localement.",
+      "Limite commune : audit d'énoncé seulement, hors ligne ; aucune compilation, aucun run Comparator, aucun journal de build ; `enable_nanoda: false` (cfgs/ExtendedRiemannHypothesis.json:15) donc pas de second noyau ; tree_blobs.json est tronqué avant lean/OAI/NumberTheory (dernière entrée tree_blobs.json:53775, lean/OAI/Analysis/MatrixSigning/...), l'existence des modules importés n'est pas vérifiable ici."
+    ],
+    "severity": "none",
+    "confidence": 0.85
+  },
+  {
+    "name": "HeckeArtin",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 10,
+    "enable_nanoda": false,
+    "nl_claim": "overview.tex:144 « The same holds for Dirichlet L-functions and for finite-order Hecke L-functions over any number field. » ; aucune phrase de history.md ni d'overview.tex ne revendique le cas Artin.",
+    "lean_signature_audit": "Deux théorèmes (cfgs/HeckeArtin.json:4-7). `exists_heckeLFunction` (challenges/HeckeArtin.lean:66-69) : pour tout corps de nombres K et tout caractère d'idèles continu, trivial sur K× et d'ordre fini (`HeckeCharacter`, l.37-41), il existe D fixé par la formule d'Euler pour tout choix d'uniformisante (`HasHeckeEulerFactors`, l.56-62 ; facteur 1 aux places ramifiées), et pour tout ensemble fini S de places omises une fonction L méromorphe en forme normale sur C, égale au produit eulérien sur Re s > 1 et non nulle là (`IsLFunction`, l.20-25), analytique dans la bande et sans zéro ni pôle hors de la droite 1/2 (`RegularOffCriticalLine`, l.28-29). `exists_artinLFunction` (l.102-108) : même schéma pour toute représentation complexe de dimension finie de Gal(F/K), facteurs det(1 - N(v)^(-s) Frob | invariants d'inertie) pour tout choix de place au-dessus et de Frobenius arithmétique (`HasArtinEulerFactors`, l.88-96). D et L sont uniques (formule exigée pour tous les choix ; forme normale méromorphe + égalité sur un ouvert), donc les deux existentiels ne laissent aucune liberté. Énoncés identiques dans la solution (mains/OAI__NumberTheory__ExtendedRiemannHypothesis__Main.lean:30-34, 38-45).",
+    "findings": [
+      "Énoncé fidèle au claim Hecke d'ordre fini : avec S vide, L est la fonction L primitive (partie finie) et la conclusion est GRH dans la bande ouverte ; le « pour tout S » n'affaiblit rien car les facteurs retirés ne s'annulent que sur Re s = 0.",
+      "Pas de vacuité : les champs `exists_uniformizer` (challenges/HeckeArtin.lean:57-58), `exists_prime` et `exists_frobenius` (l.90-91) sont des faits vrais placés dans la structure, ils rendent `formula` contraignante ; `FiniteDimensional` est exigé (l.105) donc `LinearMap.det` n'est pas une valeur parasite.",
+      "Portée à connaître : caractères d'ordre fini seulement (l.41), pas les Grössencharaktere généraux ; conforme au texte d'overview.tex:144.",
+      "Cas Artin : l'énoncé autorise des pôles sur la droite critique (docstring l.100-101, « zeros and poles ... lie on the critical line ») ; il ne prouve donc pas l'holomorphie d'Artin. Ce cas n'est revendiqué ni dans history.md ni dans overview.tex, c'est un résultat supplémentaire.",
+      "Surface de spécification la plus large du lot : 10 définitions locales (l.13, 20, 28, 34, 37, 44, 52, 56, 80, 88) absentes du fichier Main de la solution, donc définies dans des modules importés non fournis ; leur identité avec le challenge n'est vérifiable que par Comparator.",
+      "Types limités à l'univers 0 (`K F V : Type`, l.67, 103, 105) : restriction sans perte mathématique.",
+      "Preuve opaque : `heckeCriticalStrip_of_criticalLine dedekindZeta_criticalLine` et `artinCriticalStrip_of_criticalLine dedekindZeta_criticalLine` (mains/...__Main.lean:34, 45) ; dérivation classiquement plausible à partir de l'ERH de Dedekind mais suppose la théorie du corps de classes formalisée, non auditable ici.",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ; sémantique exacte des API Mathlib utilisées (`RestrictedProduct.mulSingle`, `IsArithFrobAt`, `MeromorphicNFOn`, toolchain lean4 v4.34.1) non vérifiable localement ; `enable_nanoda: false` (cfgs/HeckeArtin.json:14)."
+    ],
+    "severity": "low",
+    "confidence": 0.7
+  },
+  {
+    "name": "QuasiRiemannHypothesis",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "overview.tex:82 « Proves that every Dirichlet L-function, including ζ(s), is zero-free in Re s>7/8, resolving the quasi-Riemann hypothesis. » (famille 003) ; CONTENTS.md:75. Absent de la section du 12 décembre de history.md (history.md:5-30).",
+    "lean_signature_audit": "`theorem OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re {s : ℂ} (hs : (7 / 8 : ℝ) < s.re) : riemannZeta s ≠ 0` (challenges/QuasiRiemannHypothesis.lean:5-6), `riemannZeta` de Mathlib, aucune définition locale. Le point s=1 est couvert par la valeur conventionnelle non nulle de Mathlib, donc pas d'exception cachée. Énoncé identique dans la solution (mains/OAI__NumberTheory__DirichletL__Nonvanishing.lean:29-31).",
+    "findings": [
+      "Énoncé fidèle et minimal : demi-plan Re s > 7/8 sans zéro pour ζ, zéro définition locale.",
+      "Erreur de périmètre de la mission : cette cible n'est pas un résultat du 12 décembre. history.md:5-30 ne cite que les familles 382, 383 et 384 ; le résultat appartient à la famille 003 (overview.tex:82, manuscrit du 30 septembre 2026). Une modification éventuelle du fichier au commit 0a7d702 n'est pas vérifiable localement.",
+      "Couverture partielle du claim : cette config ne certifie que ζ (cfgs/QuasiRiemannHypothesis.json:5). Le cas « every Dirichlet L-function » est dans la même solution (mains/...Nonvanishing.lean:19-24) mais sous une autre config, cfgs/DirichletSevenEighths.json, hors des 12 cibles et non auditée ici.",
+      "Redondance logique : l'énoncé est un corollaire de `riemannHypothesis` de la cible ExtendedRiemannHypothesis ; les deux sont cohérents.",
+      "Preuve opaque : `SevenEighths.ProbeFinalAssemblyUnconditional.zeta_nonzero` (mains/...Nonvanishing.lean:31), module non fourni ; README.md signale que ce résultat fait exception à la procédure standard.",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; `enable_nanoda: false` (cfgs/QuasiRiemannHypothesis.json:13)."
+    ],
+    "severity": "low",
+    "confidence": 0.95
+  },
+  {
+    "name": "ClassicalABC",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 2,
+    "enable_nanoda": false,
+    "nl_claim": "history.md:22 « an explicit bound for integer triples in the abc conjecture » ; overview.tex:142 « Proves the abc conjecture over every number field ... For coprime positive integers with a+b=c ... » ; CONTENTS.md:9414.",
+    "lean_signature_audit": "Trois théorèmes (cfgs/ClassicalABC.json:4-8) repris de Formal Conjectures. `radical n := n.primeFactors.prod id` (challenges/ClassicalABC.lean:35) et `quality` = log c / log rad(abc) (l.40). `abc` (l.46-48) : pour tout ε > 0, ensemble fini des triplets d'entiers positifs, premiers entre eux deux à deux, a+b=c, rad(abc)^(1+ε) < c (puissance réelle). `abc.variants.lt_constant_mul` (l.55-57) : existence de K avec c < K·rad^(1+ε). `abc.variants.quality` (l.64-66) : finitude des triplets de qualité > 1+ε. Énoncés identiques dans la solution (mains/OAI__NumberTheory__ABC__Main.lean:46-48, 63-65, 93-95).",
+    "findings": [
+      "Énoncé fidèle à la conjecture abc classique sur les entiers, dans ses trois formes usuelles.",
+      "Subtilité sans effet : `({a, b, c} : Set ℕ).Pairwise Nat.Coprime` ne contraint pas a et b quand a=b, mais a+b=c force alors a=b=1 ; avec a+b=c la condition équivaut à pgcd(a,b)=1 (relevé aussi dans la solution, mains/...ABC__Main.lean:52-54).",
+      "Portée : entiers seulement. Le claim « over every number field » d'overview.tex:142 n'est pas porté par cette config mais par SharpHigherABC (cas n=2).",
+      "`radical` n'est pas défini dans le fichier Main de la solution mais dans `OAI.NumberTheory.ABC.Basic` (import public, mains/...ABC__Main.lean:20), non fourni ; `quality` est redéfini à l'identique (l.40).",
+      "Preuve opaque : `Rational.reduction finite_obstruction ε hε` (mains/...ABC__Main.lean:49) ; les deux autres théorèmes en sont déduits par une algèbre réelle lisible et correcte à la lecture (l.63-107).",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; `enable_nanoda: false` (cfgs/ClassicalABC.json:15)."
+    ],
+    "severity": "none",
+    "confidence": 0.9
+  },
+  {
+    "name": "EffectiveABC",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 12,
+    "enable_nanoda": false,
+    "nl_claim": "overview.tex:142 « For coprime positive integers with a+b=c, the least constant K_ε in c ≤ K_ε rad(abc)^(1+ε) is computable for rational ε>0. » ; history.md:22 « an explicit bound for integer triples in the abc conjecture » ; CONTENTS.md:9414.",
+    "lean_signature_audit": "Six théorèmes (cfgs/EffectiveABC.json:4-11). Constantes explicites : `eta δ = δ/(1+2δ)` (challenges/EffectiveABC.lean:19), `wittLength η = 2^⌈64000/η⌉` (l.22), `digitCount = 2^(wittLength^50)` (l.25), `heightThreshold = 2^(digitCount^3)` (l.28), `cutoff δ = 3^heightThreshold(eta δ)` (l.31). `log_radical_bound` (l.59-63) : pour 0 < η < 1/2 et log c ≥ heightThreshold η, (1-η)·log c < log rad(abc). `explicit_abc_bound` (l.67-69) : c ≤ cutoff δ · rad^(1+δ) pour tout δ > 0 réel. `strict_cutoff` (l.73-75), `optimal_multiplier` (l.79-81) : l'optimum est le plus petit multiplicateur valide (`IsLeast (multipliers δ)`, l.53-55) et il est atteint sous le seuil. `primrec_maximizers` (l.86-91) et `primrec_optimum` (l.96-103) : seuil, liste des triplets maximisants, puissance q-ième rationnelle et chiffres dyadiques de l'optimum donnés par des fonctions récursives primitives, uniformément en (p,q). Cohérence interne vérifiée à la main : 1/(1-eta δ) = 1 + δ/(1+δ) ≤ 1+δ, donc l.59-63 implique bien l.67-69 et l.73-75. Énoncés identiques dans la solution (mains/OAI__NumberTheory__ABC__Effective__Main.lean:24-28, 56-58, 62-64, 68-70, 75-80, 86-93).",
+    "findings": [
+      "Énoncé fidèle et plus fort que le claim : « computable » dans overview.tex:142 devient « récursif primitif uniforme en (p,q) » (challenges/EffectiveABC.lean:88, 98) ; l'uniformité empêche la trivialité classique d'un existentiel de calculabilité sur une constante isolée.",
+      "Pas de vacuité : `Admissible` (l.39-40) est la condition standard, `multipliers` (l.53-55) quantifie sur tous les triplets, `optimum` (l.50) est un sup dont la finitude et l'atteinte sont exigées (l.80-81).",
+      "Constante explicite mais hors de portée de tout test : pour η = 1/4 le seuil est une tour 2^(2^(3·2^12800000)) sur log c ; aucune table de triplets connue ne peut confirmer ni réfuter l'énoncé. C'est un constat, pas une faille.",
+      "Les 12 définitions locales ne sont pas dans le fichier Main de la solution : elles viennent de `OAI.NumberTheory.ABC.Effective.Statement` (import public, mains/...Effective__Main.lean:3), non fourni ; égalité avec le challenge vérifiable seulement par Comparator.",
+      "Écart de titre : le docstring de la solution cite « Effective abc and exceptional hypersurfaces for higher sums » (mains/...Effective__Main.lean:14-15) alors que le manuscrit publié s'intitule « The abc conjecture » (history.md:24).",
+      "Preuve opaque : `Rational.log_radical_bound_of_nonvanishing Line.nonvanishing one_target` (mains/...Effective__Main.lean:29).",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; `enable_nanoda: false` (cfgs/EffectiveABC.json:18)."
+    ],
+    "severity": "low",
+    "confidence": 0.8
+  },
+  {
+    "name": "SharpHigherABC",
+    "verdict": "VACUITY_OR_TRUST_GAP",
+    "custom_defs_count": 6,
+    "enable_nanoda": null,
+    "nl_claim": "overview.tex:142 « Proves the abc conjecture over every number field and an effective form of Vojta's truncated height conjecture. » ; history.md:22 ; CONTENTS.md:9414 « In particular, we prove the abc conjecture over every fixed number field. »",
+    "lean_signature_audit": "Un théorème, `sharp_higher_abc` (challenges/SharpHigherABC.lean:50-63 ; cfgs/SharpHigherABC.json:5) : pour n ≥ 2, ε > 0, b ≥ 1, il existe un polynôme homogène non nul P à coefficients rationnels en n variables (P = 1 si n = 2), tel que pour tout u > 0 il existe C uniforme sur tous les corps de nombres F, E avec `Algebra F E` et tout (a_0..a_n) de E non nuls, de somme nulle, hors de P = 0 et de corps des rapports de degré ≤ b sur F : hauteur ≤ (1+ε)·(radical + charge F E) + C·cost u F. Définitions : `tupleHeight` = `Height.logHeight`/[E:Q] (l.33-34), `radical` = somme sur les premiers de E où les valuations diffèrent, chacun compté une fois (l.39-42), `charge` = somme des (e-1)·log N sur E/F (l.21-25), `cost` = [F:Q]^u·(1 + log|disc F|/[F:Q]) (l.17-18), `ratioField` (l.45-47). Lecture mathématique : forme de Vojta du abc à n+1 termes avec hypersurface exceptionnelle ; pour n=2 et F=E c'est abc sur tout corps de nombres avec constante uniforme. Sur Q avec un triplet premier entre eux, hauteur = log c et radical = log rad(abc), donc l'énoncé redonne abc classique. Invariant par homothétie, `cost` ≥ 1, supports des sommes finies : aucune vacuité trouvée. Énoncé identique dans la solution (mains/OAI__NumberTheory__Vojta__Unbounded__SharpHigherAbc.lean:11-24).",
+    "findings": [
+      "Le contenu de l'énoncé est jugé fidèle au claim « abc over every number field » (cas n=2, P=1, challenges/SharpHigherABC.lean:55) et le dépasse (n quelconque, uniformité en F). Le verdict porte sur la chaîne de confiance, pas sur une faille de l'énoncé.",
+      "Écart 1 : le fichier challenge exécute du méta-code qui modifie l'environnement, `run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}` (challenges/SharpHigherABC.lean:27-28), pour vider le cache des lemmes auxiliaires afin que les noms générés coïncident avec ceux de la solution. Effet lu comme bénin (un cache, aucun axiome, aucune déclaration ajoutée), mais le challenge n'est plus purement déclaratif et il a été ajusté après coup sur la solution. Seule des 12 cibles dans ce cas ; motif présent dans de nombreux autres challenges du dépôt.",
+      "Écart 2 : la clé `enable_nanoda` est absente de la config (cfgs/SharpHigherABC.json:1-13), comme dans 10 configs sur 456 ; valeur par défaut ou échec de lecture par Comparator non vérifiable hors ligne (lean/ComparatorChallenges/README.md est listé dans tree_blobs.json:896 mais non copié).",
+      "Écart 3 : sémantique de `w.asIdeal.ramificationIdx (𝓞 F)` (l.24) et de `Height.logHeight` (l.34) non vérifiable localement pour le Mathlib épinglé (lean4 v4.34.1). Si l'indice valait 0 par convention quelque part, `finsum` rendrait 0 et l'énoncé deviendrait plus fort, pas plus faible : pas de faille exploitable identifiée.",
+      "« Effective » n'est pas porté par cette config : P et C sont de simples existentiels (l.52, 57) ; l'effectivité est annoncée ailleurs (cfgs/EffectiveVojta.json, hors des 12 cibles).",
+      "Les 6 définitions locales viennent, côté solution, de `OAI.NumberTheory.Vojta.Unbounded.HigherAbc.HeightInequality` (import public, mains/...SharpHigherAbc.lean:3), non fourni.",
+      "Preuve opaque : `HigherAbc.of_relativeJacobian relativeJacobianBound` (mains/...SharpHigherAbc.lean:25).",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; tree_blobs.json tronqué avant lean/OAI/NumberTheory (tree_blobs.json:53775)."
+    ],
+    "severity": "low",
+    "confidence": 0.6
+  },
+  {
+    "name": "Schanuel",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "history.md:16 « Schanuel's conjecture » ; overview.tex:140 « Proves Schanuel's conjecture over C » ; CONTENTS.md:9362 « If m complex numbers are linearly independent over the rationals, then among these numbers and their exponentials at least m are algebraically independent over Q. »",
+    "lean_signature_audit": "`theorem schanuel (n : ℕ) (z : Fin n → ℂ) (h : LinearIndependent ℚ z) : n ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (cexp ∘ z)))` (challenges/Schanuel.lean:40-41), repris de Formal Conjectures, uniquement des notions Mathlib (`LinearIndependent`, `Algebra.trdeg` à valeur cardinale, `IntermediateField.adjoin`, `Complex.exp`). Solution : même énoncé écrit avec la coercion explicite `(n : Cardinal)` et l'hypothèse nommée `hz` (mains/OAI__NumberTheory__Transcendence__Schanuel.lean:12-14).",
+    "findings": [
+      "Énoncé fidèle : c'est exactement la conjecture de Schanuel, zéro définition locale, aucune hypothèse ajoutée, n=0 inclus.",
+      "Différence purement textuelle entre challenge et solution (nom d'hypothèse `h` contre `hz`, coercion écrite, `adjoin` qualifié) ; les termes élaborés devraient coïncider, à confirmer par Comparator.",
+      "Cohérence du lot : AlgebraicIndependenceEPi, AlgebraicIndependenceExpPi et FourExponentials sont des corollaires classiques de cet énoncé, mais la solution les prouve par des modules séparés et non à partir de `schanuel`.",
+      "Preuve opaque : `Schanuel.Conjecture.holds n z hz` (mains/...Schanuel.lean:15), module `Schanuel.Proof` non fourni.",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; `enable_nanoda: false` (cfgs/Schanuel.json:13)."
+    ],
+    "severity": "none",
+    "confidence": 0.95
+  },
+  {
+    "name": "PadicSchanuel",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 3,
+    "enable_nanoda": null,
+    "nl_claim": "history.md:20 « The p-adic Schanuel conjecture » ; overview.tex:140 « and its p-adic analogue for every prime » ; CONTENTS.md:9398 « Let z_1..z_n lie in the open disk of convergence of the p-adic exponential in C_p. If the z_i are linearly independent over Q, at least n of the 2n numbers z_i, exp_p(z_i) are algebraically independent over Q. »",
+    "lean_signature_audit": "Deux théorèmes (cfgs/PadicSchanuel.json:10-13) sous `variable (p : ℕ) [Fact p.Prime] (n : ℕ) (z : Fin n → ℂ_[p])` (challenges/PadicSchanuel.lean:26). `trdeg_ge_rationalRank` (l.29-31) : si chaque ‖z i‖ < `expRadius p` = p^(-1/(p-1)) (l.10-11, rayon exact de l'exponentielle p-adique), alors le rang rationnel de z (`rationalRank`, dimension du Q-espace engendré, l.18-19) est ≤ trdeg de Q(z, exp z). `finrank_span_discrepancy` (l.35-36) : la dimension sur C_p de l'espace engendré par les `discrepancy (z i)` = d(exp z)/exp z − dz dans les différentielles de Kähler de C_p sur Q (l.22-24) vaut le rang rationnel. `exp` est `NormedSpace.exp` (l.15) ; l'hypothèse de rayon écarte sa valeur parasite hors du disque. Énoncés identiques dans la solution (mains/OAI__NumberTheory__Transcendence__PadicSchanuel__Theorem.lean:246-248, 252-253).",
+    "findings": [
+      "Énoncé fidèle : la forme « rang rationnel ≤ degré de transcendance » équivaut à la forme usuelle avec indépendance linéaire et couvre aussi les familles liées ; tous les premiers p, disque ouvert correct.",
+      "Second théorème non standard : l'égalité de rang des « discrepancies » (l.35-36) ne figure ni dans history.md ni dans overview.tex. L'inégalité ≤ est élémentaire, l'inégalité ≥ est un énoncé fort de type Ax–Schanuel ; plausible comme corollaire (vérifié à la main pour n=1 et esquissé pour n=2), non réfuté, mais à lire comme un ajout.",
+      "Clé `enable_nanoda` absente de la config (cfgs/PadicSchanuel.json:1-14), comme pour SharpHigherABC ; comportement de Comparator non vérifiable hors ligne.",
+      "`PadicComplex.expRadius` est déclaré dans l'espace de noms de Mathlib, hors de `OAI` (challenges/PadicSchanuel.lean:10) : sans effet sur le sens, mais définition locale à relire comme telle.",
+      "Les 3 définitions viennent, côté solution, de `PadicSchanuel.Statement` (import public, mains/...PadicSchanuel__Theorem.lean:4), non fourni ; les deux théorèmes sont des projections de `padicSchanuel : Conjecture` (l.235-239, 249, 254).",
+      "Preuve opaque et très assemblée : 23 lemmes privés `X.holds` enchaînés (mains/...PadicSchanuel__Theorem.lean:62-231) qui renvoient à 45 modules importés (l.6-50), aucun fourni ; absence de `sorry` ou d'axiome vérifiée seulement dans ce fichier.",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; signature à un argument de `NormedSpace.exp` supposée conforme au Mathlib épinglé."
+    ],
+    "severity": "low",
+    "confidence": 0.75
+  },
+  {
+    "name": "AlgebraicIndependenceEPi",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "overview.tex:140 « In particular, e and π are algebraically independent. » ; CONTENTS.md:9362 « e, π, log π, e^π, π^e are jointly algebraically independent ».",
+    "lean_signature_audit": "`theorem algebraicIndependent_e_pi : AlgebraicIndependent ℚ ![e, π]` (challenges/AlgebraicIndependenceEPi.lean:31-32) avec `open Real` et la notation locale `e` = `exp 1` (l.24-26), donc la famille réelle (Real.exp 1, Real.pi) sur Q. Solution : même énoncé écrit sans la notation (mains/OAI__NumberTheory__Transcendence__Exponential__EulerPi.lean:18-19).",
+    "findings": [
+      "Énoncé fidèle : indépendance algébrique de e et π sur Q, zéro définition locale (une notation locale seulement).",
+      "Plus faible que la phrase de CONTENTS.md:9362 (cinq nombres conjointement indépendants) mais exactement égal à celle d'overview.tex:140 ; pas d'affaiblissement du claim de référence.",
+      "Déduction lisible : descente de l'indépendance sur les nombres algébriques vers Q puis de C vers R (mains/...EulerPi.lean:20-24), à partir de `EAndPi.assembled` (l.21), module `Proofs.EulerPi` non fourni.",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; `enable_nanoda: false` (cfgs/AlgebraicIndependenceEPi.json:13)."
+    ],
+    "severity": "none",
+    "confidence": 0.95
+  },
+  {
+    "name": "AlgebraicIndependenceExpPi",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "Aucune phrase dédiée dans history.md ni overview.tex ; claim parent overview.tex:140 « Proves Schanuel's conjecture over C ... e and π are algebraically independent » ; CONTENTS.md:9362.",
+    "lean_signature_audit": "Deux théorèmes (cfgs/AlgebraicIndependenceExpPi.json:4-7), notation locale pour `algebraicClosure ℚ ℂ` (challenges/AlgebraicIndependenceExpPi.lean:10). `algebraicIndependent_exp_pi (β : ℂ) (hβ : β algébrique) (hne : β ≠ 0)` : exp β et π algébriquement indépendants sur les nombres algébriques (l.12-13). `algebraicIndependent_e_add_pi_e_mul_pi` : e+π et e·π algébriquement indépendants sur les nombres algébriques (l.16-17). Énoncés identiques dans la solution (mains/OAI__NumberTheory__Transcendence__Exponential__EulerPi.lean:14-15, 26-27).",
+    "findings": [
+      "Énoncés fidèles à leur intitulé et cohérents avec Schanuel : le premier suit de Schanuel appliqué à (β, iπ), le second de l'indépendance de e et π par les fonctions symétriques ; hypothèse β ≠ 0 nécessaire et suffisante.",
+      "Corollaires sans phrase propre dans les deux documents de référence : rien à comparer mot à mot, donc ni affaiblissement ni surdéclaration.",
+      "Détail de forme : `public section` sans `@[expose]` (challenges/AlgebraicIndependenceExpPi.lean:5), à la différence des autres challenges ; sans effet car le fichier ne contient aucune définition.",
+      "Preuve opaque : `ExpAndPi.assembled` et `SumAndProduct.assembled` (mains/...EulerPi.lean:16, 28).",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; `enable_nanoda: false` (cfgs/AlgebraicIndependenceExpPi.json:14)."
+    ],
+    "severity": "none",
+    "confidence": 0.9
+  },
+  {
+    "name": "FourExponentials",
+    "verdict": "FAITHFUL_STATEMENT",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "overview.tex:140 « The complex case also implies the four exponentials conjecture. » ; CONTENTS.md:9362 « We also prove the four exponentials conjecture and its strong form. »",
+    "lean_signature_audit": "Deux théorèmes (cfgs/FourExponentials.json:4-7) repris de Formal Conjectures. `four_exponentials_conjecture (x y : Fin 2 → ℂ)` : x et y chacun Q-linéairement indépendants impliquent qu'un des exp(x i · y j) est transcendant sur Q (challenges/FourExponentials.lean:39-41). `two_pow_three_pow_transcendental (t : ℝ) (h : Irrational t)` : 2^t ou 3^t transcendant, puissance réelle (l.48-49). Énoncés identiques dans la solution (mains/OAI__NumberTheory__Transcendence__Exponential__FourExponentials.lean:31-33, 37-38).",
+    "findings": [
+      "Énoncé fidèle : conjecture des quatre exponentielles dans sa forme standard, zéro définition locale.",
+      "Le corollaire 2^t, 3^t est déduit dans le fichier même par une preuve lisible et correcte à la lecture (mains/...FourExponentials.lean:39-69), à partir de l'indépendance linéaire de log 2 et log 3 (`linearIndependent_tatePeriod_primeLog`, l.45).",
+      "La « strong form » de CONTENTS.md:9362 n'est pas dans cette config : elle correspond à `four_exponentials_logarithm` (mains/...FourExponentials.lean:25-28) sous cfgs/ComplexFourExponentials.json, hors des 12 cibles.",
+      "Preuve opaque : `MixedTate.FourExponentials.assembled` (mains/...FourExponentials.lean:22), non dérivée du théorème `schanuel` alors qu'overview.tex:140 présente le résultat comme sa conséquence.",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; `enable_nanoda: false` (cfgs/FourExponentials.json:14)."
+    ],
+    "severity": "none",
+    "confidence": 0.95
+  },
+  {
+    "name": "RiemannZetaValues",
+    "verdict": "STRENGTH_DROP",
+    "custom_defs_count": 0,
+    "enable_nanoda": false,
+    "nl_claim": "history.md:18 « Algebraic independence of odd zeta values » ; overview.tex:140 « The numbers π, ζ(3), ζ(5), … are algebraically independent » ; CONTENTS.md:9380 « π, ζ(3), ζ(5), … are algebraically independent over the algebraic numbers ».",
+    "lean_signature_audit": "Cinq théorèmes (cfgs/RiemannZetaValues.json:4-10) repris de Formal Conjectures, uniquement `riemannZeta` de Mathlib. `irrational_seven`, `irrational_nine`, `irrational_eleven` : il existe un réel irrationnel x avec `riemannZeta k = x` pour k = 7, 9, 11 (challenges/RiemannZetaValues.lean:37, 43, 49). `irrational_odd (n) (hn : 0 < n)` : même chose pour 2n+1 (l.55-56). `transcendental_three : Transcendental ℚ (riemannZeta 3)` (l.64). Énoncés identiques dans la solution (mains/OAI__NumberTheory__Transcendence__MixedTate__RiemannZetaValues.lean:44-45, 66, 74, 82, 92).",
+    "findings": [
+      "Chaque énoncé Lean est correct et fidèle à son docstring, mais la config est strictement plus faible que le claim de référence : irrationalité de chaque ζ(2n+1) et transcendance du seul ζ(3), contre indépendance algébrique de π, ζ(3), ζ(5), … (history.md:18, overview.tex:140).",
+      "La transcendance de tous les ζ(2n+3) est prouvée dans la solution mais en `private` (mains/...RiemannZetaValues.lean:36-39), donc non certifiée par cette config ; seul ζ(3) est exposé (l.92-93).",
+      "Le claim fort n'est pas perdu dans le dépôt : il est sous une autre config, `Hoffman.algebraicIndependent_pi_oddZeta` (cfgs/HoffmanBasis.json:5), utilisée ici comme lemme (mains/...RiemannZetaValues.lean:38). HoffmanBasis est hors des 12 cibles et n'a pas été audité : un succès Comparator de RiemannZetaValues ne dit rien du claim d'indépendance algébrique.",
+      "Pas de vacuité : la forme « ∃ x irrationnel, ζ(k) = x » affirme bien que ζ(k) est réel et irrationnel ; `hn : 0 < n` exclut seulement ζ(1).",
+      "Preuve opaque en amont : `Hoffman.algebraicIndependent_pi_oddZeta` et `Hoffman.mzv_singleton` (l.38, 49), modules non fournis.",
+      "Limite commune : audit d'énoncé hors ligne, sans compilation ni run Comparator ; `enable_nanoda: false` (cfgs/RiemannZetaValues.json:17)."
+    ],
+    "severity": "low",
+    "confidence": 0.9
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "tiebreaker_votes": [
+    {
+      "arxiv_id": "2601.07116",
+      "vote": "TRUE_MAJOR_ERRATUM",
+      "severity": "Major for Proposition 1.3; the main cardinality results survive.",
+      "confidence": "High",
+      "decisive_reason": "Showing that the authors' map fails to preserve meets would refute only their construction. The pointed-left-act counterexample does more: it satisfies the separating-family hypothesis, yet no injective map preserves both binary meets and binary joins. Thus (b) does not imply (a) under the stated lattice interpretation. Replacing 'lattice embedding' with 'order embedding' changes what a later author is entitled to invoke.",
+      "recommended_paper_framing": "A standalone proposition overstates the structure guaranteed by a separating family. State the equivalence for order embeddings. For the interval claim, use M ↦ W ∨ φ(M), which sends the empty set to W. In the semiring and semigroup applications the order embedding supplies the needed cardinality lower bound; Theorems 1.1, 1.2 and 3.3 are not refuted."
+    },
+    {
+      "arxiv_id": "2602.09127",
+      "vote": "TRUE_MAJOR_ERRATUM",
+      "severity": "Major for the weak-screening model and its achievability result; the Gaussian log-base error is secondary.",
+      "confidence": "Very high",
+      "decisive_reason": "Fix 0 < p < 1 with p ≠ 1/2 and fix a standardized score law with finite third absolute moment. Bayes consistency requires E[η] = p exactly. With the stated intercept, E[η] − p = p(1−p)(1−2p)ε²/2 + O(ε³), which is nonzero for every sufficiently small positive ε. The threshold may depend on p and the score law. The achievability theorem therefore has no instances in this fixed-law limit; its inequality has not been shown false.",
+      "recommended_paper_framing": "In the rendered arXiv v2 paper, cite Assumption 8, Theorem 10 and Corollary 11, not 3, 2 and 2. Choose the unique intercept sε satisfying E[σ(sε + εG)] = p. Its O(ε²) shift leaves the first-order score gain and the square-root scaling intact. The general converse does not use Assumption 8. Separately, Proposition 12 needs √(2 ln(1/α)), not √(2 log₂(1/α))."
+    },
+    {
+      "arxiv_id": "2602.18297",
+      "vote": "TRUE_MAJOR_ERRATUM",
+      "severity": "Major for Appendix Corollary J.3(2); no downstream theorem or algorithm is invalidated by this defect.",
+      "confidence": "Very high",
+      "decisive_reason": "At K = 1 the numerator and denominator coincide, so the per-rollout reward is identically zero. In the full-support binary example with a fair trace bit and output matching it with probability 3/4, variance is positive at K = 2. As K grows, the denominator tends to 1/2 but the numerator remains random. The bounded log reward therefore has limiting variance 3(ln 3)²/16 > 0 in natural-log units. This refutes both monotone decrease and O(1/K) decay without assuming the variance increases at every K.",
+      "recommended_paper_framing": "Withdraw the per-rollout variance claim. A valid replacement concerns the variance of the group average conditional on a fixed prompt, under a uniform positive lower bound on the output probabilities. That is a different random variable, not a notation fix. Separately, retain the sufficient condition in Remark I.3 and delete its converse. Neither correction overturns the Section 2 results."
+    }
+  ],
+  "top_4_threats_to_validity": [
+    {
+      "id": "T1",
+      "threat": "A census of repository labels is being mistaken for a census of mathematical errors.",
+      "impact_on_claims": "The 11.8% is a flag rate in one pinned repository, not an arXiv error rate. The cross-domain pilot plus the complete flagged cs.LG stratum is not a probability sample of all flagged papers. Reviewing positives alone cannot reveal missed errors. The 27 selected OpenAI challenges answer a different question and cannot support a comparison of accuracy between labs.",
+      "exact_mitigation_text": "At commit 704d409, our rule flagged 570 of 4,829 repository papers. In the 35 flagged papers selected for deep review, the auditors classified zero paper-level refutations as false. We do not extrapolate that result to the other flags, estimate recall on unflagged papers, or attach a population confidence interval to this selected sample. At commit 0a7d702, structural coverage concerned 456 challenge configurations; statement-fidelity review concerned only the 27 selected challenges."
+    },
+    {
+      "id": "T2",
+      "threat": "A real defect somewhere in a paper can mask a wrong refutation of the actual target or revision.",
+      "impact_on_claims": "One correct subsidiary objection does not validate every allegation in the same dossier. A false proposition, an impossible hypothesis, a gap in one construction and a false main theorem are different findings. Reproducible code can also test the wrong quantifiers or a newer manuscript.",
+      "exact_mitigation_text": "Our paper-level verdict is not an allegation-level accuracy score. For each allegation, the relevant record is the exact arXiv revision and TeX label, the original hypotheses and quantifiers, the formal target, the witness, and the downstream consequence. An unrelated defect does not validate the flag. Version drift is not itself a false refutation or evidence of a correction. The reported 535 matches and 31 drift cases account for 566 of 570 flags; the other four require an explicit status before this is presented as a complete breakdown."
+    },
+    {
+      "id": "T3",
+      "threat": "Agreement between model reviewers is not independent ground truth, and this tie-break was not blind.",
+      "impact_on_claims": "The tie-breaker saw both votes, both rationales and conclusions labelled verified. Different model families can accept the same mistaken interpretation or supplied witness. Different reviewer models for the pilot and cs.LG also confound reviewer effects with subject mix.",
+      "exact_mitigation_text": "We describe this step as informed adjudication under our stated rubric, not a third blind replication or an independent human review. For the original passes, blinding applies only to material demonstrably withheld. Model identities, prompts, materials shown and pre-adjudication votes should be traceable to run records. We distinguish verbatim agreement from categorical agreement: if exactly three of 35 severity votes differed, 32 agreed on severity. The reported 31 verbatim matches leave one further case to explain, not necessarily a fourth severity dispute."
+    },
+    {
+      "id": "T4",
+      "threat": "Deterministic witnesses and static Lean scans are being credited with guarantees they do not supply.",
+      "impact_on_claims": "Rerunning rounded arithmetic reproduces a number, not a certified strict inequality. A token scan does not establish the transitive axioms of an elaborated theorem. Conversely, an optional checker being off, an empty definition-hole list, a catalogue omission or a placeholder outside the target's dependencies does not disprove a theorem.",
+      "exact_mitigation_text": "We distinguish exact counterexamples and certified bounds from numerical illustrations. Corpus 2 was not rebuilt or replayed locally with Lean and Comparator: local proof verification is NO_TOOLCHAIN. ‘Zero bad tokens’ and ‘zero non-standard axioms’ refer only to the specified static checks and scan scope, not a kernel result. We report challenge imports, definition holes, placeholders and YAML discrepancies separately. A placeholder is called dead, or a megatheorem relevant, only relative to a named target and its checked dependencies. Even a successful replay would establish the formal statement, not its fidelity to the manuscript."
+    }
+  ],
+  "_metadata": {
+    "model": "gpt-6.2-astra",
+    "platform": "Antinuous",
+    "thread_ref": "60d43bb3-8c4d-44bc-b346-c830974844da",
+    "run_ref": "199666bb-892f-4055-a229-466e96359718",
+    "role": "3rd-family blind tie-breaker and hostile methodology reviewer (outside Gemini and Anthropic)"
+  }
+}
