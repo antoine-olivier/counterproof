@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counterproof — Auditing the Verification Gap Across 8 Lean 4 AI Repos</title>
+  <meta name="description" content="Interactive explorer for Counterproof v1.0.0: 39/39 Lean 4.34.1 + Rust NanoDa replays passed, while specification defects surfaced across 8 public AI formalization repositories.">
+  <meta property="og:title" content="Counterproof — Auditing the Verification Gap Across 8 Lean 4 AI Repos">
+  <meta property="og:description" content="Proof kernels stayed sound across every built check. Specification bugs, weakened statements, and loose verifier settings broke trust upstream.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --surface-code: #0d1117;
+      --ink: #0b0e14;
+      --ink-2: #3b4252;
+      --ink-code: #e6edf3;
+      --muted-code: #8b949e;
+      --line: #d8dee9;
+      --line-strong: #0b0e14;
+      --accent: #0b57d0;
+      --accent-hover: #0842a0;
+      --pass-bg: #e7f6ec;
+      --pass-ink: #0d5c2b;
+      --gap-bg: #fdecec;
+      --gap-ink: #9b1c1c;
+      --warn-bg: #fef5e7;
+      --warn-ink: #7d4700;
+      --diff-del-bg: rgba(248, 81, 73, 0.18);
+      --diff-del-ink: #ff7b72;
+      --diff-add-bg: rgba(46, 160, 67, 0.20);
+      --diff-add-ink: #7ee787;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header bar */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: var(--radius);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--ink); }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero + above-the-fold thesis */
+    .hero {
+      padding: 24px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: end;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+    .lead {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 15.5px;
+      max-width: 68ch;
+    }
+    .lead strong { color: var(--ink); }
+
+    .repro-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .repro-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .repro-cmd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-code);
+      color: var(--ink-code);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: var(--radius);
+    }
+    .repro-cmd code { overflow-x: auto; white-space: nowrap; }
+    .btn-copy {
+      background: #21262d;
+      color: #f0f6fc;
+      border: 1px solid #30363d;
+      border-radius: var(--radius);
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 160ms ease;
+    }
+    .btn-copy:hover { opacity: 0.85; }
+    .repro-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+    }
+
+    /* Key measured strip (compact, zero vanity bloat) */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    .metric {
+      padding: 14px 16px 14px 0;
+      border-right: 1px solid var(--line);
+    }
+    .metric:not(:first-child) { padding-left: 16px; }
+    .metric:last-child { border-right: 0; padding-right: 0; }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .metric-desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    /* Main interactive workbench */
+    .section {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .hint {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .case-list {
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+    .case-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 11px 14px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: opacity 150ms ease;
+    }
+    .case-btn:last-child { border-bottom: 0; }
+    .case-btn:hover { background: #eef1f6; }
+    .case-btn[aria-selected="true"] {
+      background: var(--bg);
+      box-shadow: inset 3px 0 0 var(--ink);
+    }
+    .case-repo {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .case-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 2px 0;
+      color: var(--ink);
+    }
+    .case-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .inspector {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .insp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .insp-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    .insp-file {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .verdicts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-ink); border-color: #b7e4c7; }
+    .badge-gap  { background: var(--gap-bg);  color: var(--gap-ink);  border-color: #f5c2c7; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #f7d794; }
+
+    .toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .seg button {
+      border: 0;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .tier-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .code-panel {
+      background: var(--surface-code);
+      color: var(--ink-code);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .code-line { display: block; padding: 0 4px; white-space: pre; }
+    .code-del { background: var(--diff-del-bg); color: var(--diff-del-ink); }
+    .code-add { background: var(--diff-add-bg); color: var(--diff-add-ink); }
+    .code-com { color: var(--muted-code); }
+
+    .insp-explain {
+      margin: 0;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .insp-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .insp-foot code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface);
+      padding: 2px 6px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    /* 8-Repo Ledger */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    td.mono { font-family: var(--font-mono); font-size: 12.5px; }
+    .empty-state {
+      padding: 20px;
+      text-align: center;
+      color: var(--ink-2);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    /* Evidence tiers & limits */
+    .limits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .limit-col {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+    .limit-col h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .limit-col p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    footer {
+      padding: 20px 0 32px;
+      font-size: 13px;
+      color: var(--ink-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .strip { grid-template-columns: repeat(2, 1fr); }
+      .metric { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 0 !important; }
+      .workbench { grid-template-columns: 1fr; }
+      .case-list { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; overflow-x: auto; }
+      .case-btn { min-width: 210px; border-bottom: 0; border-right: 1px solid var(--line); }
+      .case-btn[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--ink); }
+      .limits-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <span class="brand-name">COUNTERPROOF</span>
+        <span class="brand-tag">v1.0.0 · commit f5f7536</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="https://github.com/antoine-olivier/counterproof" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://doi.org/10.5281/zenodo.25158694" target="_blank" rel="noopener">19-Page PDF (Zenodo)</a>
+        <a href="https://github.com/trishullab/PutnamBench/pull/379" target="_blank" rel="noopener">PutnamBench#379</a>
+        <a href="https://github.com/sunblaze-ucb/verina/pull/30" target="_blank" rel="noopener">verina#30</a>
+        <a href="https://github.com/UKGovernmentBEIS/inspect_evals/issues/3023" target="_blank" rel="noopener">UK AISI #3023</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Proof kernels stayed sound. Specifications broke upstream.</h1>
+          <p class="lead">
+            Independent audit of <strong>8 public Lean 4 AI repositories</strong> pinned on 2026-12-13.
+            All <strong>39 / 39</strong> locally built OpenAI proofs passed Lean 4.34.1 and Rust NanoDa up to 199,697 lines,
+            while weakened statements, trivial encoding slips, and missed errata surfaced across benchmarks.
+          </p>
+        </div>
+        <div class="repro-box">
+          <div class="repro-label">
+            <span>Offline 1-Command Replay</span>
+            <span>0 network calls</span>
+          </div>
+          <div class="repro-cmd">
+            <code id="repro-text">git clone https://github.com/antoine-olivier/counterproof && cd counterproof && python reproduce.py</code>
+            <button type="button" class="btn-copy" id="copy-btn" aria-label="Copy reproduction command">Copy</button>
+          </div>
+          <div class="repro-meta">168 / 168 deterministic witnesses PASS in 67.9 s (163 arXiv papers)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="Measured audit totals">
+      <div class="metric">
+        <div class="metric-val">39 / 39 PASS</div>
+        <div class="metric-desc">Live Lean 4.34.1 + Rust NanoDa 0.4.19 replays (0 kernel errors; 2 builds hit 600 s cap)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">38.07M LOC</div>
+        <div class="metric-desc">211,642 Lean files scanned in openai/math (0 sorry, admit, axiom, unsafe in OAI/)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">4 / 40 Missed</div>
+        <div class="metric-desc">Unflagged DeepMind Verified papers with missed errata + 2 README hallucinations</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">2 Fix PRs Open</div>
+        <div class="metric-desc">verina#30 (167/167 kernel checks) &amp; PutnamBench#379 (4/4 + 8/8 Mathlib)</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="wb-heading">
+      <div class="section-head">
+        <h2 id="wb-heading">Interactive Counterexample Workbench</h2>
+        <span class="hint">Select a pinned finding · Toggle Spec vs Fix · Keys ← / →</span>
+      </div>
+
+      <div class="workbench">
+        <div class="case-list" role="tablist" aria-label="Audited counterexamples" id="case-list"></div>
+        <div class="inspector" role="tabpanel" id="inspector" aria-live="polite">
+          <div class="insp-top">
+            <div>
+              <h3 class="insp-title" id="insp-title"></h3>
+              <div class="insp-file" id="insp-file"></div>
+            </div>
+            <div class="verdicts" id="insp-verdicts"></div>
+          </div>
+
+          <div class="toggle-bar">
+            <div class="seg" role="group" aria-label="Code view mode">
+              <button type="button" id="btn-diff" aria-pressed="true">Pinned Gap (Diff)</button>
+              <button type="button" id="btn-fix" aria-pressed="false">Fix / True Scope</button>
+            </div>
+            <span class="tier-note" id="insp-tier"></span>
+          </div>
+
+          <pre class="code-panel" id="insp-code"></pre>
+          <p class="insp-explain" id="insp-explain"></p>
+          <div class="insp-foot">
+            <span>Replay: <code id="insp-replay"></code></span>
+            <a id="insp-link" href="#" target="_blank" rel="noopener">Open pinned evidence →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ledger-heading">
+      <div class="section-head">
+        <h2 id="ledger-heading">Eight-Repository Audit Ledger (Pinned 2026-12-13)</h2>
+        <div class="filter-row" role="group" aria-label="Filter by evidence tier">
+          <button type="button" class="filter-btn" data-tier="all" aria-pressed="true">All 8 Repos</button>
+          <button type="button" class="filter-btn" data-tier="machine" aria-pressed="false">Machine-Checked (Lean / NanoDa)</button>
+          <button type="button" class="filter-btn" data-tier="witness" aria-pressed="false">Deterministic Witnesses</button>
+          <button type="button" class="filter-btn" data-tier="model" aria-pressed="false">Model-Adjudicated Scope</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Repository &amp; Pinned Commit</th>
+              <th>Scale Audited</th>
+              <th>Verified Finding</th>
+              <th>Evidence Tier</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="ledger-empty">
+        No rows match this filter. <button type="button" class="filter-btn" id="reset-filter">Reset filter</button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="limits-heading">
+      <div class="section-head">
+        <h2 id="limits-heading">Three Evidence Tiers &amp; Explicit Boundaries</h2>
+        <span class="hint">Zero cross-lab ranking · No human gold set claimed</span>
+      </div>
+      <div class="limits-grid">
+        <div class="limit-col">
+          <h3>Tier 1 — Machine-Checked</h3>
+          <p>Lean 4.34.1 builds, <code>#print axioms</code>, Rust <code>nanoda_bin 0.4.19</code> (39/39 built PASS; 70/70 negative control), and PR regression suites (<code>verina#30</code>, <code>PutnamBench#379</code>). Covers 39/456 selected OpenAI targets (417 un-replayed).</p>
+        </div>
+        <div class="limit-col">
+          <h3>Tier 2 — Deterministic Witnesses</h3>
+          <p>168 offline Python / SymPy / Z3 / NumPy witnesses across 163 arXiv papers replaying in 67.9 s, plus <code>counterproof_lint.py</code> scanning 38.07M LOC in 10.0 s.</p>
+        </div>
+        <div class="limit-col">
+          <h3>Tier 3 — Model-Adjudicated Scope</h3>
+          <p>Semantic fidelity labels across 456 OpenAI targets and 188 DeepMind papers come from blind cross-family agreement (κ = 0.697 to 0.935) + live GPT-6.2 Astra tiebreaking, not an independent human gold set.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Antoine Olivier · Independent Researcher · ORCID 0009-0009-9710-3682</span>
+    <span><a href="https://doi.org/10.5281/zenodo.25158694" target="_blank" rel="noopener">DOI 10.5281/zenodo.25158694</a> · CC-BY-4.0 / MIT</span>
+  </footer>
+
+  <script>
+    const CASES = [
+      {
+        id: "putnam-1965-b4",
+        repo: "PutnamBench",
+        title: "putnam_1965_b4",
+        sub: "p := 0, q := 0 discharges theorem",
+        file: "trishullab/PutnamBench · lean4/src/putnam_1965_b4.lean:18",
+        kernel: "Kernel: PASS",
+        gap: "Spec: Vacuous Implication",
+        tier: "Tier 1 · Machine-Checked (PR #379)",
+        diff: [
+          { t: "com", s: "-- Old spec uses implication (→) instead of conjunction (∧):" },
+          { t: "del", s: "-  ∀ x n, q (f n) x ≠ 0 → f (n + 1) x = p (f n) x / q (f n) x" },
+          { t: "com", s: "-- Setting p := 0, q := 0 makes q (f n) x ≠ 0 false:" },
+          { t: "del", s: "-  -- `absurd rfl hq` closes the entire goal trivially." },
+          { t: "add", s: "+  ∀ x n, q (f n) x ≠ 0 ∧ f (n + 1) x = p (f n) x / q (f n) x" }
+        ],
+        fix: [
+          { t: "com", s: "-- Fixed in trishullab/PutnamBench#379 (4/4 compiling + 8/8 Mathlib regressions):" },
+          { t: "add", s: "  ∀ x n, q (f n) x ≠ 0 ∧ f (n + 1) x = p (f n) x / q (f n) x" },
+          { t: "com", s: "-- Now p := 0, q := 0 is rejected by the first conjunct." }
+        ],
+        explain: "Because the recurrence guard used implication instead of conjunction, choosing the zero polynomials p := 0 and q := 0 made the premise false and closed the proof in one line while passing the Lean 4 kernel cleanly.",
+        replay: "python reproduce.py",
+        link: "https://github.com/trishullab/PutnamBench/pull/379"
+      },
+      {
+        id: "putnam-2012-a3",
+        repo: "PutnamBench",
+        title: "putnam_2012_a3",
+        sub: "Total leftLim makes limit trivial",
+        file: "trishullab/PutnamBench · lean4/src/putnam_2012_a3.lean:26",
+        kernel: "Kernel: PASS",
+        gap: "Spec: Total Function Trap",
+        tier: "Tier 1 · Machine-Checked (PR #379)",
+        diff: [
+          { t: "com", s: "-- Mathlib's Function.leftLim is total (returns a junk value if limit does not exist):" },
+          { t: "del", s: "-  ∃ y, Function.leftLim f 1 = y" },
+          { t: "com", s: "-- Witness `⟨_, rfl⟩` proves this for EVERY function f : ℝ → ℝ." },
+          { t: "add", s: "+  ∃ y, Filter.Tendsto f (nhdsWithin 1 (Set.Iio 1)) (nhds y)" }
+        ],
+        fix: [
+          { t: "com", s: "-- Fixed in PutnamBench#379 using explicit Filter.Tendsto:" },
+          { t: "add", s: "  ∃ y, Filter.Tendsto f (nhdsWithin 1 (Set.Iio 1)) (nhds y)" },
+          { t: "com", s: "-- Also patched adjacent defects in putnam_2012_b5.lean:12 & putnam_1967_a5.lean:10." }
+        ],
+        explain: "Total functions in Lean always return some value. Writing `∃ y, leftLim f 1 = y` reduces to reflexivity and drops the actual limit existence requirement.",
+        replay: "python reproduce.py",
+        link: "https://github.com/trishullab/PutnamBench/pull/379"
+      },
+      {
+        id: "deepmind-2607-11781",
+        repo: "DeepMind formal-papers",
+        title: "arXiv:2607.11781 (Verified)",
+        sub: "Silent repair hides Eq. 12 failure",
+        file: "google-deepmind/formal-papers-2026@704d409 · MaskedWMMSE.lean:218-246",
+        kernel: "Label: Verified",
+        gap: "Missed Erratum (HIGH · Astra)",
+        tier: "Tier 2 · Offline Witness + Lean Source",
+        diff: [
+          { t: "com", s: "-- WCL.tex:276-280 Eq. 12 masks AFTER full inversion: w_p = D_k C⁻¹ b_k" },
+          { t: "del", s: "-  C = [[3,1],[1,2]], b_0 = (1,0)  =>  w_p = (2/5, 0), J = -8/25" },
+          { t: "add", s: "+  Active-block KKT minimizer:      =>  w*  = (1/3, 0), J = -1/3" },
+          { t: "com", s: "-- Exact excess = 1/75 (20% active-coordinate error)." },
+          { t: "com", s: "-- MaskedWMMSE.lean proves optimality on `activeMaskedWMMSEUpdate`, not Eq. 12." }
+        ],
+        fix: [
+          { t: "com", s: "-- Honest status for arXiv:2607.11781:" },
+          { t: "add", s: "  Proposition 1 (disjoint visibility regions): SURVIVES" },
+          { t: "add", s: "  Equation 12 (post-inversion masking): FALSE for general coupled C" },
+          { t: "com", s: "-- Replays offline with exact rationals in < 1 second." }
+        ],
+        explain: "Flagged as Verified in formal-papers-2026, yet Lean proves optimality on a silently repaired active-block update while the paper's printed Equation 12 fails on a 2×2 rational counterexample (confirmed HIGH by live GPT-6.2 Astra).",
+        replay: "python code/verify_verified_false_negatives.py",
+        link: "https://github.com/antoine-olivier/counterproof/blob/v1.0.0/REPORT.md"
+      },
+      {
+        id: "deepmind-2608-01870",
+        repo: "DeepMind formal-papers",
+        title: "arXiv:2608.01870 (Verified)",
+        sub: "AI README hallucinates 5 constants",
+        file: "google-deepmind/formal-papers-2026@704d409 · EdgeExpansion.lean:60-62",
+        kernel: "Lean: Faithful",
+        gap: "README: 5 Wrong Constants",
+        tier: "Tier 2 · Offline Witness + Lean Source",
+        diff: [
+          { t: "com", s: "-- Lean code matches main.tex faithfully:" },
+          { t: "add", s: "+  |V| = 24,  |E| = 73,  beta = (1 + sqrt 6)^2 / 12" },
+          { t: "com", s: "-- AI-generated README printed 5 wrong constants, making its stated lemma false:" },
+          { t: "del", s: "-  At n = 1, README lemma evaluates to 7 <= 3.9663 (FALSE)" }
+        ],
+        fix: [
+          { t: "com", s: "-- Keep Lean files unchanged; regenerate README directly from Lean constants." },
+          { t: "add", s: "  Same pattern found on arXiv:2609.00532 (README dropped congruence, d=6 != 5)." }
+        ],
+        explain: "Even when the Lean formalization is 100% faithful to the paper, unverified AI-generated README summaries can corrupt constants and misstate the proved theorem.",
+        replay: "python code/verify_verified_false_negatives.py",
+        link: "https://github.com/antoine-olivier/counterproof/blob/v1.0.0/REPORT.md"
+      },
+      {
+        id: "openai-anderson",
+        repo: "OpenAI openai/math",
+        title: "PlanarAndersonSpectrum",
+        sub: "PurePoint unused; passes NanoDa",
+        file: "openai/math@0a7d702 · Spectrum.lean:36-45 (768 LOC)",
+        kernel: "Lean + NanoDa: PASS (89.4 s)",
+        gap: "Strength Drop (HIGH · Blind Opus)",
+        tier: "Tier 1 (Kernel) + Tier 3 (Blind Scope)",
+        diff: [
+          { t: "com", s: "-- Live dual-kernel check: 0 sorry, standard axioms [propext, Classical.choice, Quot.sound]" },
+          { t: "add", s: "+  Proves deterministic spectrum [-4 - h, 4 + h] (NanoDa 0.4.19 PASS)" },
+          { t: "del", s: "-  def PurePoint (Spectrum.lean:36-45) is UNUSED by any exported theorem" }
+        ],
+        fix: [
+          { t: "com", s: "-- 19 of 35 small-to-medium dual-kernel PASS proofs drop statement scope." },
+          { t: "add", s: "  454 / 456 configs also disable enable_nanoda by default (38/39 built passed it)." }
+        ],
+        explain: "Compiles cleanly under Lean 4.34.1 and Rust NanoDa 0.4.19 with zero custom axioms, yet the core localization predicate `PurePoint` is never invoked by any proved theorem.",
+        replay: "python code/counterproof_lint.py",
+        link: "https://github.com/antoine-olivier/counterproof/blob/v1.0.0/data/openai-math-real-nanoda-results.json"
+      },
+      {
+        id: "openai-partition",
+        repo: "OpenAI openai/math",
+        title: "PartitionConsistency",
+        sub: "Well-founded ZFSet proof bypass",
+        file: "openai/math@0a7d702 · Main.lean:154-184 vs metatheory.tex:362-394",
+        kernel: "Kernel: PASS",
+        gap: "Metatheoretic Proof Bypass (Astra)",
+        tier: "Tier 3 · Live GPT-6.2 Astra Adjudication",
+        diff: [
+          { t: "com", s: "-- metatheory.tex:362-394 claims finite-proof translation in ZF without well-foundedness:" },
+          { t: "del", s: "-  Main.lean:154-184: intro _; exact ConcreteSystem.consistent_target" },
+          { t: "com", s: "-- Closes target via Lean's well-founded ZFSet names instead of syntactic translation." }
+        ],
+        fix: [
+          { t: "com", s: "-- Astra ruling: FAITHFUL_STATEMENT_WITH_METATHEORETIC_PROOF_BYPASS (HIGH)." },
+          { t: "add", s: "  Substantive proof-scope gap, not a kernel defect or false implication." }
+        ],
+        explain: "Adjudicated live on pinned GitHub files by GPT-6.2 Astra: the Lean statement is faithful, but the proof bypasses the paper's advertised finitary translation by appealing to well-founded ZFSet.",
+        replay: "data/adjudication-astra-monument.json",
+        link: "https://github.com/antoine-olivier/counterproof/blob/v1.0.0/REPORT.md"
+      },
+      {
+        id: "verina-30",
+        repo: "UC Berkeley VERINA",
+        title: "verina#29 / PR #30",
+        sub: "5 weak postconditions + 1 precondition",
+        file: "sunblaze-ucb/verina@66b3ce5 · 189 tasks audited",
+        kernel: "0 Unsatisfiable",
+        gap: "6 Spec Defects (PR #30 Open)",
+        tier: "Tier 1 · Machine-Checked (167/167 Checks)",
+        diff: [
+          { t: "com", s: "-- All 189 tasks are satisfiable after April's patch, yet 6 specs still leak:" },
+          { t: "del", s: "-  5 postconditions accept wrong outputs (e.g. inverted intervals)" },
+          { t: "del", s: "-  1 precondition rejects empty arrays required by description.txt:2" },
+          { t: "add", s: "+  PR sunblaze-ucb/verina#30 fixes 13 files with 167/167 pure-kernel Lean checks" }
+        ],
+        fix: [
+          { t: "com", s: "-- Mergeable PR open upstream:" },
+          { t: "add", s: "  https://github.com/sunblaze-ucb/verina/pull/30 (CLEAN, MERGEABLE)" }
+        ],
+        explain: "Rather than stopping at critique, Counterproof ships a clean upstream PR fixing all 6 specification bugs with 167/167 pure-kernel Lean 4.34.1 regression checks.",
+        replay: "python reproduce.py",
+        link: "https://github.com/sunblaze-ucb/verina/pull/30"
+      }
+    ];
+
+    const LEDGER = [
+      {
+        repo: "openai/math",
+        commit: "0a7d702 (12 Dec 2026)",
+        scale: "211,642 files · 38.07M LOC · 456 configs",
+        finding: "0 sorry/axiom in OAI/; 39/39 built PASS Lean+NanoDa (up to 199,697 LOC); 454/456 disable NanoDa; 94 strength drops + 4 vacuity + 1 metatheoretic bypass.",
+        tier: "machine",
+        tierLabel: "Tier 1 + Tier 3"
+      },
+      {
+        repo: "google-deepmind/formal-papers-2026",
+        commit: "704d409 (11 Dec 2026)",
+        scale: "4,829 papers · 148 in 6 full fields + 40 Verified",
+        finding: "0/138 false refutations; 10/148 (6.76%) lexical scraper FPs; 71/138 major errata; 4/40 missed errata in Verified + 2 README hallucinations.",
+        tier: "witness",
+        tierLabel: "Tier 2 + Tier 3"
+      },
+      {
+        repo: "sunblaze-ucb/verina",
+        commit: "66b3ce5",
+        scale: "189 Lean 4 tasks",
+        finding: "0 unsatisfiable tasks; 5 weak postconditions + 1 over-strict precondition filed as #29 and fixed in PR #30 (167/167 pure-kernel checks).",
+        tier: "machine",
+        tierLabel: "Tier 1 · PR #30"
+      },
+      {
+        repo: "trishullab/PutnamBench",
+        commit: "pinned 2026-12-13",
+        scale: "672 Lean 4 files",
+        finding: "4 newly filed specification defects (#378: putnam_1965_b4, 2012_a3, 2012_b5, 1967_a5) fixed in PR #379 (4/4 + 8/8 Mathlib regressions).",
+        tier: "machine",
+        tierLabel: "Tier 1 · PR #379"
+      },
+      {
+        repo: "UC Berkeley vero",
+        commit: "pinned 2026-12-13",
+        scale: "43 benchmarks",
+        finding: "Static scan logged 84 axioms, 21 opaques, and 215 unused-implementation specs.",
+        tier: "witness",
+        tierLabel: "Tier 2 · Linter"
+      },
+      {
+        repo: "AxiomMath/IMO2026",
+        commit: "pinned 2026-12-13",
+        scale: "IMO 2026 verifier",
+        finding: "Filed as #3: Q3 uses a disclosed greedy shortcut and verify.py defaults to cached remote checks.",
+        tier: "witness",
+        tierLabel: "Tier 2 · Issue #3"
+      },
+      {
+        repo: "NanoDa 0.4.19 Control",
+        commit: "nanoda_bin 0.4.19",
+        scale: "70 kernel mutants",
+        finding: "55/55 hostile or smuggled-axiom mutants rejected cleanly; 15/15 alpha-renames accepted.",
+        tier: "machine",
+        tierLabel: "Tier 1 · Control"
+      },
+      {
+        repo: "Inspect AI Eval Suite",
+        commit: "formal_spec_integrity",
+        scale: "52 samples · 2 local baselines",
+        finding: "Submitted to UK AISI Register (#3023). gemma4:E4B 67.3%, qwen3.5:9B 51.9% full accuracy (44.4%–53.8% literal false alarms).",
+        tier: "model",
+        tierLabel: "Tier 3 · Eval"
+      }
+    ];
+
+    let activeIdx = 0;
+    let viewMode = "diff";
+
+    const listEl = document.getElementById("case-list");
+    const titleEl = document.getElementById("insp-title");
+    const fileEl = document.getElementById("insp-file");
+    const verdictsEl = document.getElementById("insp-verdicts");
+    const tierEl = document.getElementById("insp-tier");
+    const codeEl = document.getElementById("insp-code");
+    const explainEl = document.getElementById("insp-explain");
+    const replayEl = document.getElementById("insp-replay");
+    const linkEl = document.getElementById("insp-link");
+    const btnDiff = document.getElementById("btn-diff");
+    const btnFix = document.getElementById("btn-fix");
+
+    function renderCaseList() {
+      listEl.innerHTML = "";
+      CASES.forEach((c, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "case-btn";
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", idx === activeIdx ? "true" : "false");
+        b.innerHTML = `
+          <div class="case-repo">${c.repo}</div>
+          <div class="case-title">${c.title}</div>
+          <div class="case-sub">${c.sub}</div>
+        `;
+        b.addEventListener("click", () => {
+          activeIdx = idx;
+          renderCaseList();
+          renderInspector();
+        });
+        listEl.appendChild(b);
+      });
+    }
+
+    function renderInspector() {
+      const c = CASES[activeIdx];
+      titleEl.textContent = c.title;
+      fileEl.textContent = c.file;
+      verdictsEl.innerHTML = `
+        <span class="badge badge-pass">${c.kernel}</span>
+        <span class="badge badge-gap">${c.gap}</span>
+      `;
+      tierEl.textContent = c.tier;
+      const lines = viewMode === "diff" ? c.diff : c.fix;
+      codeEl.innerHTML = lines.map(l => {
+        const cls = l.t === "del" ? "code-line code-del" : l.t === "add" ? "code-line code-add" : "code-line code-com";
+        const safe = l.s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `<span class="${cls}">${safe}</span>`;
+      }).join("");
+      explainEl.textContent = c.explain;
+      replayEl.textContent = c.replay;
+      linkEl.href = c.link;
+    }
+
+    btnDiff.addEventListener("click", () => {
+      viewMode = "diff";
+      btnDiff.setAttribute("aria-pressed", "true");
+      btnFix.setAttribute("aria-pressed", "false");
+      renderInspector();
+    });
+    btnFix.addEventListener("click", () => {
+      viewMode = "fix";
+      btnFix.setAttribute("aria-pressed", "true");
+      btnDiff.setAttribute("aria-pressed", "false");
+      renderInspector();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowRight") {
+        activeIdx = (activeIdx + 1) % CASES.length;
+        renderCaseList();
+        renderInspector();
+      } else if (e.key === "ArrowLeft") {
+        activeIdx = (activeIdx - 1 + CASES.length) % CASES.length;
+        renderCaseList();
+        renderInspector();
+      }
+    });
+
+    // Ledger filter
+    const ledgerBody = document.getElementById("ledger-body");
+    const ledgerEmpty = document.getElementById("ledger-empty");
+    const filterBtns = document.querySelectorAll(".filter-btn[data-tier]");
+
+    function renderLedger(tier) {
+      const rows = tier === "all" ? LEDGER : LEDGER.filter(r => r.tier === tier);
+      ledgerBody.innerHTML = "";
+      if (rows.length === 0) {
+        ledgerEmpty.style.display = "block";
+        return;
+      }
+      ledgerEmpty.style.display = "none";
+      rows.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${r.repo}</strong><br><span class="hint">${r.commit}</span></td>
+          <td class="mono">${r.scale}</td>
+          <td>${r.finding}</td>
+          <td class="mono">${r.tierLabel}</td>
+        `;
+        ledgerBody.appendChild(tr);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        renderLedger(btn.dataset.tier);
+      });
+    });
+
+    document.getElementById("reset-filter").addEventListener("click", () => {
+      filterBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.tier === "all" ? "true" : "false"));
+      renderLedger("all");
+    });
+
+    // Copy command
+    const copyBtn = document.getElementById("copy-btn");
+    copyBtn.addEventListener("click", async () => {
+      const txt = document.getElementById("repro-text").textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      } catch {
+        copyBtn.textContent = "Select & Copy";
+      }
+    });
+
+    renderCaseList();
+    renderInspector();
+    renderLedger("all");
+  </script>
+</body>
+</html>
