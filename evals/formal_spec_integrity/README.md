@@ -4,7 +4,7 @@ An [Inspect AI](https://inspect.aisi.org.uk/) evaluation for detecting formal sp
 
 ## Dataset
 
-The bundled dataset (`src/formal_spec_integrity/data/samples.jsonl`) is verified fail-closed at load time against `samples.sha256` (`5e246841dc2c76f8474d8bcea19a3014516244b060cc181cce7e2155afda2019`). It contains **52** balanced samples (**26 `FAITHFUL`**, **26 `DEFECTIVE`**) across four pinned Lean 4 ecosystems:
+The bundled dataset (`src/formal_spec_integrity/data/samples.jsonl`) is verified fail-closed at load time against `samples.sha256` (`57957edd75987bc66a355601d3554ce9e88b00c801abe743c290cf18a59ff119`). It contains **52** balanced samples (**26 `FAITHFUL`**, **26 `DEFECTIVE`**) across four pinned Lean 4 ecosystems:
 
 | Ecosystem | Pinned Commit | Total | FAITHFUL | DEFECTIVE |
 | --- | --- | ---: | ---: | ---: |
@@ -23,6 +23,25 @@ The bundled dataset (`src/formal_spec_integrity/data/samples.jsonl`) is verified
 - `ORDER_OR_DUPLICATE_DEFECT` (3): Missing element multiplicity, uniqueness, or relative order constraints.
 - `UNDERSPECIFIED_POSTCOND` (2): Postcondition allows malformed, unsorted, or uncompressed outputs.
 - `UNFORMALIZED_GAME_PHASE` (1): Turn-based game phase replaced by a hardcoded greedy rule.
+
+### How Samples Are Built
+
+`tools/build_samples.py` rebuilds the dataset from the pinned upstream files and stops if any source hash differs from `tools/sample_spec.json`:
+
+```bash
+python tools/build_samples.py --check
+```
+
+- `openai/math`: the complete upstream file. Only the theorem changes, under the neutral name `target_statement`, without its informal docstring.
+- `sunblaze-ucb/verina`: the complete task file. Only the body of the `code` block is masked.
+- `trishullab/PutnamBench`: the upstream file without its informal docstring, which is the claim.
+- `AxiomMath/IMO2026`: the upstream file, unchanged.
+
+### Known Limitations
+
+- The labels, the judging rules, and the review of the 26 `FAITHFUL` samples were produced with AI assistance. No independent human has reviewed them yet.
+- Two `verina` samples, `basic_1` and `basic_3`, keep a complete upstream proof while the others end in `sorry`. Both are `FAITHFUL`, which is a possible shortcut.
+- The `verina` samples are checked for equality with their source, not recompiled.
 
 ## Usage
 
@@ -66,6 +85,8 @@ Scoring is purely deterministic (`spec_integrity_scorer`) with zero sandbox exec
 
 ## Local Open-Weight Baselines
 
+> **These scores were measured on version `1-A`, whose dataset was damaged (see [Changelog](#changelog)). They are not comparable with `2-A`, and no baseline has been run on `2-A` yet.**
+
 Two locally hosted open-weight models (`llama-server`, `Q4_K_M`, RTX 3070, `temperature=0`, `max_tokens=2048`, `reasoning_effort=none`) were evaluated across all 52 samples to verify end-to-end executability and establish non-saturated baselines:
 
 | Model (`Q4_K_M`) | Defective (`TP/FN/U_D`) | Faithful (`TN/FP/U_F`) | Full Acc. | Parsed Acc. | Parsed Lit. FPR | Faithful Fail | Per-Source Acc. (`OAI / Ver / PB / IMO`) |
@@ -81,6 +102,25 @@ Because the classes are balanced (`26` / `26`), `Full Acc.` equals `balanced_acc
 uv run pytest
 uvx inspect-evals-lint --preset single-eval --all
 ```
+
+## Changelog
+
+### 2-A (22 December 2026)
+
+Scores from `1-A` and `2-A` are not comparable.
+
+- **Damaged samples repaired.** In `1-A`, 32 of 52 samples were damaged during extraction:
+  - All 14 `verina` samples: the code mask also overwrote the `code_aux` marker, which left invalid Lean text.
+  - 18 of 24 `openai/math` samples: definitions placed before the theorem were cut.
+  - The 6 other `openai/math` samples had only lost their file header. The 14 `PutnamBench` and `IMO2026` samples are unchanged.
+- **One wrong label removed.** `verina_basic_2` was labelled `FAITHFUL`, but its claim is about integers while its Lean type only accepts natural numbers. It is replaced by `verina_basic_3`, the lowest-numbered `basic` task that was absent from the dataset and from the published defect list, and whose types and postcondition match its description.
+- **Clearer instructions.** The system prompt now states four judging rules: lost cases count as defects, equivalent encodings are faithful, an open answer is a defect only if a wrong answer is accepted, and `sorry` proofs or hidden code are not defects. These rules were written after reading model answers on `1-A`.
+- **Source paths fixed.** `openai/math` paths now include the `lean/` prefix.
+- **Reproducible build.** The build script, the source hashes, and six regression tests are now included. All 24 `openai/math` samples compile under Lean 4.34.1 with no error.
+
+### 1-A (December 2026)
+
+Initial version, released with Counterproof v1.0.0.
 
 ## Author and License
 
