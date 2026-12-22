@@ -41,7 +41,7 @@ python tools/build_samples.py --check
 
 - The labels, the judging rules, and the review of the 26 `FAITHFUL` samples were produced with AI assistance. No independent human has reviewed them yet.
 - The judging rules were written after reading answers from Claude Opus 5.6 and Claude Sonnet 5.6 on `1-A`. Scores of these two models on `2-A` are not blind.
-- Because `openai/math` samples keep their full context, 7 of the 16 mutants leave definitions unused that the original theorem uses. A model may read this as a hint.
+- Because `openai/math` samples keep their full context, 7 of the 16 mutants leave definitions unused that the original theorem uses, and 2 more (`m09`, `m13`) leave a `universe` declaration unused. A model may read this as a hint.
 - The `verina` samples are checked for equality with their source, not recompiled.
 
 ## Usage
