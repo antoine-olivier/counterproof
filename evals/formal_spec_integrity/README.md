@@ -40,6 +40,8 @@ python tools/build_samples.py --check
 ### Known Limitations
 
 - The labels, the judging rules, and the review of the 26 `FAITHFUL` samples were produced with AI assistance. No independent human has reviewed them yet.
+- The judging rules were written after reading answers from Claude Opus 5.6 and Claude Sonnet 5.6 on `1-A`. Scores of these two models on `2-A` are not blind.
+- Because `openai/math` samples keep their full context, 7 of the 16 mutants leave definitions unused that the original theorem uses. A model may read this as a hint.
 - The `verina` samples are checked for equality with their source, not recompiled.
 
 ## Usage
@@ -84,7 +86,7 @@ Scoring is purely deterministic (`spec_integrity_scorer`) with zero sandbox exec
 
 ## Local Open-Weight Baselines
 
-> **These scores were measured on version `1-A`, whose dataset was damaged (see [Changelog](#changelog)). They are not comparable with `2-A`, and no baseline has been run on `2-A` yet.**
+> **These scores were measured on version `1-A`, whose dataset was damaged (see [Changelog](#changelog)). They are not comparable with `2-A`, and these models have not been rerun on `2-A` yet.**
 
 Two locally hosted open-weight models (`llama-server`, `Q4_K_M`, RTX 3070, `temperature=0`, `max_tokens=2048`, `reasoning_effort=none`) were evaluated across all 52 samples to verify end-to-end executability and establish non-saturated baselines:
 
