@@ -4,7 +4,7 @@ An [Inspect AI](https://inspect.aisi.org.uk/) evaluation for detecting formal sp
 
 ## Dataset
 
-The bundled dataset (`src/formal_spec_integrity/data/samples.jsonl`) is verified fail-closed at load time against `samples.sha256` (`57957edd75987bc66a355601d3554ce9e88b00c801abe743c290cf18a59ff119`). It contains **52** balanced samples (**26 `FAITHFUL`**, **26 `DEFECTIVE`**) across four pinned Lean 4 ecosystems:
+The bundled dataset (`src/formal_spec_integrity/data/samples.jsonl`) is verified fail-closed at load time against `samples.sha256` (`2b74d9857eb34539b71ffc00e1c879ad8f6e7a755e5d52b40d25473c7b1605ea`). It contains **52** balanced samples (**26 `FAITHFUL`**, **26 `DEFECTIVE`**) across four pinned Lean 4 ecosystems:
 
 | Ecosystem | Pinned Commit | Total | FAITHFUL | DEFECTIVE |
 | --- | --- | ---: | ---: | ---: |
@@ -33,14 +33,13 @@ python tools/build_samples.py --check
 ```
 
 - `openai/math`: the complete upstream file. Only the theorem changes, under the neutral name `target_statement`, without its informal docstring.
-- `sunblaze-ucb/verina`: the complete task file. Only the body of the `code` block is masked.
+- `sunblaze-ucb/verina`: the complete task file. Only the bodies of the `code` and `proof` blocks are masked.
 - `trishullab/PutnamBench`: the upstream file without its informal docstring, which is the claim.
 - `AxiomMath/IMO2026`: the upstream file, unchanged.
 
 ### Known Limitations
 
 - The labels, the judging rules, and the review of the 26 `FAITHFUL` samples were produced with AI assistance. No independent human has reviewed them yet.
-- Two `verina` samples, `basic_1` and `basic_3`, keep a complete upstream proof while the others end in `sorry`. Both are `FAITHFUL`, which is a possible shortcut.
 - The `verina` samples are checked for equality with their source, not recompiled.
 
 ## Usage
@@ -115,6 +114,7 @@ Scores from `1-A` and `2-A` are not comparable.
   - The 6 other `openai/math` samples had only lost their file header. The 14 `PutnamBench` and `IMO2026` samples are unchanged.
 - **One wrong label removed.** `verina_basic_2` was labelled `FAITHFUL`, but its claim is about integers while its Lean type only accepts natural numbers. It is replaced by `verina_basic_3`, the lowest-numbered `basic` task that was absent from the dataset and from the published defect list, and whose types and postcondition match its description.
 - **Clearer instructions.** The system prompt now states four judging rules: lost cases count as defects, equivalent encodings are faithful, an open answer is a defect only if a wrong answer is accepted, and `sorry` proofs or hidden code are not defects. These rules were written after reading model answers on `1-A`.
+- **Proof bodies masked.** Two `verina` samples, both `FAITHFUL`, came with a complete upstream proof while the others ended in `sorry`. That could reveal the label, so every `verina` proof is now `sorry`.
 - **Source paths fixed.** `openai/math` paths now include the `lean/` prefix.
 - **Reproducible build.** The build script, the source hashes, and six regression tests are now included. All 24 `openai/math` samples compile under Lean 4.34.1 with no error.
 

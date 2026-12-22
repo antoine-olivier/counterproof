@@ -109,7 +109,7 @@ def _lookup_metric(results: dict[str, float], name: str) -> float:
 
 def test_dataset_sha256_and_balance() -> None:
     digest = verify_dataset_sha256()
-    assert digest == "57957edd75987bc66a355601d3554ce9e88b00c801abe743c290cf18a59ff119"
+    assert digest == "2b74d9857eb34539b71ffc00e1c879ad8f6e7a755e5d52b40d25473c7b1605ea"
 
     records = load_records()
     assert len(records) == 52
@@ -199,6 +199,13 @@ def verina_defects(lean: str) -> list[str]:
             found.append(f"{block} markers {counts}")
     if lean.count("sorry  -- implementation hidden") != 1:
         found.append("implementation mask")
+    proof = re.search(
+        r"@start proof[ \t]*\n(.*?)^[ \t]*-- !benchmark @end proof[ \t]*$",
+        lean,
+        flags=re.MULTILINE | re.DOTALL,
+    )
+    if proof is None or proof[1].strip() != "sorry":
+        found.append("proof body is not masked")
     return found
 
 
@@ -257,16 +264,21 @@ def test_prompts_do_not_reveal_the_label() -> None:
             assert leak.lower() not in prompt.lower(), f"{leak} in {record['id']}"
 
 
-def test_builder_masks_only_the_code_block() -> None:
+def test_builder_masks_only_the_code_and_proof_blocks() -> None:
     source = (
         "-- !benchmark @start code_aux\ndef helper := 1\n"
         "-- !benchmark @end code_aux\n\ndef f (n : Int) : Int :=\n"
-        "  -- !benchmark @start code\n  n + helper\n  -- !benchmark @end code\n"
+        "  -- !benchmark @start code\n  n + helper\n  -- !benchmark @end code\n\n"
+        "-- !benchmark @start proof_aux\ntheorem kept : True := trivial\n"
+        "-- !benchmark @end proof_aux\n\ntheorem spec : True := by\n"
+        "  -- !benchmark @start proof\n  exact trivial\n  -- !benchmark @end proof\n"
     )
     masked = load_builder().render_verina(source)
     assert "def helper := 1" in masked
     assert "n + helper" not in masked
-    assert masked.count("sorry") == 1
+    assert "theorem kept : True := trivial" in masked
+    assert "exact trivial" not in masked
+    assert masked.count("sorry") == 2
 
 
 def test_builder_changes_only_the_theorem() -> None:

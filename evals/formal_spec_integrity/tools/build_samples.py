@@ -27,10 +27,15 @@ DATA_DIR = TOOLS_DIR.parent / "src" / "formal_spec_integrity" / "data"
 SPEC_PATH = TOOLS_DIR / "sample_spec.json"
 
 MASKED_BODY = "  sorry  -- implementation hidden\n"
+MASKED_PROOF = "  sorry\n"
 # The marker must be the exact line `@start code`: a bare prefix match also hits
 # `@start code_aux`, which corrupted all 14 verina samples of eval version 1-A.
 CODE_BLOCK = re.compile(
     r"(^[ \t]*-- !benchmark @start code[ \t]*\n)(.*?)(^[ \t]*-- !benchmark @end code[ \t]*$)",
+    flags=re.MULTILINE | re.DOTALL,
+)
+PROOF_BLOCK = re.compile(
+    r"(^[ \t]*-- !benchmark @start proof[ \t]*\n)(.*?)(^[ \t]*-- !benchmark @end proof[ \t]*$)",
     flags=re.MULTILINE | re.DOTALL,
 )
 THEOREM = re.compile(
@@ -49,9 +54,18 @@ def _single(pattern: re.Pattern[str], text: str, what: str) -> re.Match[str]:
 
 
 def render_verina(source: str) -> str:
-    """Return the full task file with only the reference implementation masked."""
-    match = _single(CODE_BLOCK, source, "verina code block")
-    return (source[: match.start(2)] + MASKED_BODY + source[match.end(2) :]).strip()
+    """Return the full task file with the reference implementation and proof masked.
+
+    Few upstream tasks ship a real proof. Keeping it would reveal the masked
+    implementation and set those samples apart from the ones ending in ``sorry``.
+    """
+    for pattern, body, what in (
+        (CODE_BLOCK, MASKED_BODY, "verina code block"),
+        (PROOF_BLOCK, MASKED_PROOF, "verina proof block"),
+    ):
+        match = _single(pattern, source, what)
+        source = source[: match.start(2)] + body + source[match.end(2) :]
+    return source.strip()
 
 
 def render_openai(source: str, mutant_theorem: str | None) -> str:
