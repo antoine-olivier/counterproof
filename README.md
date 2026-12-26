@@ -69,6 +69,7 @@ Read the complete three-level scientific report in **[REPORT.md](REPORT.md)** or
 - `reproduce.py` — one-command offline verifier replaying all 168 witnesses, linter tests, cold packets, kernel receipt checks, and benchmark checksums.
 - `REPORT.md` — full three-level publication report with exact line citations, methodology, honest boundaries, related work, and AI disclosure.
 - `code/` — `counterproof_lint.py`, 12 linter unit tests, 13 offline witness scripts, and 4 portable 300 DPI figure generators.
+- `code/verification/` — engine behind `reproduce.py`, one module per part of the audit. Run its unit tests with `python code/test_verification.py`.
 - `figures/` — 4 publication-grade 300 DPI PNG figures visually inspected prior to release.
 
 ### Multi-Ecosystem Artifacts and Benchmark
