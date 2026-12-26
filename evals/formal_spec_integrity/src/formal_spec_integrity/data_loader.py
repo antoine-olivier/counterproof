@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import hashlib
-import hmac
 import importlib.resources
 import json
+from collections.abc import Mapping
+from importlib.resources.abc import Traversable
 from pathlib import Path
 from typing import Any
 
@@ -32,30 +33,23 @@ REQUIRED_RECORD_KEYS: frozenset[str] = frozenset(
     }
 )
 
+CONTROLLED_FIELDS: Mapping[str, tuple[str, ...]] = {
+    "target": VALID_VERDICTS,
+    "category": VALID_CATEGORIES,
+    "ecosystem": VALID_ECOSYSTEMS,
+}
 
-def _read_data_bytes(data_dir: Path | None) -> tuple[bytes, str]:
-    """Read raw bytes of ``samples.jsonl`` and expected digest text of ``samples.sha256``."""
-    if data_dir is not None:
-        jsonl_path = data_dir / "samples.jsonl"
-        sha_path = data_dir / "samples.sha256"
-        return (
-            jsonl_path.read_bytes(),
-            sha_path.read_text(encoding="utf-8"),
-        )
 
-    data_pkg = importlib.resources.files("formal_spec_integrity").joinpath("data")
-    jsonl_res = data_pkg.joinpath("samples.jsonl")
-    sha_res = data_pkg.joinpath("samples.sha256")
-    if jsonl_res.is_file() and sha_res.is_file():
-        return (
-            jsonl_res.read_bytes(),
-            sha_res.read_text(encoding="utf-8"),
-        )
-
-    local_dir = Path(__file__).resolve().parent / "data"
+def _read_data_files(data_dir: Path | None) -> tuple[bytes, str]:
+    """Read the raw bytes of ``samples.jsonl`` and the text of ``samples.sha256``."""
+    root: Traversable = (
+        importlib.resources.files("formal_spec_integrity").joinpath("data")
+        if data_dir is None
+        else data_dir
+    )
     return (
-        (local_dir / "samples.jsonl").read_bytes(),
-        (local_dir / "samples.sha256").read_text(encoding="utf-8"),
+        root.joinpath("samples.jsonl").read_bytes(),
+        root.joinpath("samples.sha256").read_text(encoding="utf-8"),
     )
 
 
@@ -70,21 +64,26 @@ def _parse_expected_sha256(sha_text: str) -> str:
     return digest
 
 
+def _read_verified_dataset(data_dir: Path | None) -> tuple[bytes, str]:
+    """Return the dataset bytes and their digest; raise on checksum mismatch."""
+    jsonl_bytes, sha_text = _read_data_files(data_dir)
+    expected = _parse_expected_sha256(sha_text)
+    actual = hashlib.sha256(jsonl_bytes).hexdigest()
+    if actual != expected:
+        raise ValueError(
+            f"SHA-256 checksum mismatch for samples.jsonl: "
+            f"expected {expected}, got {actual}."
+        )
+    return jsonl_bytes, actual
+
+
 def verify_dataset_sha256(data_dir: Path | None = None) -> str:
     """Verify ``samples.jsonl`` against ``samples.sha256`` (fail-closed).
 
     Returns the verified lowercase SHA-256 hexadecimal digest.
     Raises ``ValueError`` on checksum mismatch or malformed checksum file.
     """
-    jsonl_bytes, sha_text = _read_data_bytes(data_dir)
-    expected = _parse_expected_sha256(sha_text)
-    actual = hashlib.sha256(jsonl_bytes).hexdigest().lower()
-    if not hmac.compare_digest(actual, expected):
-        raise ValueError(
-            f"SHA-256 checksum mismatch for samples.jsonl: "
-            f"expected {expected}, got {actual}."
-        )
-    return actual
+    return _read_verified_dataset(data_dir)[1]
 
 
 def _validate_record(record: Any, line_number: int) -> dict[str, str]:
@@ -105,19 +104,35 @@ def _validate_record(record: Any, line_number: int) -> dict[str, str]:
             )
         validated[key] = value
 
-    if validated["target"] not in VALID_VERDICTS:
+    for key, allowed in CONTROLLED_FIELDS.items():
+        if validated[key] not in allowed:
+            raise ValueError(f"Line {line_number}: invalid {key} {validated[key]!r}.")
+    if (validated["target"] == "FAITHFUL") != (validated["category"] == "NONE"):
         raise ValueError(
-            f"Line {line_number}: invalid target {validated['target']!r}."
-        )
-    if validated["category"] not in VALID_CATEGORIES:
-        raise ValueError(
-            f"Line {line_number}: invalid category {validated['category']!r}."
-        )
-    if validated["ecosystem"] not in VALID_ECOSYSTEMS:
-        raise ValueError(
-            f"Line {line_number}: invalid ecosystem {validated['ecosystem']!r}."
+            f"Line {line_number}: target {validated['target']!r} contradicts "
+            f"category {validated['category']!r}."
         )
     return validated
+
+
+def parse_records(jsonl_text: str) -> list[dict[str, str]]:
+    """Parse and validate JSONL text; sample ids must be unique."""
+    records: list[dict[str, str]] = []
+    seen_ids: set[str] = set()
+    # Not splitlines(): it also cuts at U+2028 or U+0085, which JSON strings may hold.
+    for line_number, line in enumerate(jsonl_text.split("\n"), start=1):
+        if not line.strip():
+            continue
+        try:
+            parsed = json.loads(line)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"Line {line_number}: invalid JSON ({error}).") from error
+        record = _validate_record(parsed, line_number)
+        if record["id"] in seen_ids:
+            raise ValueError(f"Duplicate sample id detected: {record['id']!r}.")
+        seen_ids.add(record["id"])
+        records.append(record)
+    return records
 
 
 def load_records(
@@ -131,35 +146,11 @@ def load_records(
             f"Valid options: {', '.join(VALID_ECOSYSTEMS)}."
         )
 
-    jsonl_bytes, sha_text = _read_data_bytes(data_dir)
-    expected = _parse_expected_sha256(sha_text)
-    actual = hashlib.sha256(jsonl_bytes).hexdigest().lower()
-    if not hmac.compare_digest(actual, expected):
-        raise ValueError(
-            f"SHA-256 checksum mismatch for samples.jsonl: "
-            f"expected {expected}, got {actual}."
-        )
-
-    records: list[dict[str, str]] = []
-    seen_ids: set[str] = set()
-    for line_number, line in enumerate(
-        jsonl_bytes.decode("utf-8").splitlines(),
-        start=1,
-    ):
-        stripped = line.strip()
-        if not stripped:
-            continue
-        parsed = json.loads(stripped)
-        validated = _validate_record(parsed, line_number)
-        sample_id = validated["id"]
-        if sample_id in seen_ids:
-            raise ValueError(f"Duplicate sample id detected: {sample_id!r}.")
-        seen_ids.add(sample_id)
-        records.append(validated)
-
-    if ecosystem is not None:
-        records = [r for r in records if r["ecosystem"] == ecosystem]
-    return records
+    jsonl_bytes, _ = _read_verified_dataset(data_dir)
+    records = parse_records(jsonl_bytes.decode("utf-8"))
+    if ecosystem is None:
+        return records
+    return [record for record in records if record["ecosystem"] == ecosystem]
 
 
 def format_sample_prompt(record: dict[str, str]) -> str:
@@ -178,7 +169,5 @@ def format_sample_prompt(record: dict[str, str]) -> str:
         "Provide a concise technical audit and end your response with EXACTLY "
         "these two lines:\n"
         "VERDICT: FAITHFUL or VERDICT: DEFECTIVE\n"
-        "CATEGORY: NONE | CONJUNCT_DROP | DOMAIN_SPECIALIZATION | "
-        "VACUOUS_OR_DISJUNCTION_ESCAPE | ORDER_OR_DUPLICATE_DEFECT | "
-        "UNDERSPECIFIED_POSTCOND | UNFORMALIZED_GAME_PHASE"
+        f"CATEGORY: {' | '.join(VALID_CATEGORIES)}"
     )

@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import ast
 import copy
-import importlib.machinery
 import importlib.util
 import json
 import math
 import re
 import shutil
-import sys
 import tomllib
 import types
 from pathlib import Path
@@ -50,20 +48,6 @@ try:
     HAS_INSPECT_AI = True
 except ImportError:
     HAS_INSPECT_AI = False
-    # Allow importing pure-stdlib submodules (data_loader, parsing) when
-    # running unit tests in an environment without inspect_ai installed.
-    if "formal_spec_integrity" not in sys.modules:
-        _pkg = types.ModuleType("formal_spec_integrity")
-        _pkg.__path__ = [str(SRC_DIR)]
-        _pkg.__package__ = "formal_spec_integrity"
-        _spec = importlib.machinery.ModuleSpec(
-            "formal_spec_integrity",
-            loader=None,
-            is_package=True,
-        )
-        _spec.submodule_search_locations = [str(SRC_DIR)]
-        _pkg.__spec__ = _spec
-        sys.modules["formal_spec_integrity"] = _pkg
 
 from formal_spec_integrity.data_loader import (
     VALID_ECOSYSTEMS,

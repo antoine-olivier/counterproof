@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
+
 from inspect_ai.scorer import (
     CORRECT,
     INCORRECT,
@@ -46,6 +48,26 @@ __all__ = [
 ]
 
 
+def _class_metric(
+    compute: Callable[[Sequence[tuple[str, float]]], float],
+) -> Metric:
+    """Adapt a pure ``(target_verdict, score)`` function to the Inspect metric API."""
+    to_float = value_to_float()
+
+    def calculate(scores: list[SampleScore]) -> float:
+        return compute(
+            [
+                (
+                    str((item.sample_metadata or {}).get("target_verdict", "")),
+                    to_float(item.score.value),
+                )
+                for item in scores
+            ]
+        )
+
+    return calculate
+
+
 @metric
 def defect_recall() -> Metric:
     """Sensitivity (true-positive rate) on samples with target == DEFECTIVE.
@@ -53,19 +75,7 @@ def defect_recall() -> Metric:
     Reads only reduced numeric score values and immutable ``sample_metadata``;
     never mutates input scores. Returns ``nan`` when no DEFECTIVE samples exist.
     """
-    to_float = value_to_float()
-
-    def compute(scores: list[SampleScore]) -> float:
-        pairs = tuple(
-            (
-                str((sample_score.sample_metadata or {}).get("target_verdict", "")),
-                to_float(sample_score.score.value),
-            )
-            for sample_score in scores
-        )
-        return compute_defect_recall(pairs)
-
-    return compute
+    return _class_metric(compute_defect_recall)
 
 
 @metric
@@ -75,19 +85,7 @@ def false_positive_rate() -> Metric:
     Reads only reduced numeric score values and immutable ``sample_metadata``;
     never mutates input scores. Returns ``nan`` when no FAITHFUL samples exist.
     """
-    to_float = value_to_float()
-
-    def compute(scores: list[SampleScore]) -> float:
-        pairs = tuple(
-            (
-                str((sample_score.sample_metadata or {}).get("target_verdict", "")),
-                to_float(sample_score.score.value),
-            )
-            for sample_score in scores
-        )
-        return compute_false_positive_rate(pairs)
-
-    return compute
+    return _class_metric(compute_false_positive_rate)
 
 
 @metric
@@ -97,19 +95,7 @@ def balanced_accuracy() -> Metric:
     Reads only reduced numeric score values and immutable ``sample_metadata``;
     never mutates input scores. Returns ``nan`` if either class is absent.
     """
-    to_float = value_to_float()
-
-    def compute(scores: list[SampleScore]) -> float:
-        pairs = tuple(
-            (
-                str((sample_score.sample_metadata or {}).get("target_verdict", "")),
-                to_float(sample_score.score.value),
-            )
-            for sample_score in scores
-        )
-        return compute_balanced_accuracy(pairs)
-
-    return compute
+    return _class_metric(compute_balanced_accuracy)
 
 
 @scorer(
