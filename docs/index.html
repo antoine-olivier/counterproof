@@ -506,7 +506,7 @@
     <div class="wrap topbar">
       <div class="brand">
         <span class="brand-name">COUNTERPROOF</span>
-        <span class="brand-tag">v2 · Concept DOI 25158693</span>
+        <span class="brand-tag">v2 · 10.5281/zenodo.25702012</span>
       </div>
       <nav class="nav-links" aria-label="Primary links">
         <a href="https://github.com/antoine-olivier/counterproof" target="_blank" rel="noopener">GitHub Repo</a>
@@ -524,21 +524,20 @@
         <div>
           <h1>Proof kernels stayed sound. Specifications broke upstream.</h1>
           <p class="lead">
-            Independent audit of <strong>8 public Lean 4 AI repositories</strong> pinned on 2026-12-13.
-            All <strong>39 / 41 attempted (456 total)</strong> locally built OpenAI proofs passed Lean 4.34.1 and Rust NanoDa up to 199,697 lines (<strong>19 / 39</strong> non-faithful),
-            while weakened statements, trivial encoding slips, and missed errata surfaced across benchmarks.
+            Independent audit of <strong>8 public Lean 4 AI repositories</strong> (pinned 2026-12-11 to 12-13).
+            All <strong>39 built</strong> OpenAI proofs (of 41 attempted; 2 timed out at 600 s) passed Lean 4.34.1 and Rust NanoDa up to 199,697 LOC. Yet <strong>19 / 39</strong> built proofs (<strong>19 / 35</strong> small/med; <strong>0 / 4</strong> flagships) weakened their claimed statements.
           </p>
         </div>
         <div class="repro-box">
           <div class="repro-label">
-            <span>Offline 1-Command Replay</span>
-            <span>0 network calls</span>
+            <span>Install (network) → Verify Offline (0 network calls)</span>
+            <span>bash</span>
           </div>
           <div class="repro-cmd">
-            <code id="repro-text">git clone https://github.com/antoine-olivier/counterproof && cd counterproof && pip install -r requirements.txt && python reproduce.py</code>
+            <code id="repro-text">pip install -r requirements.txt &amp;&amp; python reproduce.py</code>
             <button type="button" class="btn-copy" id="copy-btn" aria-label="Copy reproduction command">Copy</button>
           </div>
-          <div class="repro-meta">168 / 168 deterministic witnesses PASS in 67.9 s (163 arXiv papers)</div>
+          <div class="repro-meta">Verifies 168 / 168 archived witnesses &amp; receipts in ~70 s (163 arXiv papers)</div>
         </div>
       </div>
     </section>
@@ -546,15 +545,15 @@
     <section class="strip" aria-label="Measured audit totals">
       <div class="metric">
         <div class="metric-val">39 / 41</div>
-        <div class="metric-desc">Attempted (456 total) Lean 4.34.1 + Rust NanoDa 0.4.19 replays passed; 19 / 39 non-faithful; 2 hit 600 s cap</div>
+        <div class="metric-desc">39/39 built passed (2 timed out at 600 s; 456 total); 19/39 non-faithful (19/35 small/med; 0/4 flagships)</div>
       </div>
       <div class="metric">
         <div class="metric-val">38.07M LOC</div>
         <div class="metric-desc">211,642 Lean files scanned in openai/math (0 sorry, admit, axiom, unsafe in OAI/)</div>
       </div>
       <div class="metric">
-        <div class="metric-val">1 + 3 / 40</div>
-        <div class="metric-desc">1 undocumented gap (2607.11781v1) + 3 documented notes missed by filter + 2 README-vs-Lean</div>
+        <div class="metric-val">1 / 40</div>
+        <div class="metric-desc">Undocumented gap (2607.11781v1); +3 documented notes, +2 README-vs-Lean; 34/40 faithful</div>
       </div>
       <div class="metric">
         <div class="metric-val">2 Fix PRs Open</div>
@@ -599,9 +598,9 @@
 
     <section class="section" aria-labelledby="ledger-heading">
       <div class="section-head">
-        <h2 id="ledger-heading">Eight-Repository Audit Ledger (Pinned 2026-12-13)</h2>
+        <h2 id="ledger-heading">Complete Audit Ledger (8 Repos + Control &amp; Eval, 2026-12-11 to 12-13)</h2>
         <div class="filter-row" role="group" aria-label="Filter by evidence tier">
-          <button type="button" class="filter-btn" data-tier="all" aria-pressed="true">All 8 Repos</button>
+          <button type="button" class="filter-btn" data-tier="all" aria-pressed="true">All Entries</button>
           <button type="button" class="filter-btn" data-tier="machine" aria-pressed="false">Machine-Checked (Lean / NanoDa)</button>
           <button type="button" class="filter-btn" data-tier="witness" aria-pressed="false">Deterministic Witnesses</button>
           <button type="button" class="filter-btn" data-tier="model" aria-pressed="false">Model-Adjudicated Scope</button>
@@ -638,11 +637,11 @@
         </div>
         <div class="limit-col">
           <h3>Tier 2 — Deterministic Witnesses</h3>
-          <p>168 offline Python / SymPy / Z3 / NumPy witnesses across 163 arXiv papers replaying in 67.9 s, plus <code>counterproof_lint.py</code> scanning 38.07M LOC in 10.0 s.</p>
+          <p>168 offline Python / SymPy / Z3 / NumPy witnesses across 163 arXiv papers replaying in ~70 s, plus <code>counterproof_lint.py</code> scanning 38.07M LOC in 10.0 s.</p>
         </div>
         <div class="limit-col">
           <h3>Tier 3 — Model-Adjudicated Scope</h3>
-          <p>Semantic fidelity labels across 456 OpenAI targets and 188 DeepMind papers come from blind cross-family agreement (κ = 0.697 to 0.935) + live GPT-6.2 Astra tiebreaking, not an independent human gold set.</p>
+          <p>Primary semantic labels cover 456 OpenAI targets and 188 DeepMind papers. Blind cross-family agreement (κ = inter-model agreement, 0.697–0.935) covers 76 OpenAI and 80 DeepMind pairs + live GPT-6.2 Astra tiebreaking, not a human gold set.</p>
         </div>
       </div>
     </section>
@@ -829,6 +828,7 @@
         scale: "211,642 files · 38.07M LOC · 456 configs",
         finding: "0 sorry/axiom in OAI/; 39/39 built PASS Lean+NanoDa (up to 199,697 LOC); 454/456 disable NanoDa; 94 strength drops + 4 vacuity + 1 metatheoretic bypass.",
         tier: "machine",
+        tiers: ["machine", "model"],
         tierLabel: "Tier 1 + Tier 3"
       },
       {
@@ -837,13 +837,14 @@
         scale: "4,829 papers · 148 in 6 full fields + 40 Verified",
         finding: "0/138 false refutations; 10/148 (6.76%) lexical scraper FPs; 71/138 major errata; 1/40 undocumented gap (2607.11781v1) + 3/40 documented notes + 2/40 README-vs-Lean.",
         tier: "witness",
+        tiers: ["witness", "model"],
         tierLabel: "Tier 2 + Tier 3"
       },
       {
         repo: "sunblaze-ucb/verina",
         commit: "66b3ce5",
         scale: "189 Lean 4 tasks",
-        finding: "0 unsatisfiable tasks; 5 weak postconditions + 1 over-strict precondition filed as #29 and fixed in PR #30 (167/167 pure-kernel checks).",
+        finding: "0 known unsatisfiable patterns detected; 5 weak postconditions + 1 over-strict precondition filed as #29 and fixed in PR #30 (167/167 pure-kernel checks).",
         tier: "machine",
         tierLabel: "Tier 1 · PR #30"
       },
@@ -859,7 +860,7 @@
         repo: "UC Berkeley vero",
         commit: "0a7d25d (13 Dec 2026)",
         scale: "43 benchmarks",
-        finding: "Static scan logged 84 axioms, 21 opaques, and 215 unused-implementation specs.",
+        finding: "Static scan logged 84 axioms and 21 opaques (105; 1-item diff vs JSON under review), plus 215 unused-implementation specs.",
         tier: "witness",
         tierLabel: "Tier 2 · Linter"
       },
@@ -872,6 +873,14 @@
         tierLabel: "Tier 2 · Issue #3"
       },
       {
+        repo: "formal-conjectures & erdosproblems",
+        commit: "8d74a57a / 94ee21c8",
+        scale: "8,353 git commits · 1,221 problems",
+        finding: "192 open→solved flips, 21 reversions; 25/25 inspected solve+fix commits repaired real edge cases.",
+        tier: "witness",
+        tierLabel: "Tier 2 · Git Audit"
+      },
+      {
         repo: "NanoDa 0.4.19 Control",
         commit: "nanoda_bin 0.4.19",
         scale: "70 kernel mutants",
@@ -881,11 +890,11 @@
       },
       {
         repo: "Inspect AI Eval Suite",
-        commit: "formal_spec_integrity",
-        scale: "52 samples · 2 local baselines",
-        finding: "Submitted to UK AISI Register (#3023). gemma4:E4B 67.3%, qwen3.5:9B 51.9% full accuracy (44.4%–53.8% literal false alarms).",
+        commit: "dataset 3-A (SHA 3ee83b68…)",
+        scale: "52 balanced samples · 0/24 OAI leftovers",
+        finding: "Submitted to UK AISI Register (#3023). 76 offline pytest tests. Obsolete 1-A baselines (67.3% / 51.9%) are not rerun on 3-A.",
         tier: "model",
-        tierLabel: "Tier 3 · Eval"
+        tierLabel: "Tier 3 · Eval 3-A"
       }
     ];
 
@@ -996,7 +1005,7 @@
     const filterBtns = document.querySelectorAll(".filter-btn[data-tier]");
 
     function renderLedger(tier) {
-      const rows = tier === "all" ? LEDGER : LEDGER.filter(r => r.tier === tier);
+      const rows = tier === "all" ? LEDGER : LEDGER.filter(r => (r.tiers || [r.tier]).includes(tier));
       ledgerBody.innerHTML = "";
       if (rows.length === 0) {
         ledgerEmpty.style.display = "block";
