@@ -174,21 +174,53 @@ def check_flagships(
     return theorems
 
 
+def check_post_adjudication(post: Row, data_dir: Path) -> None:
+    """Check the frozen 456-row post-adjudication ledger and its source hashes."""
+    rows = post["challenges"]
+    require_equal(post["total_challenges"], 456, "post-adjudication total")
+    require_equal(len(rows), 456, "post-adjudication rows")
+    recounted = dict(Counter(row["post_adjudication_verdict"] for row in rows))
+    require_equal(
+        recounted,
+        post["post_adjudication_verdict_counts"],
+        "post-adjudication verdict counts",
+    )
+    require_equal(
+        recounted,
+        {
+            FAITHFUL: 357,
+            "STRENGTH_DROP": 94,
+            "VACUITY_OR_TRUST_GAP": 4,
+            "FAITHFUL_STATEMENT_WITH_METATHEORETIC_PROOF_BYPASS": 1,
+        },
+        "expected post-adjudication split",
+    )
+    for filename, expected_sha in post["source_sha256"].items():
+        require_equal(
+            sha256_file(data_dir / filename),
+            expected_sha,
+            f"post-adjudication source {filename}",
+        )
+    _index(rows, "cfg_path", "post-adjudication configs")
+
+
 def verify_openai_corpus(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     """Run every openai/math check and return its receipt section."""
     paths = {
         "sha256_det": data_dir / "openai-math-deterministic-audit.json",
         "sha256_211k_scan": data_dir / "openai-math-211k-transitive-scan.json",
         "sha256_456_audit": data_dir / "openai-math-456-complete-audit.json",
+        "sha256_456_post_adjudication": data_dir / "openai-math-456-post-adjudication.json",
         "sha256_nanoda": data_dir / "openai-math-real-nanoda-results.json",
         "sha256_dec12_flagships": data_dir / "openai-math-dec12-flagships-nanoda-receipt.json",
     }
-    deterministic, scan, audit, nanoda, flagships = map(read_json, paths.values())
+    deterministic, scan, audit, post_adj, nanoda, flagships = map(read_json, paths.values())
     head_sha = deterministic["head_sha"]
 
     check_configs(deterministic)
     check_scan(scan)
     audit_by_cfg = check_statement_audit(audit)
+    check_post_adjudication(post_adj, data_dir)
     kernel = check_kernel_receipts(nanoda, audit_by_cfg)
     theorems = check_flagships(flagships, head_sha, nanoda, audit_by_cfg)
     verdicts = audit["verdict_counts"]
