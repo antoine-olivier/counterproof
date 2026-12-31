@@ -11,8 +11,11 @@ authors:
     website: "https://antoine-olivier.com"
 repository-code: "https://github.com/antoine-olivier/counterproof"
 url: "https://github.com/antoine-olivier/counterproof"
-doi: "10.5281/zenodo.25158694"
+doi: "10.5281/zenodo.25702012"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25702012"
+    description: "Version 2 technical preprint on Zenodo (latest version)"
   - type: doi
     value: "10.5281/zenodo.25158694"
     description: "Version 1.0.0 technical preprint and LaTeX source archive on Zenodo"

@@ -93,7 +93,7 @@ def _lookup_metric(results: dict[str, float], name: str) -> float:
 
 def test_dataset_sha256_and_balance() -> None:
     digest = verify_dataset_sha256()
-    assert digest == "2b74d9857eb34539b71ffc00e1c879ad8f6e7a755e5d52b40d25473c7b1605ea"
+    assert digest == "3ee83b68c9d94839135a1e93c15b70a80c6ebd7922c059dfd403e12b247c0382"
 
     records = load_records()
     assert len(records) == 52
@@ -227,16 +227,25 @@ def test_verina_samples_keep_every_block() -> None:
     assert broken == {}
 
 
-def test_openai_samples_share_the_full_context_of_their_source() -> None:
-    contexts: dict[str, set[tuple[str, str] | None]] = {}
+def test_openai_samples_have_intact_structure_and_no_leftovers() -> None:
+    cue_path = PACKAGE_ROOT / "tools" / "cue_audit.py"
+    spec = importlib.util.spec_from_file_location("cue_audit", cue_path)
+    assert spec is not None and spec.loader is not None
+    cue_audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cue_audit)
+
+    sources: set[str] = set()
+    with_leftovers: dict[str, list[str]] = {}
     for record in load_records(ecosystem="openai/math"):
-        contexts.setdefault(record["source_file"], set()).add(
-            openai_context(record["lean_statement"])
+        sources.add(record["source_file"])
+        assert openai_context(record["lean_statement"]) is not None, (
+            f"cut sample for {record['id']}"
         )
-    assert len(contexts) == 8
-    for source_file, variants in contexts.items():
-        assert None not in variants, f"cut sample for {source_file}"
-        assert len(variants) == 1, f"original and mutants differ for {source_file}"
+        found = cue_audit.leftovers(record)
+        if found:
+            with_leftovers[record["id"]] = found
+    assert len(sources) == 8
+    assert with_leftovers == {}
 
 
 def test_prompts_do_not_reveal_the_label() -> None:

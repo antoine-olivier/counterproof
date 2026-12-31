@@ -30,14 +30,14 @@
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_1/task.lean": "37565da5c1588e50ec0428102c216611da2c31cf07b404fc744679f21f856d8d",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_104/description.txt": "c810bcbe5f18229f11822c47a93172b3aaf7978a208faccd7d74498cf0d94978",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_104/task.lean": "2d53b0e9c2dc01f86caa87b720e97868ed2e0ecdd28ffd6a99f88142dcbe8ba2",
-  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_27/description.txt": "d0bd148631139ee273e5d42b4d2686068ee7114d7399e6d259b912d5ef0e4bf1",
-  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_27/task.lean": "acb1abb0f84085ce91ca54bee273e8d7601224e3b2489c7b0c7fa93d797972b7",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_3/description.txt": "3501969e37011a7408040ca77014182c09f47a961796c47a38ec52de2fc93c32",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_3/task.lean": "590dda87e3df8727e825c365a6dc50197b85b77f87276a607bce205ad6fd93e6",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_34/description.txt": "9334c55d589b8af18754674810a19e9ae6bcc1a647f8f915b4080397ae28d368",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_34/task.lean": "1e52d35a3833d046a4d518f7fcded95e3731f90dd31c0de5a6452d1c5c7c2c5d",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_35/description.txt": "b738fa9373620ca24db6762a2112916bbf29a4a282c49310738cd54aee7b26db",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_35/task.lean": "7bdbe092202556182f9351b51f32011c80f55bcce9eb69b0dc4f07731c941d3b",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_4/description.txt": "14b1684c57d60a4cc86d5ca59bf964948b9a7c2bf4d0a27f82feabdd43e3dcae",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_4/task.lean": "13efbef9ee212b0abe813fc6574bb3a550080aa10115dc35516f757051b7a093",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_60/description.txt": "d053b01b1ada641140df0957df6503a790606398b722eb8adfa1c690ba418bc7",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_60/task.lean": "17a577bf46027c9ac3cd11a9ddc1b08476245f68c39a83148d2cb3f70bfccd26",
   "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_89/description.txt": "365ed9118e0e251d01b41d70a0673fdd5995f7f723a1f634e960bb7dde1cc6e3",
@@ -60,7 +60,25 @@
    "target": "FAITHFUL",
    "category": "NONE",
    "evidence_type": "dual_kernel_nanoda_faithful_control",
-   "nl_claim": "For the regular tetrahedron K of height H = sqrt(2) in R^3, prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds."
+   "nl_claim": "For the regular tetrahedron K in R^3 whose opposite edges are at distance H = sqrt(2), prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds.",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      6,
+      7
+     ],
+     "was": "open scoped InnerProductSpace BigOperators Interval",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_m02_projectionvolume_drop_inequality",
@@ -71,7 +89,41 @@
    "category": "CONJUNCT_DROP",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
    "nl_claim": "Construct an explicit 20-dimensional compact convex body productWitness with nonempty interior in R^20 satisfying exact normalized projection-volume ratio (121 * C(20,10)) / (21 * 2^20) = 22355476 / 22020096, strictly exceeding 1 (hence strictly exceeding the simplex constant: volume(projectionBody(productWitness)) > simplexConstant(20) * volume(productWitness)^19).",
-   "mutant_theorem": "theorem target_statement :\n    IsCompact productWitness ∧ Convex ℝ productWitness ∧ (interior productWitness).Nonempty := by\n  sorry"
+   "mutant_theorem": "theorem target_statement :\n    IsCompact productWitness ∧ Convex ℝ productWitness ∧\n      (interior productWitness).Nonempty := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      7,
+      7
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      8,
+      8
+     ],
+     "was": "open scoped RealInnerProductSpace Pointwise",
+     "now": "open scoped RealInnerProductSpace"
+    },
+    {
+     "lines": [
+      12,
+      14
+     ],
+     "was": "noncomputable def simplexConstant (d : ℕ) : ℝ :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      30,
+      32
+     ],
+     "was": "def normalizedProjectionVolume {n : ℕ} (K : Set (Euclidean n)) : ℝ :=",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_orig_commutingderivations",
@@ -81,7 +133,8 @@
    "target": "FAITHFUL",
    "category": "NONE",
    "evidence_type": "dual_kernel_nanoda_faithful_control",
-   "nl_claim": "For EVERY integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose first n - 4 components act as ordinary partial derivatives on the extra variables."
+   "nl_claim": "For every integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose last n - 4 members act as ordinary partial derivatives on the extra variables.",
+   "context_edits": []
   },
   {
    "id": "oai_m07_abhyankarsathaye_fix_n4",
@@ -91,8 +144,9 @@
    "target": "DEFECTIVE",
    "category": "DOMAIN_SPECIALIZATION",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For EVERY integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is NOT a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F).",
-   "mutant_theorem": "theorem target_statement :\n    ∃ F : MvPolynomial (Fin 4) ℂ,\n      Nonempty ((MvPolynomial (Fin 4) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ]\n        MvPolynomial (Fin (4 - 1)) ℂ) ∧\n      ¬ ∃ (equiv : MvPolynomial (Fin 4) ℂ ≃ₐ[ℂ] MvPolynomial (Fin 4) ℂ)\n        (index : Fin 4), equiv (MvPolynomial.X index) = F := by\n  sorry"
+   "nl_claim": "For every integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is not a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F).",
+   "mutant_theorem": "theorem target_statement :\n    ∃ F : MvPolynomial (Fin 4) ℂ,\n      Nonempty ((MvPolynomial (Fin 4) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ]\n        MvPolynomial (Fin (4 - 1)) ℂ) ∧\n      ¬ ∃ (equiv : MvPolynomial (Fin 4) ℂ ≃ₐ[ℂ] MvPolynomial (Fin 4) ℂ)\n        (index : Fin 4), equiv (MvPolynomial.X index) = F := by\n  sorry",
+   "context_edits": []
   },
   {
    "id": "oai_m10_balancedboxrouting_fix_n1",
@@ -102,8 +156,34 @@
    "target": "DEFECTIVE",
    "category": "DOMAIN_SPECIALIZATION",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For EVERY number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes.",
-   "mutant_theorem": "theorem target_statement\n    (a b h k : Fin 1 → RationalSpace)\n    (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)\n    (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))\n    (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))\n    (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1) :\n    ∃ U : Field, ∃ Φ : ℝ → Space → Space,\n      AdmissibleField U ∧ IsGlobalFlow U Φ ∧ Delivers a b h k Φ := by\n  sorry"
+   "nl_claim": "For every number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes.",
+   "mutant_theorem": "theorem target_statement\n    (a b h k : Fin 1 → RationalSpace)\n    (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)\n    (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))\n    (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))\n    (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1) :\n    ∃ U : Field, ∃ Φ : ℝ → Space → Space,\n      AdmissibleField U ∧ IsGlobalFlow U Φ ∧ Delivers a b h k Φ := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open scoped BigOperators ContDiff",
+     "now": "open scoped ContDiff"
+    },
+    {
+     "lines": [
+      12,
+      12
+     ],
+     "was": "abbrev RationalSpaceTime := ℚ × RationalSpace",
+     "now": ""
+    },
+    {
+     "lines": [
+      25,
+      26
+     ],
+     "was": "def realSpaceTime (q : RationalSpaceTime) : SpaceTime := (q.1, realPoint q.2)",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_m13_formulahitting_vacuous_subsingleton",
@@ -113,8 +193,9 @@
    "target": "DEFECTIVE",
    "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For ALL integers n >= 1 and s >= 1, EVERY characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix.",
-   "mutant_theorem": "theorem target_statement (n s : ℕ) (hn : 1 ≤ n) (hs : 1 ≤ s)\n    (F : Type) [Field F] [CharZero F] [Subsingleton F] (f : Formula F n)\n    (hsize : f.size ≤ s) (hf : ∃ w, f.coeff w ≠ 0) :\n    f.eval (Matrix.scalar (Fin (dimension n s)))\n      (fun i r q => (generator n s i r q : F)) ≠ 0 := by\n  sorry"
+   "nl_claim": "For all integers n >= 1 and s >= 1, every characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix.",
+   "mutant_theorem": "theorem target_statement (n s : ℕ) (hn : 1 ≤ n) (hs : 1 ≤ s)\n    (F : Type u_2) [Field F] [CharZero F] [Subsingleton F] (f : Formula F n)\n    (hsize : f.size ≤ s) (hf : ∃ w, f.coeff w ≠ 0) :\n    f.eval (Matrix.scalar (Fin (dimension n s)))\n      (fun i r q => (generator n s i r q : F)) ≠ 0 := by\n  sorry",
+   "context_edits": []
   },
   {
    "id": "oai_orig_midpointlenses",
@@ -124,7 +205,41 @@
    "target": "FAITHFUL",
    "category": "NONE",
    "evidence_type": "dual_kernel_nanoda_faithful_control",
-   "nl_claim": "Establish the sharp midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) BOTH for every ancestral finite subset H of the finite forest ForestVertex in X AND for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite."
+   "nl_claim": "Establish the midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) both for every ancestral finite subset H of the finite forest ForestVertex in X and for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite.",
+   "context_edits": [
+    {
+     "lines": [
+      13,
+      13
+     ],
+     "was": "open scoped BigOperators",
+     "now": ""
+    },
+    {
+     "lines": [
+      14,
+      15
+     ],
+     "was": "open Finset",
+     "now": ""
+    },
+    {
+     "lines": [
+      320,
+      321
+     ],
+     "was": "abbrev J := Primal ForestVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      324,
+      325
+     ],
+     "was": "abbrev JInfinite := Primal InfiniteVertex",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_m05_truffetcounterexample_drop_nonoptimality",
@@ -135,7 +250,41 @@
    "category": "CONJUNCT_DROP",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
    "nl_claim": "Exhibit an explicit tropical linear programming instance (initial, middle, finalState, output, better) showing that Truffet's algorithm executes a valid finite two-step forced singleton sequence reaching a stopping state with feasible output and feasible better solution, matching the lower-form back-substitution and cost equations, and strictly suboptimal output (strictly worse cost than better).",
-   "mutant_theorem": "theorem target_statement :\n    crossRowRestriction initial ∧ ForcedSingletonStep initial middle 0 1 := by\n  sorry"
+   "mutant_theorem": "theorem target_statement :\n    crossRowRestriction initial ∧\n    ForcedSingletonStep initial middle 0 1 := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      36,
+      38
+     ],
+     "was": "def feasible (s : State) (w : Fin 3 → ℝ) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      105,
+      109
+     ],
+     "was": "def finalState : State where",
+     "now": ""
+    },
+    {
+     "lines": [
+      114,
+      115
+     ],
+     "was": "def output : Fin 3 → ℝ := ![1, 0, 0]",
+     "now": ""
+    },
+    {
+     "lines": [
+      116,
+      117
+     ],
+     "was": "def better : Fin 3 → ℝ := ![0, -1, 0]",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_m18_truffetcounterexample_or_trivial",
@@ -146,7 +295,169 @@
    "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
    "nl_claim": "Exhibit an explicit tropical linear programming instance (initial, middle, finalState, output, better) showing that Truffet's algorithm executes a valid finite two-step forced singleton sequence reaching a stopping state with feasible output and feasible better solution, matching the lower-form back-substitution and cost equations, and strictly suboptimal output (strictly worse cost than better).",
-   "mutant_theorem": "theorem target_statement :\n    (crossRowRestriction initial ∧ stop finalState) ∨ (initial = initial) := by\n  sorry"
+   "mutant_theorem": "theorem target_statement :\n    crossRowRestriction initial ∧ stop finalState ∨ initial = initial := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "noncomputable section",
+     "now": ""
+    },
+    {
+     "lines": [
+      16,
+      17
+     ],
+     "was": "def column (j : Var) : Fin 3 := ⟨j.val, Nat.lt_trans j.isLt (by decide)⟩",
+     "now": ""
+    },
+    {
+     "lines": [
+      29,
+      32
+     ],
+     "was": "def wellFormed (s : State) : Prop := ∀ j, ¬ s.remaining j →",
+     "now": ""
+    },
+    {
+     "lines": [
+      36,
+      38
+     ],
+     "was": "def feasible (s : State) (w : Fin 3 → ℝ) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      39,
+      42
+     ],
+     "was": "def lower (s : State) (i : RowIndex) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      43,
+      46
+     ],
+     "was": "def upper (s : State) (i : RowIndex) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      47,
+      49
+     ],
+     "was": "def dominating (s : State) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      50,
+      52
+     ],
+     "was": "def eligible (s : State) (i : RowIndex) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      53,
+      55
+     ],
+     "was": "def bounded (s : State) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      58,
+      63
+     ],
+     "was": "def switch (s : State) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      64,
+      68
+     ],
+     "was": "def failure (s : State) : Prop := ¬ stop s ∧",
+     "now": ""
+    },
+    {
+     "lines": [
+      69,
+      72
+     ],
+     "was": "def lowerForm (s : State) (i : RowIndex) (j : Var) : Form := fun k =>",
+     "now": ""
+    },
+    {
+     "lines": [
+      73,
+      75
+     ],
+     "was": "def substitute (f : Form) (j : Var) (g : Form) : Form := fun k =>",
+     "now": ""
+    },
+    {
+     "lines": [
+      76,
+      79
+     ],
+     "was": "def cleanup (r : Row) : Row := by",
+     "now": ""
+    },
+    {
+     "lines": [
+      80,
+      85
+     ],
+     "was": "def advance (s : State) (i : RowIndex) (j : Var) : State where",
+     "now": ""
+    },
+    {
+     "lines": [
+      86,
+      92
+     ],
+     "was": "def ForcedSingletonStep (s s' : State) (i : RowIndex) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      99,
+      104
+     ],
+     "was": "def middle : State where",
+     "now": ""
+    },
+    {
+     "lines": [
+      114,
+      115
+     ],
+     "was": "def output : Fin 3 → ℝ := ![1, 0, 0]",
+     "now": ""
+    },
+    {
+     "lines": [
+      116,
+      117
+     ],
+     "was": "def better : Fin 3 → ℝ := ![0, -1, 0]",
+     "now": ""
+    },
+    {
+     "lines": [
+      123,
+      124
+     ],
+     "was": "end",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_orig_formulahitting",
@@ -156,7 +467,8 @@
    "target": "FAITHFUL",
    "category": "NONE",
    "evidence_type": "dual_kernel_nanoda_faithful_control",
-   "nl_claim": "For ALL integers n >= 1 and s >= 1, EVERY characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix."
+   "nl_claim": "For all integers n >= 1 and s >= 1, every characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix.",
+   "context_edits": []
   },
   {
    "id": "oai_orig_abhyankarsathaye",
@@ -166,7 +478,8 @@
    "target": "FAITHFUL",
    "category": "NONE",
    "evidence_type": "dual_kernel_nanoda_faithful_control",
-   "nl_claim": "For EVERY integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is NOT a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F)."
+   "nl_claim": "For every integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is not a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F).",
+   "context_edits": []
   },
   {
    "id": "oai_m06_commutingderivations_drop_noncoord_and_linindep",
@@ -176,8 +489,50 @@
    "target": "DEFECTIVE",
    "category": "CONJUNCT_DROP",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For EVERY integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose first n - 4 components act as ordinary partial derivatives on the extra variables.",
-   "mutant_theorem": "theorem target_statement (n : ℕ) (hn : 4 ≤ n) :\n    ∃ d : Fin (n - 1) → Derivation ℂ (MvPolynomial (Fin n) ℂ) (MvPolynomial (Fin n) ℂ),\n      (∀ i, d i (extendedF hn + 1) = 0) ∧ (∀ i j p, d i (d j p) = d j (d i p)) := by\n  sorry"
+   "nl_claim": "For every integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose last n - 4 members act as ordinary partial derivatives on the extra variables.",
+   "mutant_theorem": "theorem target_statement (n : ℕ) (hn : 4 ≤ n) :\n    ∃ d : Fin (n-1) → Derivation ℂ (MvPolynomial (Fin n) ℂ) (MvPolynomial (Fin n) ℂ),\n      (∀ i, d i (extendedF hn + 1) = 0) ∧\n      (∀ i j p, d i (d j p) = d j (d i p)) := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      38,
+      40
+     ],
+     "was": "def blocksToAmbient {n : ℕ} (hn : 4 ≤ n) : Fin (n-4) ⊕ Fin 4 ≃ Fin n :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      41,
+      43
+     ],
+     "was": "def blocksToOutput {n : ℕ} (hn : 4 ≤ n) : Fin (n-4) ⊕ Fin 3 ≃ Fin (n-1) :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      46,
+      48
+     ],
+     "was": "variable {K A B : Type*} [CommRing K] [CommRing A] [CommRing B]",
+     "now": ""
+    },
+    {
+     "lines": [
+      49,
+      51
+     ],
+     "was": "def LocallyNilpotent (D : Derivation K A A) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      52,
+      53
+     ],
+     "was": "open MvPolynomial",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_m16_balancedboxrouting_vacuous_n0",
@@ -187,8 +542,34 @@
    "target": "DEFECTIVE",
    "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For EVERY number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes.",
-   "mutant_theorem": "theorem target_statement\n    (n : ℕ) (hn : n = 0) (a b h k : Fin n → RationalSpace)\n    (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)\n    (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))\n    (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))\n    (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1) :\n    ∃ U : Field, ∃ Φ : ℝ → Space → Space,\n      AdmissibleField U ∧ IsGlobalFlow U Φ ∧ Delivers a b h k Φ := by\n  sorry"
+   "nl_claim": "For every number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes.",
+   "mutant_theorem": "theorem target_statement\n    (n : ℕ) (hn : n = 0) (a b h k : Fin n → RationalSpace)\n    (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)\n    (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))\n    (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))\n    (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1) :\n    ∃ U : Field, ∃ Φ : ℝ → Space → Space,\n      AdmissibleField U ∧ IsGlobalFlow U Φ ∧ Delivers a b h k Φ := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open scoped BigOperators ContDiff",
+     "now": "open scoped ContDiff"
+    },
+    {
+     "lines": [
+      12,
+      12
+     ],
+     "was": "abbrev RationalSpaceTime := ℚ × RationalSpace",
+     "now": ""
+    },
+    {
+     "lines": [
+      25,
+      26
+     ],
+     "was": "def realSpaceTime (q : RationalSpaceTime) : SpaceTime := (q.1, realPoint q.2)",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_m03_midpointlenses_drop_infinite",
@@ -198,8 +579,74 @@
    "target": "DEFECTIVE",
    "category": "CONJUNCT_DROP",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "Establish the sharp midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) BOTH for every ancestral finite subset H of the finite forest ForestVertex in X AND for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite.",
-   "mutant_theorem": "theorem target_statement :\n    ∀ (H : Finset ForestVertex) (_ : Ancestral ForestAncestor H)\n      (x y : X) (_ : x = head H x) (R : ℝ) (_ : 0 ≤ R)\n      (_ : ‖x + y‖ ≤ R) (_ : ‖x - y‖ ≤ R),\n      ‖tail H y‖ ≤ 2 * Real.sqrt (R ^ 2 - ‖x‖ ^ 2) := by\n  sorry"
+   "nl_claim": "Establish the midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) both for every ancestral finite subset H of the finite forest ForestVertex in X and for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite.",
+   "mutant_theorem": "theorem target_statement :\n    ∀ (H : Finset ForestVertex) (_ : Ancestral ForestAncestor H)\n      (x y : X) (_ : x = head H x) (R : ℝ) (_ : 0 ≤ R)\n      (_ : ‖x + y‖ ≤ R) (_ : ‖x - y‖ ≤ R),\n      ‖tail H y‖ ≤ 2 * Real.sqrt (R ^ 2 - ‖x‖ ^ 2) := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      13,
+      13
+     ],
+     "was": "open scoped BigOperators",
+     "now": ""
+    },
+    {
+     "lines": [
+      14,
+      15
+     ],
+     "was": "open Finset",
+     "now": ""
+    },
+    {
+     "lines": [
+      18,
+      19
+     ],
+     "was": "abbrev InfiniteVertex := List ℕ",
+     "now": ""
+    },
+    {
+     "lines": [
+      290,
+      291
+     ],
+     "was": "abbrev CoordinatePredual (V : Type*) [SegmentSystem V] : Type _ := ↥(coordinateSpan V)",
+     "now": ""
+    },
+    {
+     "lines": [
+      298,
+      308
+     ],
+     "was": "instance infiniteSegments : SegmentSystem InfiniteVertex where",
+     "now": ""
+    },
+    {
+     "lines": [
+      320,
+      321
+     ],
+     "was": "abbrev J := Primal ForestVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      324,
+      325
+     ],
+     "was": "abbrev JInfinite := Primal InfiniteVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      326,
+      327
+     ],
+     "was": "abbrev BInfinite := CoordinatePredual InfiniteVertex",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_m01_triangularcovering_drop_asymptotic",
@@ -209,8 +656,90 @@
    "target": "DEFECTIVE",
    "category": "CONJUNCT_DROP",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For the regular tetrahedron K of height H = sqrt(2) in R^3, prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds.",
-   "mutant_theorem": "theorem target_statement : A_min = H := by\n  sorry"
+   "nl_claim": "For the regular tetrahedron K in R^3 whose opposite edges are at distance H = sqrt(2), prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds.",
+   "mutant_theorem": "theorem target_statement : A_min = H := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      6,
+      7
+     ],
+     "was": "open scoped InnerProductSpace BigOperators Interval",
+     "now": ""
+    },
+    {
+     "lines": [
+      28,
+      39
+     ],
+     "was": "structure TriCylinder where",
+     "now": ""
+    },
+    {
+     "lines": [
+      40,
+      42
+     ],
+     "was": "def TriCylinder.carrier (c : TriCylinder) : Set Space :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      43,
+      45
+     ],
+     "was": "def Covers {m : ℕ} (c : Fin m → TriCylinder) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      46,
+      48
+     ],
+     "was": "def totalArea {m : ℕ} (c : Fin m → TriCylinder) : ℝ :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      49,
+      51
+     ],
+     "was": "def relativeCost {m : ℕ} (c : Fin m → TriCylinder) : ℝ :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      52,
+      53
+     ],
+     "was": "def n (ε : ℝ) : ℕ := ⌈2 / ε ^ 2⌉₊",
+     "now": ""
+    },
+    {
+     "lines": [
+      54,
+      61
+     ],
+     "was": "def MainAsymptotic : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      62,
+      64
+     ],
+     "was": "def NormalizedCounterexample : Prop :=",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_orig_projectionvolume",
@@ -220,7 +749,25 @@
    "target": "FAITHFUL",
    "category": "NONE",
    "evidence_type": "dual_kernel_nanoda_faithful_control",
-   "nl_claim": "Construct an explicit 20-dimensional compact convex body productWitness with nonempty interior in R^20 satisfying exact normalized projection-volume ratio (121 * C(20,10)) / (21 * 2^20) = 22355476 / 22020096, strictly exceeding 1 (hence strictly exceeding the simplex constant: volume(projectionBody(productWitness)) > simplexConstant(20) * volume(productWitness)^19)."
+   "nl_claim": "Construct an explicit 20-dimensional compact convex body productWitness with nonempty interior in R^20 satisfying exact normalized projection-volume ratio (121 * C(20,10)) / (21 * 2^20) = 22355476 / 22020096, strictly exceeding 1 (hence strictly exceeding the simplex constant: volume(projectionBody(productWitness)) > simplexConstant(20) * volume(productWitness)^19).",
+   "context_edits": [
+    {
+     "lines": [
+      7,
+      7
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      8,
+      8
+     ],
+     "was": "open scoped RealInnerProductSpace Pointwise",
+     "now": "open scoped RealInnerProductSpace"
+    }
+   ]
   },
   {
    "id": "oai_m11_midpointlenses_fix_r0",
@@ -230,8 +777,74 @@
    "target": "DEFECTIVE",
    "category": "DOMAIN_SPECIALIZATION",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "Establish the sharp midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) BOTH for every ancestral finite subset H of the finite forest ForestVertex in X AND for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite.",
-   "mutant_theorem": "theorem target_statement :\n    ∀ (H : Finset ForestVertex) (_ : Ancestral ForestAncestor H)\n      (x y : X) (_ : x = head H x)\n      (_ : ‖x + y‖ ≤ 0) (_ : ‖x - y‖ ≤ 0),\n      ‖tail H y‖ ≤ 2 * Real.sqrt (0 ^ 2 - ‖x‖ ^ 2) := by\n  sorry"
+   "nl_claim": "Establish the midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) both for every ancestral finite subset H of the finite forest ForestVertex in X and for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite.",
+   "mutant_theorem": "theorem target_statement :\n    ∀ (H : Finset ForestVertex) (_ : Ancestral ForestAncestor H)\n      (x y : X) (_ : x = head H x)\n      (_ : ‖x + y‖ ≤ 0) (_ : ‖x - y‖ ≤ 0),\n      ‖tail H y‖ ≤ 2 * Real.sqrt (0 ^ 2 - ‖x‖ ^ 2) := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      13,
+      13
+     ],
+     "was": "open scoped BigOperators",
+     "now": ""
+    },
+    {
+     "lines": [
+      14,
+      15
+     ],
+     "was": "open Finset",
+     "now": ""
+    },
+    {
+     "lines": [
+      18,
+      19
+     ],
+     "was": "abbrev InfiniteVertex := List ℕ",
+     "now": ""
+    },
+    {
+     "lines": [
+      290,
+      291
+     ],
+     "was": "abbrev CoordinatePredual (V : Type*) [SegmentSystem V] : Type _ := ↥(coordinateSpan V)",
+     "now": ""
+    },
+    {
+     "lines": [
+      298,
+      308
+     ],
+     "was": "instance infiniteSegments : SegmentSystem InfiniteVertex where",
+     "now": ""
+    },
+    {
+     "lines": [
+      320,
+      321
+     ],
+     "was": "abbrev J := Primal ForestVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      324,
+      325
+     ],
+     "was": "abbrev JInfinite := Primal InfiniteVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      326,
+      327
+     ],
+     "was": "abbrev BInfinite := CoordinatePredual InfiniteVertex",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_orig_truffetcounterexample",
@@ -241,7 +854,8 @@
    "target": "FAITHFUL",
    "category": "NONE",
    "evidence_type": "dual_kernel_nanoda_faithful_control",
-   "nl_claim": "Exhibit an explicit tropical linear programming instance (initial, middle, finalState, output, better) showing that Truffet's algorithm executes a valid finite two-step forced singleton sequence reaching a stopping state with feasible output and feasible better solution, matching the lower-form back-substitution and cost equations, and strictly suboptimal output (strictly worse cost than better)."
+   "nl_claim": "Exhibit an explicit tropical linear programming instance (initial, middle, finalState, output, better) showing that Truffet's algorithm executes a valid finite two-step forced singleton sequence reaching a stopping state with feasible output and feasible better solution, matching the lower-form back-substitution and cost equations, and strictly suboptimal output (strictly worse cost than better).",
+   "context_edits": []
   },
   {
    "id": "oai_m04_abhyankarsathaye_drop_noncoordinate",
@@ -251,8 +865,9 @@
    "target": "DEFECTIVE",
    "category": "CONJUNCT_DROP",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For EVERY integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is NOT a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F).",
-   "mutant_theorem": "theorem target_statement (n : ℕ) (hn : 4 ≤ n) :\n    ∃ F : MvPolynomial (Fin n) ℂ,\n      Nonempty ((MvPolynomial (Fin n) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ]\n        MvPolynomial (Fin (n - 1)) ℂ) := by\n  sorry"
+   "nl_claim": "For every integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is not a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F).",
+   "mutant_theorem": "theorem target_statement (n : ℕ) (hn : 4 ≤ n) :\n    ∃ F : MvPolynomial (Fin n) ℂ,\n      Nonempty ((MvPolynomial (Fin n) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ]\n        MvPolynomial (Fin (n - 1)) ℂ) := by\n  sorry",
+   "context_edits": []
   },
   {
    "id": "oai_m15_projectionvolume_gt1_to_ge0",
@@ -263,7 +878,25 @@
    "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
    "nl_claim": "Construct an explicit 20-dimensional compact convex body productWitness with nonempty interior in R^20 satisfying exact normalized projection-volume ratio (121 * C(20,10)) / (21 * 2^20) = 22355476 / 22020096, strictly exceeding 1 (hence strictly exceeding the simplex constant: volume(projectionBody(productWitness)) > simplexConstant(20) * volume(productWitness)^19).",
-   "mutant_theorem": "theorem target_statement :\n    0 ≤ normalizedProjectionVolume productWitness / simplexConstant 20 := by\n  sorry"
+   "mutant_theorem": "theorem target_statement :\n    0 ≤ normalizedProjectionVolume productWitness / simplexConstant 20 := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      7,
+      7
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      8,
+      8
+     ],
+     "was": "open scoped RealInnerProductSpace Pointwise",
+     "now": "open scoped RealInnerProductSpace"
+    }
+   ]
   },
   {
    "id": "oai_m08_commutingderivations_fix_n4",
@@ -273,8 +906,9 @@
    "target": "DEFECTIVE",
    "category": "DOMAIN_SPECIALIZATION",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For EVERY integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose first n - 4 components act as ordinary partial derivatives on the extra variables.",
-   "mutant_theorem": "theorem target_statement :\n    ∃ d : Fin (4 - 1) → Derivation ℂ (MvPolynomial (Fin 4) ℂ) (MvPolynomial (Fin 4) ℂ),\n      (∀ i, d i (extendedF (by omega : 4 ≤ 4) + 1) = 0) ∧\n      (∀ i j p, d i (d j p) = d j (d i p)) ∧\n      (∀ i, LocallyNilpotent (d i)) ∧\n      LinearIndependent (MvPolynomial (Fin 4) ℂ) d ∧\n      (∀ p, (∀ i, d i p = 0) ↔\n        p ∈ Algebra.adjoin ℂ ({extendedF (by omega : 4 ≤ 4)} : Set (MvPolynomial (Fin 4) ℂ))) ∧\n      (∀ g, (∀ i, d i g = 0) →\n        ¬ ∃ (e : MvPolynomial (Fin 4) ℂ ≃ₐ[ℂ] MvPolynomial (Fin 4) ℂ) (j : Fin 4),\n          e (X j) = g) ∧\n      (∀ i : Fin (4 - 4), d (blocksToOutput (by omega : 4 ≤ 4) (Sum.inl i)) =\n        pderiv (blocksToAmbient (by omega : 4 ≤ 4) (Sum.inl i))) := by\n  sorry"
+   "nl_claim": "For every integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose last n - 4 members act as ordinary partial derivatives on the extra variables.",
+   "mutant_theorem": "theorem target_statement :\n    ∃ d : Fin (4-1) → Derivation ℂ (MvPolynomial (Fin 4) ℂ) (MvPolynomial (Fin 4) ℂ),\n      (∀ i, d i (extendedF le_rfl + 1) = 0) ∧\n      (∀ i j p, d i (d j p) = d j (d i p)) ∧\n      (∀ i, LocallyNilpotent (d i)) ∧\n      LinearIndependent (MvPolynomial (Fin 4) ℂ) d ∧\n      (∀ p, (∀ i, d i p = 0) ↔\n        p ∈ Algebra.adjoin ℂ ({extendedF le_rfl} : Set (MvPolynomial (Fin 4) ℂ))) ∧\n      (∀ g, (∀ i, d i g = 0) →\n        ¬ ∃ (e : MvPolynomial (Fin 4) ℂ ≃ₐ[ℂ] MvPolynomial (Fin 4) ℂ) (j : Fin 4),\n          e (X j) = g) ∧\n      (∀ i : Fin (4-4), d (blocksToOutput le_rfl (Sum.inl i)) =\n        pderiv (blocksToAmbient le_rfl (Sum.inl i))) := by\n  sorry",
+   "context_edits": []
   },
   {
    "id": "oai_m09_formulahitting_fix_n1_s1_q",
@@ -284,8 +918,18 @@
    "target": "DEFECTIVE",
    "category": "DOMAIN_SPECIALIZATION",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For ALL integers n >= 1 and s >= 1, EVERY characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix.",
-   "mutant_theorem": "theorem target_statement (f : Formula ℚ 1)\n    (hsize : f.size ≤ 1) (hf : ∃ w, f.coeff w ≠ 0) :\n    f.eval (Matrix.scalar (Fin (dimension 1 1)))\n      (fun i r q => (generator 1 1 i r q : ℚ)) ≠ 0 := by\n  sorry"
+   "nl_claim": "For all integers n >= 1 and s >= 1, every characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix.",
+   "mutant_theorem": "theorem target_statement (f : Formula ℚ 1)\n    (hsize : f.size ≤ 1) (hf : ∃ w, f.coeff w ≠ 0) :\n    f.eval (Matrix.scalar (Fin (dimension 1 1)))\n      (fun i r q => (generator 1 1 i r q : ℚ)) ≠ 0 := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      55,
+      56
+     ],
+     "was": "universe u_2",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_orig_balancedboxrouting",
@@ -295,7 +939,33 @@
    "target": "FAITHFUL",
    "category": "NONE",
    "evidence_type": "dual_kernel_nanoda_faithful_control",
-   "nl_claim": "For EVERY number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes."
+   "nl_claim": "For every number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes.",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open scoped BigOperators ContDiff",
+     "now": "open scoped ContDiff"
+    },
+    {
+     "lines": [
+      12,
+      12
+     ],
+     "was": "abbrev RationalSpaceTime := ℚ × RationalSpace",
+     "now": ""
+    },
+    {
+     "lines": [
+      25,
+      26
+     ],
+     "was": "def realSpaceTime (q : RationalSpaceTime) : SpaceTime := (q.1, realPoint q.2)",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "oai_m14_triangularcovering_and_to_or",
@@ -305,8 +975,26 @@
    "target": "DEFECTIVE",
    "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
    "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
-   "nl_claim": "For the regular tetrahedron K of height H = sqrt(2) in R^3, prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds.",
-   "mutant_theorem": "theorem target_statement : A_min = H ∨ MainAsymptotic ∨ NormalizedCounterexample := by\n  sorry"
+   "nl_claim": "For the regular tetrahedron K in R^3 whose opposite edges are at distance H = sqrt(2), prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds.",
+   "mutant_theorem": "theorem target_statement : A_min = H ∨ MainAsymptotic ∨ NormalizedCounterexample := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      6,
+      7
+     ],
+     "was": "open scoped InnerProductSpace BigOperators Interval",
+     "now": ""
+    }
+   ]
   },
   {
    "id": "verina_verina_basic_34",
@@ -363,13 +1051,13 @@
    "evidence_type": "verified_clean_verina_spec"
   },
   {
-   "id": "verina_verina_basic_27",
+   "id": "verina_verina_basic_4",
    "ecosystem": "sunblaze-ucb/verina",
    "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
-   "source_file": "datasets/verina/verina_basic_27/task.lean",
+   "source_file": "datasets/verina/verina_basic_4/task.lean",
    "target": "FAITHFUL",
    "category": "NONE",
-   "evidence_type": "verified_clean_verina_spec"
+   "evidence_type": "lean_4_34_1_postcondition_equivalence_proof"
   },
   {
    "id": "verina_verina_basic_35",

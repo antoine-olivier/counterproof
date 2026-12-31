@@ -2,7 +2,8 @@
 
 Every ``lean_statement`` is derived from the complete upstream file at a pinned
 commit. ``sample_spec.json`` stores what cannot be derived: labels, hand-written
-claims, mutated theorems, and the SHA-256 of every upstream file.
+claims, mutated theorems, the context commands each ``openai/math`` theorem does not
+need (found by ``lean/ContextTool.lean``), and the SHA-256 of every upstream file.
 
     python tools/build_samples.py --check    # rebuild and compare, write nothing
     python tools/build_samples.py            # rebuild and write data files
@@ -20,6 +21,7 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 from urllib.request import urlopen
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -74,10 +76,31 @@ def render_openai(source: str, mutant_theorem: str | None) -> str:
     The informal docstring of the theorem is removed because it restates the claim.
     """
     match = _single(THEOREM, source, "openai/math theorem")
-    theorem = mutant_theorem or f"theorem {NEUTRAL_NAME}{match['rest']}"
+    # One upstream theorem ends in a term `sorry`; no mutant does, so align it.
+    rest = re.sub(r":=\n([ \t]*)sorry$", r":= by\n\1sorry", match["rest"])
+    theorem = mutant_theorem or f"theorem {NEUTRAL_NAME}{rest}"
     if not theorem.startswith(f"theorem {NEUTRAL_NAME}"):
         raise ValueError("theorem must use the neutral name")
     return (source[: match.start()] + theorem + source[match.end() :]).strip()
+
+
+def reduce_context(full: str, edits: list[dict[str, Any]]) -> str:
+    """Drop the context commands that the theorem does not need.
+
+    Each edit replaces the 1-based line range ``lines`` by ``now``. ``was`` repeats
+    the first replaced line, so that a shifted edit fails instead of cutting text.
+    """
+    lines = full.split("\n")
+    previous = len(lines) + 1
+    for edit in reversed(edits):
+        first, last = edit["lines"]
+        if not 1 <= first <= last < previous:
+            raise ValueError(f"context edits overlap or are unsorted at line {first}")
+        if lines[first - 1] != edit["was"]:
+            raise ValueError(f"context edit does not match line {first}")
+        lines[first - 1 : last] = [edit["now"]] if edit["now"] else []
+        previous = first
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def render_putnam(source: str) -> tuple[str, str]:
@@ -86,17 +109,19 @@ def render_putnam(source: str) -> tuple[str, str]:
     return match[1], (source[: match.start()] + source[match.end() :]).strip()
 
 
-def _description_path(entry: dict[str, str]) -> str:
-    return entry["source_file"].rsplit("/", 1)[0] + "/description.txt"
+def _description_path(entry: dict[str, Any]) -> str:
+    return str(entry["source_file"]).rsplit("/", 1)[0] + "/description.txt"
 
 
-def build_record(entry: dict[str, str], files: dict[str, str]) -> dict[str, str]:
+def build_record(entry: dict[str, Any], files: dict[str, str]) -> dict[str, str]:
     """Build one dataset record from its spec entry and its upstream files."""
     source = files[entry["source_file"]]
     ecosystem = entry["ecosystem"]
     claim = entry.get("nl_claim", "")
     if ecosystem == "openai/math":
-        lean = render_openai(source, entry.get("mutant_theorem"))
+        lean = reduce_context(
+            render_openai(source, entry.get("mutant_theorem")), entry["context_edits"]
+        )
     elif ecosystem == "sunblaze-ucb/verina":
         lean = render_verina(source)
         claim = files[_description_path(entry)].strip()
@@ -117,7 +142,7 @@ def build_record(entry: dict[str, str], files: dict[str, str]) -> dict[str, str]
     }
 
 
-def needed_files(entry: dict[str, str]) -> list[tuple[str, str, str]]:
+def needed_files(entry: dict[str, Any]) -> list[tuple[str, str, str]]:
     """List the ``(repository, commit, path)`` triples one sample depends on."""
     paths = [entry["source_file"]]
     if entry["ecosystem"] == "sunblaze-ucb/verina":
@@ -134,9 +159,10 @@ def _read(key: tuple[str, str, str], sources: Path | None) -> bytes:
         return bytes(response.read())
 
 
-def build(sources: Path | None = None) -> bytes:
-    """Return the exact bytes of ``samples.jsonl``; fail closed on source drift."""
-    spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+def load_sources(
+    spec: dict[str, Any], sources: Path | None
+) -> dict[str, dict[str, str]]:
+    """Read every upstream file, by repository and path; fail closed on source drift."""
     keys = sorted({key for entry in spec["samples"] for key in needed_files(entry)})
     with ThreadPoolExecutor(max_workers=8) as pool:
         blobs = dict(zip(keys, pool.map(lambda key: _read(key, sources), keys)))
@@ -146,6 +172,13 @@ def build(sources: Path | None = None) -> bytes:
         if digest != spec["source_sha256"].get(f"{repo}@{commit}:{path}"):
             raise ValueError(f"source drift for {repo}@{commit}:{path}")
         files.setdefault(repo, {})[path] = blob.decode("utf-8").replace("\r\n", "\n")
+    return files
+
+
+def build(sources: Path | None = None) -> bytes:
+    """Return the exact bytes of ``samples.jsonl``."""
+    spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+    files = load_sources(spec, sources)
     lines = []
     for entry in spec["samples"]:
         try:
