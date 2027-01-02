@@ -1,6 +1,16 @@
 ﻿param(
-    [string]$LeanExe = 'C:\Users\antoi\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe'
+    [string]$LeanExe = ""
 )
+
+if (-not $LeanExe) {
+    $homeDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $env:HOME }
+    $candidate = Join-Path $homeDir '.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe'
+    if (Test-Path $candidate) {
+        $LeanExe = $candidate
+    } else {
+        $LeanExe = 'lean'
+    }
+}
 
 $ErrorActionPreference = 'Stop'
 

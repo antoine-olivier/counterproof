@@ -12,8 +12,21 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-const LEAN_4_36_BIN: &str =
-    r"C:\Users\antoi\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe";
+fn lean_4_36_bin() -> PathBuf {
+    if let Ok(p) = std::env::var("COUNTERPROOF_LEAN_BIN") {
+        return PathBuf::from(p);
+    }
+    let home = std::env::var("USERPROFILE")
+        .or_else(|_| std::env::var("HOME"))
+        .unwrap_or_default();
+    let bin = if cfg!(windows) { "lean.exe" } else { "lean" };
+    PathBuf::from(home)
+        .join(".elan")
+        .join("toolchains")
+        .join("leanprover--lean4---v4.36.0")
+        .join("bin")
+        .join(bin)
+}
 
 static E2E_SEQ: AtomicU64 = AtomicU64::new(0);
 
@@ -92,9 +105,11 @@ struct DeclJson {
 }
 
 fn run_audit_on(dir: &Path) -> (bool, AuditJson) {
+    let lean_bin = lean_4_36_bin();
     assert!(
-        Path::new(LEAN_4_36_BIN).is_file(),
-        "Lean 4.36 binary not found at {LEAN_4_36_BIN}"
+        lean_bin.is_file(),
+        "Lean 4.36 binary not found at {}",
+        lean_bin.display()
     );
     let out = Command::new(bin_path())
         .args([
@@ -102,7 +117,7 @@ fn run_audit_on(dir: &Path) -> (bool, AuditJson) {
             dir.to_str().unwrap(),
             "--trusted-local",
             "--lean-bin",
-            LEAN_4_36_BIN,
+            lean_bin.to_str().unwrap(),
             "--cp-extract",
             cp_extract_path().to_str().unwrap(),
         ])
@@ -121,13 +136,14 @@ fn run_audit_on(dir: &Path) -> (bool, AuditJson) {
 fn audit_refuses_without_trusted_local_or_sandbox_bwrap() {
     let ws = stage_fixture("01_faithful.lean");
 
+    let lean_bin = lean_4_36_bin();
     // 1. CLI refusal (Astra C3 fail-closed).
     let out = Command::new(bin_path())
         .args([
             "audit",
             ws.path().to_str().unwrap(),
             "--lean-bin",
-            LEAN_4_36_BIN,
+            lean_bin.to_str().unwrap(),
             "--cp-extract",
             cp_extract_path().to_str().unwrap(),
         ])
@@ -146,7 +162,7 @@ fn audit_refuses_without_trusted_local_or_sandbox_bwrap() {
     // 2. Library-level refusal.
     let cfg = ExtractConfig {
         mode: ExecutionMode::Refused,
-        lean_bin: PathBuf::from(LEAN_4_36_BIN),
+        lean_bin,
         cp_extract_path: cp_extract_path(),
         timeout_per_file: DEFAULT_EXTRACT_TIMEOUT,
     };
@@ -287,6 +303,7 @@ fn audit_e2e_keygen_audit_receipt_verify_chain() {
         .expect("run keygen");
     assert!(kg.status.success(), "keygen failed: {:?}", kg);
 
+    let lean_bin = lean_4_36_bin();
     // 2. audit --trusted-local --sarif --receipt --sign-key
     let au = Command::new(bin_path())
         .args([
@@ -294,7 +311,7 @@ fn audit_e2e_keygen_audit_receipt_verify_chain() {
             ws.path().to_str().unwrap(),
             "--trusted-local",
             "--lean-bin",
-            LEAN_4_36_BIN,
+            lean_bin.to_str().unwrap(),
             "--cp-extract",
             cp_extract_path().to_str().unwrap(),
             "--sarif",
