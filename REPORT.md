@@ -4,7 +4,7 @@ We audited eight public collections of machine-checked mathematics and verified 
 
 ## Key Findings at Exact Scale
 
-**Code:** `v1.0.0` · **Preprint:** `v2` (18 pp.) · **Eval dataset:** `3-A` (`0 / 24` edited `openai/math` samples retain unused declarations, SHA-256 `3ee83b68…0382`)
+**Code:** `v1.0.0` · **Preprint:** `v1.0` (18 pp.) · **Eval dataset:** `3-A` (`0 / 24` edited `openai/math` samples retain unused declarations, SHA-256 `3ee83b68…0382`)
 
 *Quick glossary:* **NanoDa** = independent Rust proof kernel; **kappa** = inter-model agreement (`1.0` = exact); **`sorry`/`admit`** = placeholders skipping a proof; **`native_decide`** = compiler-trusted tactic bypassing the kernel; **`opaque`** = hidden definition.
 
@@ -273,13 +273,26 @@ Recent autoformalization benchmarks evaluate semantic equivalence between inform
 
 Counterproof complements these studies by auditing eight pinned 2026 Lean 4 repositories across seven units. It combines forced external Rust kernel replay with negative controls, standalone pure-kernel counterexamples, static linting, and an Inspect AI evaluation suite.
 
-Five explicit boundaries govern Counterproof **v2** (code `v1.0.0`, preprint `v2`, eval `3-A`):
+Five explicit boundaries govern Counterproof **v1.0** (code `v1.0.0`, preprint `v1.0`, eval `3-A`):
 
 1. **Denominators and selected strata:** The six DeepMind strata (`148 / 570` keyword entries) and `40` unflagged papers are structured cohorts, not corpus-wide probability estimates. Exact denominators stay separate: `10 / 148` lexical errors, `71 / 138` major errata with drift, `71 / 133` without drift, `1 / 40` undocumented claim-level gap (`2607.11781v1`), `3 / 40` documented Formalization Notes missed by keyword filtering, `2 / 40` README-vs-Lean mismatches, and `0 / 138` false non-lexical refutations.
 2. **Distinct audit dimensions:** Statement fidelity, proof foundations, author disclosure, and catalog indexing are reported separately rather than merged into one score or cross-lab ranking. Catalog omissions are never interpreted as concealment.
 3. **Calibration limits and pending upstream rulings:** Inter-family Cohen's kappa measures model consistency, not independent human ground truth (`0.814` DeepMind `N = 80`, `0.697` full OpenAI `N = 76`, `0.935` shuffled Wave-2 `n = 30`, `1.000` planted mutants `n = 24`; `16 / 16` synthetic recall is not a population recall bound). External maintainer rulings stay open on `verina#29` / [`verina#30`](https://github.com/sunblaze-ucb/verina/pull/30), `PutnamBench#378` / [`PutnamBench#379`](https://github.com/trishullab/PutnamBench/pull/379), `IMO2026#3`, and the Inspect Register submission.
 4. **Scoped OpenAI replay:** Live Lean 4.34.1 and NanoDa 0.4.19 verified `39 / 41` attempted targets up to `199,697` lines, plus Lean-only `Price.Global`. Our `70 / 70` negative control backs those `39 / 456` passes. Global transitive `OAI.*` sharing across all `456` challenges measured `53,218,983 / 37,917,704 = 1.40x`, below `2.0x`, leaving `417` challenges on static scans and statement audits.
 5. **Version-pin drift on live benchmarks:** External benchmarks evolve continuously; `verina_advanced_76` was repaired before commit `66b3ce5`, and `PutnamBench` already carries open pull requests `#362`–`#372`. Every finding is pinned to a 40-character commit SHA and must be re-checked against upstream `HEAD`.
+
+---
+
+### 2027-01-02 Extension — `formal-papers-2026` (`1159bbb`, `4,838` entries, post-Codex)
+
+*Status: targeted post-Codex adjudications applied (`SOUS RÉSERVE`, all 4 targeted reserves resolved; not a full double-blind re-annotation of all `2,109` units). Counts above remain the peer-frozen v1.0 baseline.*
+
+- **Rust static scan (`N = 1,000` uniform, Jan–Nov 2026, no Dec):** `1,000/1,000` scanned (`8,528` `.lean` files, `424,653` declarations), `0` `sorry`/`axiom`/`native_decide`/`unsafe` alerts. The `4` initial `CP002:AMBIGUOUS_SYNTAX` failures (`2602.17900`, `2603.08929`, `2606.29389`, `2607.23443`) were lexer false positives on standard Lean 4 `BitVec` radix literals (`0x...#64`, `0b...#6`). Fixed in `src/scan.rs` (`is_lean_radix_literal`, `43/43` Rust tests passing) → **`4/4` re-scanned `indeterminate` (`findings_count = 0`, `EXIT=0`)**.
+- **Blind `.tex` audit (`667` unique flagged papers / `2,109` unique units, `0` pairwise overlaps, `638/638 = 100%` of flagged papers in `N = 1,000` + `29` from `audit38`):**
+  - **`V1_pure100` (Jan–Oct 2026, unbiased uniform flagged ref.):** **`41/100` (`41.0%`)** papers with ≥ 1 `INVALIDATES_RESULT` unit (`96/319` units). The `4` flagged `PaperLib.` papers added outside the stride contribute `2/4` (`50.0%`, `6/12` units); all counterexamples rely only on standard Lean axioms.
+  - **Size/density-selected cohorts (never extrapolate to full repo):** Wave 2 Top 120 = `92/120` (`76.7%`); Wave 3 next 120 = `66/120` (`55.0%`); Wave 4 remaining 231 non-`D_FALLBACK` = `104/231` (`45.0%`); `D_FALLBACK` 54 = `0/54` (`0.0%`, `52` benign + `2` `MATHEMATICAL_ERROR`).
+  - **Combined (`2,109` units, `1,902` non-benign; units ≠ distinct theorems):** `664` `INVALIDATES_RESULT` (`326/667 = 48.9%` papers), `1,110` `MATHEMATICAL_ERROR` (`58.4%`), `373` `IMPLICIT_HYPOTHESIS`, `326` `TYPO_NOTATION`, `91` `PROOF_GAP`, `207` `NOT_A_DISCREPANCY`, **`0` `AI_TRANSLATION_DRIFT`** (`2603.24317#2` reclassified to `MATHEMATICAL_ERROR` per Codex), `2` `INCONNU` (`2601.07071`, PDF-only arXiv upload).
+- **Unflagged control (`unflagged30`, deterministic stride over `362` unflagged papers):** `26/30` (`86.7%`) `CLEAN_NO_FLAG_FOUND`, `3/30` (`10.0%`) local `FALSE_NEGATIVE_DISCREPANCY` (`2605.02988`, `2605.14596`, `2609.37197` — all `LOCAL_FORMULA_OR_SCOPE`, **`0` `INVALIDATES_RESULT` missed**), `1/30` (`3.3%`) `AMBIGUOUS_OR_INCONNU` (`2608.09866`).
 
 ---
 
@@ -322,7 +335,7 @@ python reproduce.py
 
 #### Full AI Assistance Disclosure
 
-This independent research audit was directed by **Antoine Olivier**, Independent Researcher, ORCID `0009-0009-9710-3682`, scientific contact `antoineolivier@keplercircle.org`, Zenodo `v2` DOI [`10.5281/zenodo.25702012`](https://doi.org/10.5281/zenodo.25702012) (Concept DOI [`10.5281/zenodo.25158693`](https://doi.org/10.5281/zenodo.25158693)), under strict cross-family separation:
+This independent research audit was directed by **Antoine Olivier**, Independent Researcher, ORCID `0009-0009-9710-3682`, scientific contact `antoineolivier@keplercircle.org`, Zenodo `v1.0` DOI [`10.5281/zenodo.25702012`](https://doi.org/10.5281/zenodo.25702012) (Concept DOI [`10.5281/zenodo.25158693`](https://doi.org/10.5281/zenodo.25158693)), under strict cross-family separation:
 
 - **Gemini 4 Neon:** Built deterministic fetchers, static scanners, `code/counterproof_lint.py`, `evals/formal_spec_integrity/`, and all 13 offline witness scripts totaling `168` witnesses. Executed primary passes across 6 DeepMind strata, `456` OpenAI challenges, `189` Verina tasks, `672` PutnamBench files, `6` IMO 2026 problems, `8,353` commits, and `3` blind mutant waves.
 - **Anthropic Claude Opus 5.5, Sonnet 5.5, and Fable 5.2:** Executed strictly blind cross-family audits on raw arXiv LaTeX and pinned Lean snapshots. Covered `80` DeepMind pairs, `40` unflagged `Verified` papers, `76` OpenAI pairs, and `3` zero-sibling planted-mutant waves totaling `24` items.
