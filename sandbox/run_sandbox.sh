@@ -22,11 +22,12 @@ SIGN_KEY=""
 POLICY="strict"
 MATHLIB_STORE="${COUNTERPROOF_MATHLIB_STORE:-/store/mathlib}"
 CP_EXTRACT="${COUNTERPROOF_EXTRACT:-/opt/counterproof/lean/CpExtract.lean}"
-LEAN_BIN="${COUNTERPROOF_LEAN_BIN:-/opt/elan/bin/lean}"
-LAKE_BIN="${COUNTERPROOF_LAKE_BIN:-/opt/elan/bin/lake}"
+ELAN_ROOT="${ELAN_HOME:-/opt/elan}"
+LEAN_BIN="${COUNTERPROOF_LEAN_BIN:-$ELAN_ROOT/bin/lean}"
+LAKE_BIN="${COUNTERPROOF_LAKE_BIN:-$ELAN_ROOT/bin/lake}"
 LEAN4EXPORT_BIN="${COUNTERPROOF_LEAN4EXPORT_BIN:-/usr/local/bin/lean4export}"
 NANODA_BIN="${COUNTERPROOF_NANODA_BIN:-/usr/local/bin/nanoda_bin}"
-LEANCHECKER_BIN="${COUNTERPROOF_LEANCHECKER_BIN:-/opt/elan/bin/leanchecker}"
+LEANCHECKER_BIN="${COUNTERPROOF_LEANCHECKER_BIN:-$ELAN_ROOT/bin/leanchecker}"
 COUNTERPROOF_BIN="${COUNTERPROOF_BIN:-/usr/local/bin/counterproof}"
 TIMEOUT_SECS="${COUNTERPROOF_TIMEOUT_SECS:-300}"
 
@@ -119,12 +120,13 @@ if [[ -f "$MERGED_DIR/lakefile.toml" ]]; then
     --unshare-net \
     --die-with-parent \
     --clearenv \
-    --setenv PATH "/opt/elan/bin:/usr/local/bin:/usr/bin:/bin" \
+    --setenv PATH "$ELAN_ROOT/bin:/usr/local/bin:/usr/bin:/bin" \
+    --setenv ELAN_HOME "$ELAN_ROOT" \
     --setenv HOME "/tmp" \
     --ro-bind /usr /usr \
     --ro-bind /lib /lib \
     --ro-bind-try /lib64 /lib64 \
-    --ro-bind /opt/elan /opt/elan \
+    --ro-bind "$ELAN_ROOT" "$ELAN_ROOT" \
     --bind "$MERGED_DIR" /work \
     --tmpfs /tmp \
     --proc /proc \
@@ -141,25 +143,44 @@ mkdir -p "$OUT_DIR/extract"
 
 # 3a. Export `.export` artifact if lean4export is present.
 EXPORT_PATH="$OUT_DIR/extract/project.export"
-if [[ -x "$LEAN4EXPORT_BIN" ]]; then
-  timeout "$TIMEOUT_SECS" bwrap \
-    --unshare-all \
-    --unshare-net \
-    --die-with-parent \
-    --clearenv \
-    --setenv PATH "/opt/elan/bin:/usr/local/bin:/usr/bin:/bin" \
-    --setenv HOME "/tmp" \
-    --ro-bind /usr /usr \
-    --ro-bind /lib /lib \
-    --ro-bind-try /lib64 /lib64 \
-    --ro-bind /opt/elan /opt/elan \
-    --ro-bind "$MERGED_DIR" /work \
-    --bind "$OUT_DIR/extract" /out \
-    --tmpfs /tmp \
-    --proc /proc \
-    --dev /dev \
-    --chdir /work \
-    -- sh -c "$LEAN4EXPORT_BIN > /out/project.export" || true
+if [[ -x "$LEAN4EXPORT_BIN" && -d "$MERGED_DIR/.lake/build/lib/lean" ]]; then
+  WORK_LEAN_PATH="/work/.lake/build/lib/lean"
+  for pkg in "$MERGED_DIR"/.lake/packages/*; do
+    if [[ -d "$pkg/.lake/build/lib/lean" ]]; then
+      WORK_LEAN_PATH="$WORK_LEAN_PATH:/work/.lake/packages/$(basename "$pkg")/.lake/build/lib/lean"
+    elif [[ -d "$pkg/build/lib/lean" ]]; then
+      WORK_LEAN_PATH="$WORK_LEAN_PATH:/work/.lake/packages/$(basename "$pkg")/build/lib/lean"
+    fi
+  done
+  EXPORT_MODS=()
+  while IFS= read -r -d '' olean; do
+    rel="${olean#$MERGED_DIR/.lake/build/lib/lean/}"
+    mod="${rel%.olean}"
+    EXPORT_MODS+=("${mod//\//.}")
+  done < <(find "$MERGED_DIR/.lake/build/lib/lean" -name '*.olean' -print0 | sort -z)
+  if [[ "${#EXPORT_MODS[@]}" -gt 0 ]]; then
+    timeout "$TIMEOUT_SECS" bwrap \
+      --unshare-all \
+      --unshare-net \
+      --die-with-parent \
+      --clearenv \
+      --setenv PATH "$ELAN_ROOT/bin:/usr/local/bin:/usr/bin:/bin" \
+      --setenv ELAN_HOME "$ELAN_ROOT" \
+      --setenv LEAN_PATH "$WORK_LEAN_PATH" \
+      --setenv HOME "/tmp" \
+      --ro-bind /usr /usr \
+      --ro-bind /lib /lib \
+      --ro-bind-try /lib64 /lib64 \
+      --ro-bind "$ELAN_ROOT" "$ELAN_ROOT" \
+      --ro-bind "$(dirname "$LEAN4EXPORT_BIN")" "$(dirname "$LEAN4EXPORT_BIN")" \
+      --ro-bind "$MERGED_DIR" /work \
+      --bind "$OUT_DIR/extract" /out \
+      --tmpfs /tmp \
+      --proc /proc \
+      --dev /dev \
+      --chdir /work \
+      -- "$LEAN4EXPORT_BIN" "${EXPORT_MODS[@]}" > "$EXPORT_PATH" || true
+  fi
 fi
 
 # 3b. Unified `counterproof audit --sandbox-bwrap` with CpExtract + nanoda_bin + leanchecker.

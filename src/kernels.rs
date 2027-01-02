@@ -425,6 +425,18 @@ pub fn run_leanchecker(
     }
     let mut cmd = Command::new(leanchecker_bin);
     cmd.current_dir(target_dir);
+    let lake_paths = crate::extract::discover_lake_lean_paths(target_dir, None);
+    if !lake_paths.is_empty() {
+        let sep = if cfg!(windows) { ";" } else { ":" };
+        let mut combined = lake_paths.join(sep);
+        if let Ok(existing) = std::env::var("LEAN_PATH")
+            && !existing.is_empty()
+        {
+            combined.push_str(sep);
+            combined.push_str(&existing);
+        }
+        cmd.env("LEAN_PATH", combined);
+    }
     for m in module_names {
         cmd.arg(m);
     }
@@ -454,6 +466,7 @@ pub fn classify_leanchecker_output(exit_success: bool, stdout: &str, stderr: &st
     }
 
     const KERNEL_FAIL_MARKERS: &[&str] = &[
+        "found a problem in",
         "kernel",
         "type mismatch",
         "declaration",
@@ -1011,5 +1024,21 @@ mod tests {
             verify_nanoda_pp_theorems("def add_comm_nat : Nat := 0", 1),
             KernelVerdict::Fail(_)
         ));
+    }
+
+    #[test]
+    fn leanchecker_found_a_problem_fails_closed() {
+        assert!(matches!(
+            classify_leanchecker_output(false, "", "found a problem in Foo.bar\n"),
+            KernelVerdict::Fail(_)
+        ));
+        assert!(matches!(
+            classify_leanchecker_output(false, "found a problem in Main.thm", ""),
+            KernelVerdict::Fail(_)
+        ));
+        assert_eq!(
+            classify_leanchecker_output(true, "", ""),
+            KernelVerdict::Pass
+        );
     }
 }
