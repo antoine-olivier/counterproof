@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, "..", "..");
@@ -15,11 +17,29 @@ const { ed25519PublicKeyHexFromSeedHex } = await import(
   pathToFileURL(path.join(VERIFY_RECEIPTS_DIR, "impl-node", "src", "crypto.mjs")).href
 );
 
+const COUNTERPROOF_BIN =
+  process.env.COUNTERPROOF_BIN ||
+  (fs.existsSync(path.join(REPO_ROOT, "target", "release", "counterproof.exe"))
+    ? path.join(REPO_ROOT, "target", "release", "counterproof.exe")
+    : "d:\\Kerval\\state\\scratch\\cp-stats-target\\release\\counterproof.exe");
+const LEAN_BIN =
+  process.env.LEAN_BIN ||
+  path.join(os.homedir(), ".elan", "toolchains", "leanprover--lean4---v4.36.0", "bin", "lean.exe");
+const CP_EXTRACT = path.join(REPO_ROOT, "lean", "CpExtract.lean");
+
 const WITNESS_SEED = "4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb";
 const REVOCATION_SEED = "c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7";
 const ATTACKER_SEED = "833fe62409237b9d62ec77587520911e9a759cec1d19755b7da901b96dca3d42";
 
-function evaluateNrrLifecycle(nrrBundleJson, revocationBundlesJson, keyring, { onlineSync, syncedAt }) {
+/**
+ * Evaluate persisted NRR v0.2.5 card against signed NISO RP-45-2024 revocations.
+ * Enforces:
+ * 1. Dedicated revocation mandate (`revocationAuthorityIds`), rejecting ordinary signers.
+ * 2. Exact version-digest binding (`target_digest_sha256 === dep.digest_sha256`).
+ * 3. Strict offline distinction (`historical_authenticity` vs `current_validity = UNKNOWN_OFFLINE`).
+ */
+function evaluateNrrFromDisk(nrrFilePath, revocationBundlesJson, keyring, revocationAuthorityIds, { onlineSync, syncedAt }) {
+  const nrrBundleJson = fs.readFileSync(nrrFilePath, "utf8");
   const nrrCheck = verifyBundleJson(nrrBundleJson, { integrityOnly: true, keyring });
   if (!nrrCheck.ok) {
     return { ok: false, error: "NRR_SIGNATURE_INVALID", errors: nrrCheck.errors };
@@ -42,15 +62,28 @@ function evaluateNrrLifecycle(nrrBundleJson, revocationBundlesJson, keyring, { o
 
   const depMap = new Map(nrr.upstream_dependencies.map((d) => [d.artifact_id, d]));
   const reopenTriggers = [];
+
   for (const revJson of revocationBundlesJson) {
     const revCheck = verifyBundleJson(revJson, { integrityOnly: true, keyring });
     if (!revCheck.ok) continue;
+
     const revOuter = JSON.parse(revJson);
+    // Mandate check (S4): signature MUST come from a dedicated revocation_authority keyid
+    const authorizedSigner = (revOuter.dsse.signatures || []).some((s) => revocationAuthorityIds.has(s.keyid));
+    if (!authorizedSigner) continue;
+
     const revStmt = JSON.parse(Buffer.from(revOuter.dsse.payload, "base64").toString("utf8"));
     const rev = revStmt.predicate.witness.inputs;
-    if (rev.event_type === "NISO_RP_45_2024_REVOCATION" && depMap.has(rev.target_artifact_id)) {
+    const dep = depMap.get(rev.target_artifact_id);
+    // Version-digest binding check (S4): must match the exact pinned dependency digest
+    if (
+      rev.event_type === "NISO_RP_45_2024_REVOCATION" &&
+      dep &&
+      rev.target_digest_sha256 === dep.digest_sha256
+    ) {
       reopenTriggers.push({
         target_artifact_id: rev.target_artifact_id,
+        target_digest_sha256: rev.target_digest_sha256,
         revocation_id: revStmt.predicate.receipt_id,
         revocation_code: rev.revocation_code,
         revoked_at: revStmt.predicate.created_at,
@@ -70,99 +103,174 @@ function evaluateNrrLifecycle(nrrBundleJson, revocationBundlesJson, keyring, { o
   };
 }
 
-test("P0 Condition 4: NRR v0.2.5 card + offline validity distinction + REOPEN on signed upstream revocation", () => {
-  const witnessPub = ed25519PublicKeyHexFromSeedHex(WITNESS_SEED);
-  const revPub = ed25519PublicKeyHexFromSeedHex(REVOCATION_SEED);
-  const keyring = {
-    "discoveria-nrr-witness-1": { alg: "ed25519", role: "signer", public_key_hex: witnessPub },
-    "discoveria-revocation-authority-1": { alg: "ed25519", role: "signer", public_key_hex: revPub },
-  };
+test("P0 Condition 4 (S4+M1): real audited NRR v0.2.5 persisted & reread, authority mandate + version-digest binding", () => {
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "discoveria-nrr-"));
+  try {
+    const witnessPub = ed25519PublicKeyHexFromSeedHex(WITNESS_SEED);
+    const revPub = ed25519PublicKeyHexFromSeedHex(REVOCATION_SEED);
+    const keyring = {
+      "discoveria-nrr-witness-1": { alg: "ed25519", role: "signer", public_key_hex: witnessPub },
+      "discoveria-revocation-authority-1": { alg: "ed25519", role: "signer", public_key_hex: revPub },
+    };
+    const revocationAuthorityIds = new Set(["discoveria-revocation-authority-1"]);
 
-  const leanFixture = path.join(REPO_ROOT, "lean", "fixtures", "02_guillemet_sorry.lean");
-  const leanBytes = fs.readFileSync(leanFixture);
-  const leanSha256 = crypto.createHash("sha256").update(leanBytes).digest("hex");
-  const leanSha3 = crypto.createHash("sha3-256").update(leanBytes).digest("hex");
+    // 1. Run REAL counterproof audit on 02_guillemet_sorry.lean (S4: no hardcoded findings/cost)
+    const wsDir = path.join(work, "ws_sorry");
+    fs.mkdirSync(wsDir, { recursive: true });
+    fs.writeFileSync(path.join(wsDir, "lean-toolchain"), "leanprover/lean4:v4.36.0\n", "utf8");
+    const targetFixture = path.join(REPO_ROOT, "lean", "fixtures", "02_guillemet_sorry.lean");
+    fs.copyFileSync(targetFixture, path.join(wsDir, "02_guillemet_sorry.lean"));
 
-  const nrrStatement = {
-    _type: "https://in-toto.io/Statement/v1",
-    subject: [{ name: "nrr:discoveria-p0-001:guillemet-sorry-obstruction", digest: { sha256: leanSha256, sha3_256: leanSha3 } }],
-    predicateType: "https://verify-receipts.org/predicates/mechanical-audit/v2",
-    predicate: {
-      spec_version: "verify-receipts/2",
-      receipt_id: "vr2:2027-01-02:nrr:001",
-      domain: "mathematics",
-      created_at: "2027-01-02T05:35:00Z",
-      claim_ref: { id: "nrr-001-guillemet-sorry", category: "nrr_v0_2_5", check_type: "formal_obstruction", verdict_code: "CLOSED_BOUNDED" },
-      witness: {
-        kind: "nrr_v0_2_5_bounded_dead_end",
-        inputs: {
-          nrr_version: "0.2.5",
-          nrr_id: "NRR-2027-01-02-001",
-          impasse_class: "formal_obstruction",
-          status: "CLOSED_BOUNDED",
-          bounded_scope: {
-            lean_toolchain: "leanprover/lean4:v4.36.0",
-            target_file: "lean/fixtures/02_guillemet_sorry.lean",
-            detector: "counterproof-0.1+cpextract",
-            finding: "CP002:sorryAx_via_french_guillemet_identifier",
+    const t0 = Date.now();
+    let auditRaw = "";
+    try {
+      auditRaw = execFileSync(
+        COUNTERPROOF_BIN,
+        ["audit", wsDir, "--trusted-local", "--lean-bin", LEAN_BIN, "--cp-extract", CP_EXTRACT],
+        { encoding: "utf8" }
+      );
+    } catch (e) {
+      auditRaw = String(e.stdout || "");
+    }
+    const auditCostMs = Date.now() - t0;
+    const auditDoc = JSON.parse(auditRaw);
+    assert.equal(auditDoc.trust_tier, "t4_incomplete_or_vacuous");
+    assert.ok(auditDoc.findings_count > 0);
+    const auditReportSha256 = crypto.createHash("sha256").update(auditRaw, "utf8").digest("hex");
+
+    // 2. Real target & real upstream dependency file digests (no dummy "1".repeat(64))
+    const targetBytes = fs.readFileSync(targetFixture);
+    const targetSha256 = crypto.createHash("sha256").update(targetBytes).digest("hex");
+    const targetSha3 = crypto.createHash("sha3-256").update(targetBytes).digest("hex");
+
+    const depFixture = path.join(REPO_ROOT, "lean", "fixtures", "01_faithful.lean");
+    const depBytes = fs.readFileSync(depFixture);
+    const depSha256 = crypto.createHash("sha256").update(depBytes).digest("hex");
+    const depSha3 = crypto.createHash("sha3-256").update(depBytes).digest("hex");
+
+    const nrrStatement = {
+      _type: "https://in-toto.io/Statement/v1",
+      subject: [{ name: "nrr:discoveria-p0-001:guillemet-sorry-obstruction", digest: { sha256: targetSha256, sha3_256: targetSha3 } }],
+      predicateType: "https://verify-receipts.org/predicates/mechanical-audit/v2",
+      predicate: {
+        spec_version: "verify-receipts/2",
+        receipt_id: "vr2:2027-01-02:nrr:001",
+        domain: "mathematics",
+        created_at: "2027-01-02T05:45:00Z",
+        claim_ref: { id: "nrr-001-guillemet-sorry", category: "nrr_v0_2_5", check_type: "formal_obstruction", verdict_code: "CLOSED_BOUNDED" },
+        witness: {
+          kind: "nrr_v0_2_5_bounded_dead_end",
+          inputs: {
+            nrr_version: "0.2.5",
+            nrr_id: "NRR-2027-01-02-001",
+            impasse_class: "formal_obstruction",
+            status: "CLOSED_BOUNDED",
+            bounded_scope: {
+              scope_level: "SINGLE_FILE_TOOLCHAIN_PINNED",
+              lean_toolchain: auditDoc.lean_toolchain,
+              target_file: "lean/fixtures/02_guillemet_sorry.lean",
+              audit_report_sha256: auditReportSha256,
+              audit_sources_sha256: auditDoc.sources_sha256,
+              audit_cost_ms: auditCostMs,
+              findings_count: auditDoc.findings_count,
+            },
+            upstream_dependencies: [
+              {
+                artifact_id: "lean:lean/fixtures/01_faithful.lean",
+                digest_sha256: depSha256,
+                role: "pinned_upstream_fixture",
+              },
+            ],
+            reopen_conditions: ["UPSTREAM_DEPENDENCY_REVOKED", "LEAN_TOOLCHAIN_KERNEL_CVE_FIXED"],
           },
-          upstream_dependencies: [{ artifact_id: "dep:lemma-upstream-42", digest_sha256: "1".repeat(64), role: "assumed_helper_lemma" }],
-          reopen_conditions: ["UPSTREAM_DEPENDENCY_REVOKED", "LEAN_TOOLCHAIN_KERNEL_CVE_FIXED"],
+          expected_output: {
+            verdict: String(auditDoc.trust_tier).toUpperCase(),
+            reopen_on_upstream_revocation: true,
+          },
         },
-        expected_output: { verdict: "T4_INCOMPLETE_OR_VACUOUS", reopen_on_upstream_revocation: true },
+        actor: { kind: "human_orcid", id: "orcid:0009-0009-9710-3682", orcid: "0009-0009-9710-3682", agent_meta: null },
       },
-      actor: { kind: "human_orcid", id: "orcid:0009-0009-9710-3682", orcid: "0009-0009-9710-3682", agent_meta: null },
-    },
-  };
+    };
 
-  const nrrBundleJson = JSON.stringify(
-    createSignedBundle(nrrStatement, [{ keyid: "discoveria-nrr-witness-1", seed_hex: WITNESS_SEED }]),
-    null,
-    2
-  );
+    const nrrPath = process.env.NRR_EXPORT_PATH || path.join(work, "nrr-001-guillemet-sorry.json");
+    const nrrBundle = createSignedBundle(nrrStatement, [{ keyid: "discoveria-nrr-witness-1", seed_hex: WITNESS_SEED }]);
+    fs.writeFileSync(nrrPath, JSON.stringify(nrrBundle, null, 2), "utf8");
 
-  const offlineState = evaluateNrrLifecycle(nrrBundleJson, [], keyring, { onlineSync: false, syncedAt: "2027-01-02T05:35:00Z" });
-  assert.equal(offlineState.ok, true);
-  assert.equal(offlineState.historical_authenticity, "VERIFIED");
-  assert.equal(offlineState.current_validity, "UNKNOWN_OFFLINE");
-  assert.equal(offlineState.status, "CLOSED_BOUNDED");
+    // 3. Re-read from disk & verify offline distinction
+    const offline = evaluateNrrFromDisk(nrrPath, [], keyring, revocationAuthorityIds, {
+      onlineSync: false,
+      syncedAt: "2027-01-02T05:45:00Z",
+    });
+    assert.equal(offline.ok, true);
+    assert.equal(offline.historical_authenticity, "VERIFIED");
+    assert.equal(offline.current_validity, "UNKNOWN_OFFLINE");
+    assert.equal(offline.status, "CLOSED_BOUNDED");
 
-  const cleanState = evaluateNrrLifecycle(nrrBundleJson, [], keyring, { onlineSync: true, syncedAt: "2027-01-02T05:36:00Z" });
-  assert.equal(cleanState.status, "CLOSED_BOUNDED");
-
-  const revStatement = {
-    _type: "https://in-toto.io/Statement/v1",
-    subject: [{ name: "revocation:dep:lemma-upstream-42", digest: { sha256: "1".repeat(64), sha3_256: "2".repeat(64) } }],
-    predicateType: "https://verify-receipts.org/predicates/mechanical-audit/v2",
-    predicate: {
-      spec_version: "verify-receipts/2",
-      receipt_id: "vr2:2027-01-02:rev:001",
-      domain: "mathematics",
-      created_at: "2027-01-02T05:37:00Z",
-      claim_ref: { id: "rev-dep-lemma-upstream-42", category: "niso_rp_45_2024", check_type: "revocation_notice", verdict_code: "REVOKED" },
-      witness: {
-        kind: "niso_rp_45_2024_revocation",
-        inputs: {
-          event_type: "NISO_RP_45_2024_REVOCATION",
-          target_artifact_id: "dep:lemma-upstream-42",
-          revocation_code: "COUNTEREXAMPLE_INVALIDATES_HELPER_LEMMA",
+    const makeRevStatement = (targetDigest) => ({
+      _type: "https://in-toto.io/Statement/v1",
+      subject: [{ name: "revocation:lean:lean/fixtures/01_faithful.lean", digest: { sha256: targetDigest, sha3_256: depSha3 } }],
+      predicateType: "https://verify-receipts.org/predicates/mechanical-audit/v2",
+      predicate: {
+        spec_version: "verify-receipts/2",
+        receipt_id: "vr2:2027-01-02:rev:001",
+        domain: "mathematics",
+        created_at: "2027-01-02T05:46:00Z",
+        claim_ref: { id: "rev-01-faithful", category: "niso_rp_45_2024", check_type: "revocation_notice", verdict_code: "REVOKED" },
+        witness: {
+          kind: "niso_rp_45_2024_revocation",
+          inputs: {
+            event_type: "NISO_RP_45_2024_REVOCATION",
+            target_artifact_id: "lean:lean/fixtures/01_faithful.lean",
+            target_digest_sha256: targetDigest,
+            revocation_code: "COUNTEREXAMPLE_INVALIDATES_UPSTREAM_FIXTURE",
+          },
+          expected_output: { propagate_reopen: true },
         },
-        expected_output: { propagate_reopen: true },
+        actor: { kind: "human_orcid", id: "orcid:0009-0009-9710-3682", orcid: "0009-0009-9710-3682", agent_meta: null },
       },
-      actor: { kind: "human_orcid", id: "orcid:0009-0009-9710-3682", orcid: "0009-0009-9710-3682", agent_meta: null },
-    },
-  };
+    });
 
-  const forgedRev = JSON.stringify(createSignedBundle(revStatement, [{ keyid: "discoveria-revocation-authority-1", seed_hex: ATTACKER_SEED }]));
-  assert.equal(
-    evaluateNrrLifecycle(nrrBundleJson, [forgedRev], keyring, { onlineSync: true, syncedAt: "2027-01-02T05:37:30Z" }).status,
-    "CLOSED_BOUNDED"
-  );
+    // Negative A: forged key (signature invalid) -> MUST NOT reopen
+    const forgedRev = JSON.stringify(
+      createSignedBundle(makeRevStatement(depSha256), [{ keyid: "discoveria-revocation-authority-1", seed_hex: ATTACKER_SEED }])
+    );
+    assert.equal(
+      evaluateNrrFromDisk(nrrPath, [forgedRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:46:10Z" }).status,
+      "CLOSED_BOUNDED"
+    );
 
-  const validRev = JSON.stringify(createSignedBundle(revStatement, [{ keyid: "discoveria-revocation-authority-1", seed_hex: REVOCATION_SEED }]));
-  const reopened = evaluateNrrLifecycle(nrrBundleJson, [validRev], keyring, { onlineSync: true, syncedAt: "2027-01-02T05:38:00Z" });
-  assert.equal(reopened.ok, true);
-  assert.equal(reopened.status, "REOPEN");
-  assert.equal(reopened.current_validity, "REOPENED_BY_UPSTREAM_REVOCATION");
-  assert.equal(reopened.reopen_triggers.length, 1);
+    // Negative B (S4): known valid signer WITHOUT revocation_authority mandate -> MUST NOT reopen
+    const unauthorizedKnownSignerRev = JSON.stringify(
+      createSignedBundle(makeRevStatement(depSha256), [{ keyid: "discoveria-nrr-witness-1", seed_hex: WITNESS_SEED }])
+    );
+    assert.equal(
+      evaluateNrrFromDisk(nrrPath, [unauthorizedKnownSignerRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:46:20Z" }).status,
+      "CLOSED_BOUNDED"
+    );
+
+    // Negative C (S4): authorized revocation_authority targeting a DIFFERENT version digest -> MUST NOT reopen
+    const wrongVersionRev = JSON.stringify(
+      createSignedBundle(makeRevStatement("f".repeat(64)), [{ keyid: "discoveria-revocation-authority-1", seed_hex: REVOCATION_SEED }])
+    );
+    assert.equal(
+      evaluateNrrFromDisk(nrrPath, [wrongVersionRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:46:30Z" }).status,
+      "CLOSED_BOUNDED"
+    );
+
+    // Positive: authorized revocation_authority targeting exact depSha256 -> REOPEN
+    const validRev = JSON.stringify(
+      createSignedBundle(makeRevStatement(depSha256), [{ keyid: "discoveria-revocation-authority-1", seed_hex: REVOCATION_SEED }])
+    );
+    const reopened = evaluateNrrFromDisk(nrrPath, [validRev], keyring, revocationAuthorityIds, {
+      onlineSync: true,
+      syncedAt: "2027-01-02T05:46:40Z",
+    });
+    assert.equal(reopened.ok, true);
+    assert.equal(reopened.status, "REOPEN");
+    assert.equal(reopened.current_validity, "REOPENED_BY_UPSTREAM_REVOCATION");
+    assert.equal(reopened.reopen_triggers.length, 1);
+    assert.equal(reopened.reopen_triggers[0].target_digest_sha256, depSha256);
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
 });

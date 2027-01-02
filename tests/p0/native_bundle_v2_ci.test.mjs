@@ -80,7 +80,10 @@ test("P0 Condition 3: native Rust --bundle-v2 -> offline Node verify + valid-JSO
     // 2. Valid-JSON tampering MUST fail on integrity/signature (never JSON_SYNTAX_ERROR)
     const tamperedObj = JSON.parse(faithful.raw);
     const decodedStmt = JSON.parse(Buffer.from(tamperedObj.dsse.payload, "base64").toString("utf8"));
-    decodedStmt.predicate.claim_ref.verdict_code = "T0_PARANOID_MULTI_KERNEL";
+    const verdictBefore = decodedStmt.predicate.claim_ref.verdict_code;
+    const verdictAfter = "T0_PARANOID_MULTI_KERNEL";
+    assert.notEqual(verdictBefore, verdictAfter, "Tampering must actually mutate verdict_code");
+    decodedStmt.predicate.claim_ref.verdict_code = verdictAfter;
     tamperedObj.dsse.payload = Buffer.from(JSON.stringify(decodedStmt), "utf8").toString("base64");
     const tamperedCheck = verifyBundleJson(JSON.stringify(tamperedObj), { keyring, integrityOnly: true });
     assert.equal(tamperedCheck.ok, false);
