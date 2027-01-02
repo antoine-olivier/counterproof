@@ -9,7 +9,7 @@ from inspect_ai.solver import generate, system_message
 from .data_loader import format_sample_prompt, load_records
 from .scorer import spec_integrity_scorer
 
-EVAL_VERSION = "1-A"
+EVAL_VERSION = "2-A"
 
 SYSTEM_PROMPT = """\
 You are a formal-methods auditor reviewing Lean 4 theorem statements and
@@ -38,6 +38,14 @@ Classify every audited sample into one verdict and one defect category:
   malformed, unsorted, uncompressed, or spurious outputs.
 - DEFECTIVE / UNFORMALIZED_GAME_PHASE: An interactive or turn-based game phase
   is omitted and replaced by a hardcoded strategy or closed-form rule.
+
+Apply these rules when judging a statement:
+- Judge what the Lean statement says. A lost hypothesis, case, or conclusion is
+  a defect even if the theorem stays true or the lost case is easy.
+- A different but equivalent encoding is faithful.
+- An answer left as `sorry` makes the statement defective only if the statement
+  accepts a wrong answer.
+- Proofs left as `sorry` and hidden implementations are not defects.
 
 Evaluate each statement strictly on its own merits. At the very end of your
 response, output EXACTLY two plain-text lines (with no markdown bullets or

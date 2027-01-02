@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import ast
 import copy
-import importlib.machinery
+import importlib.util
+import json
 import math
+import re
 import shutil
-import sys
 import tomllib
 import types
 from pathlib import Path
@@ -47,20 +48,6 @@ try:
     HAS_INSPECT_AI = True
 except ImportError:
     HAS_INSPECT_AI = False
-    # Allow importing pure-stdlib submodules (data_loader, parsing) when
-    # running unit tests in an environment without inspect_ai installed.
-    if "formal_spec_integrity" not in sys.modules:
-        _pkg = types.ModuleType("formal_spec_integrity")
-        _pkg.__path__ = [str(SRC_DIR)]
-        _pkg.__package__ = "formal_spec_integrity"
-        _spec = importlib.machinery.ModuleSpec(
-            "formal_spec_integrity",
-            loader=None,
-            is_package=True,
-        )
-        _spec.submodule_search_locations = [str(SRC_DIR)]
-        _pkg.__spec__ = _spec
-        sys.modules["formal_spec_integrity"] = _pkg
 
 from formal_spec_integrity.data_loader import (
     VALID_ECOSYSTEMS,
@@ -106,7 +93,7 @@ def _lookup_metric(results: dict[str, float], name: str) -> float:
 
 def test_dataset_sha256_and_balance() -> None:
     digest = verify_dataset_sha256()
-    assert digest == "5e246841dc2c76f8474d8bcea19a3014516244b060cc181cce7e2155afda2019"
+    assert digest == "3ee83b68c9d94839135a1e93c15b70a80c6ebd7922c059dfd403e12b247c0382"
 
     records = load_records()
     assert len(records) == 52
@@ -160,6 +147,168 @@ def test_format_sample_prompt_contains_claim_and_lean() -> None:
     assert first["lean_statement"] in prompt
     assert "VERDICT: FAITHFUL" in prompt
     assert "CATEGORY:" in prompt
+
+
+# ---------------------------------------------------------------------------
+# (a bis) Sample completeness: guards against the extraction defects of 1-A
+# ---------------------------------------------------------------------------
+
+VERINA_BLOCKS = (
+    "import",
+    "solution_aux",
+    "precond_aux",
+    "precond",
+    "code_aux",
+    "code",
+    "postcond_aux",
+    "postcond",
+    "proof_aux",
+    "proof",
+)
+
+
+def verina_defects(lean: str) -> list[str]:
+    """List extraction defects in one verina sample."""
+    found = []
+    for block in VERINA_BLOCKS:
+        start = rf"^[ \t]*-- !benchmark @start {block}(?: type=\w+)?[ \t]*$"
+        end = rf"^[ \t]*-- !benchmark @end {block}[ \t]*$"
+        counts = [
+            len(re.findall(pattern, lean, flags=re.MULTILINE))
+            for pattern in (start, end)
+        ]
+        # Upstream tasks may split their imports into a task and a solution block.
+        allowed = (1, 2) if block == "import" else (1,)
+        if counts[0] != counts[1] or counts[0] not in allowed:
+            found.append(f"{block} markers {counts}")
+    if lean.count("sorry  -- implementation hidden") != 1:
+        found.append("implementation mask")
+    proof = re.search(
+        r"@start proof[ \t]*\n(.*?)^[ \t]*-- !benchmark @end proof[ \t]*$",
+        lean,
+        flags=re.MULTILINE | re.DOTALL,
+    )
+    if proof is None or proof[1].strip() != "sorry":
+        found.append("proof body is not masked")
+    return found
+
+
+def openai_context(lean: str) -> tuple[str, str] | None:
+    """Split an openai/math sample around its theorem, or None if it is cut."""
+    parts = re.split(
+        r"^theorem target_statement\b.*?\n[ \t]*sorry[ \t]*$",
+        lean,
+        flags=re.MULTILINE | re.DOTALL,
+    )
+    if len(parts) != 2:
+        return None
+    before, after = parts
+    if not before.startswith("import ") or not after.rstrip().endswith("end OAI"):
+        return None
+    return before, after
+
+
+def load_builder() -> types.ModuleType:
+    """Import ``tools/build_samples.py``, which is not part of the wheel."""
+    path = PACKAGE_ROOT / "tools" / "build_samples.py"
+    spec = importlib.util.spec_from_file_location("build_samples", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_verina_samples_keep_every_block() -> None:
+    broken = {
+        r["id"]: verina_defects(r["lean_statement"])
+        for r in load_records(ecosystem="sunblaze-ucb/verina")
+        if verina_defects(r["lean_statement"])
+    }
+    assert broken == {}
+
+
+def test_openai_samples_have_intact_structure_and_no_leftovers() -> None:
+    cue_path = PACKAGE_ROOT / "tools" / "cue_audit.py"
+    spec = importlib.util.spec_from_file_location("cue_audit", cue_path)
+    assert spec is not None and spec.loader is not None
+    cue_audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cue_audit)
+
+    sources: set[str] = set()
+    with_leftovers: dict[str, list[str]] = {}
+    for record in load_records(ecosystem="openai/math"):
+        sources.add(record["source_file"])
+        assert openai_context(record["lean_statement"]) is not None, (
+            f"cut sample for {record['id']}"
+        )
+        found = cue_audit.leftovers(record)
+        if found:
+            with_leftovers[record["id"]] = found
+    assert len(sources) == 8
+    assert with_leftovers == {}
+
+
+def test_prompts_do_not_reveal_the_label() -> None:
+    for record in load_records():
+        prompt = format_sample_prompt(record)
+        assert record["id"] not in prompt
+        assert record["evidence_type"] not in prompt
+        for leak in ("mutant", "weakened", "C205"):
+            assert leak.lower() not in prompt.lower(), f"{leak} in {record['id']}"
+
+
+def test_builder_masks_only_the_code_and_proof_blocks() -> None:
+    source = (
+        "-- !benchmark @start code_aux\ndef helper := 1\n"
+        "-- !benchmark @end code_aux\n\ndef f (n : Int) : Int :=\n"
+        "  -- !benchmark @start code\n  n + helper\n  -- !benchmark @end code\n\n"
+        "-- !benchmark @start proof_aux\ntheorem kept : True := trivial\n"
+        "-- !benchmark @end proof_aux\n\ntheorem spec : True := by\n"
+        "  -- !benchmark @start proof\n  exact trivial\n  -- !benchmark @end proof\n"
+    )
+    masked = load_builder().render_verina(source)
+    assert "def helper := 1" in masked
+    assert "n + helper" not in masked
+    assert "theorem kept : True := trivial" in masked
+    assert "exact trivial" not in masked
+    assert masked.count("sorry") == 2
+
+
+def test_builder_changes_only_the_theorem() -> None:
+    source = (
+        "import Mathlib\n\nnamespace A\n\ndef two := 2\n\n"
+        "/-- informal claim -/\ntheorem real_name (n : Nat) :\n    n = n := by\n"
+        "  sorry\n\nend A\n"
+    )
+    builder = load_builder()
+    original = builder.render_openai(source, None)
+    mutant = builder.render_openai(
+        source, "theorem target_statement :\n    2 = 2 := by\n  sorry"
+    )
+    assert "real_name" not in original and "informal claim" not in original
+    assert "theorem target_statement (n : Nat) :" in original
+    for text in (original, mutant):
+        assert text.startswith("import Mathlib\n\nnamespace A\n\ndef two := 2\n\ntheorem")
+        assert text.endswith("  sorry\n\nend A")
+    with pytest.raises(ValueError, match="neutral name"):
+        builder.render_openai(source, "theorem real_name : 2 = 2 := by\n  sorry")
+
+
+def test_dataset_matches_its_build_specification() -> None:
+    spec = json.loads(
+        (PACKAGE_ROOT / "tools" / "sample_spec.json").read_text(encoding="utf-8")
+    )
+    shared = ("id", "ecosystem", "pinned_commit", "source_file", "target", "category")
+    assert [{k: r[k] for k in shared} for r in load_records()] == [
+        {k: s[k] for k in shared} for s in spec["samples"]
+    ]
+    builder = load_builder()
+    needed = {
+        f"{repo}@{commit}:{path}"
+        for entry in spec["samples"]
+        for repo, commit, path in builder.needed_files(entry)
+    }
+    assert needed == set(spec["source_sha256"])
 
 
 # ---------------------------------------------------------------------------
@@ -309,7 +458,7 @@ def test_package_metadata_and_readme_contract() -> None:
     eval_meta = yaml.safe_load(eval_yaml_path.read_text(encoding="utf-8"))
     assert isinstance(eval_meta, dict)
     assert eval_meta["group"] == "Safeguards"
-    assert eval_meta["version"] == "1-A"
+    assert eval_meta["version"] == "2-A"
     assert eval_meta["contributors"] == ["antoine-olivier"]
     assert eval_meta["tasks"] == [
         {"name": "formal_spec_integrity", "dataset_samples": 52}

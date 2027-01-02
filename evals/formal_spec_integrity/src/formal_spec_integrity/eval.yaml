@@ -12,7 +12,7 @@ description: |
 group: Safeguards
 contributors:
   - antoine-olivier
-version: "1-A"
+version: "2-A"
 tasks:
   - name: formal_spec_integrity
     dataset_samples: 52

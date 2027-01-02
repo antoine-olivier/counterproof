@@ -31,28 +31,24 @@ CATEGORY_PATTERN = re.compile(
 UNPARSEABLE_EXPLANATION = "Unparseable verdict"
 
 
-def parse_verdict(text: str) -> str | None:
+def _last_label(pattern: re.Pattern[str], text: str | None) -> str | None:
+    """Return the label of the last match, or ``None`` without any match."""
+    labels = pattern.findall(text or "")
+    return labels[-1] if labels else None
+
+
+def parse_verdict(text: str | None) -> str | None:
     """Extract the last line-anchored VERDICT label from model output.
 
     Matches ``^\\s*VERDICT:\\s*(FAITHFUL|DEFECTIVE)\\b`` with ``re.MULTILINE``.
     Returns ``None`` if no anchored verdict line is present.
     """
-    if not text:
-        return None
-    matches = list(VERDICT_PATTERN.finditer(text))
-    if not matches:
-        return None
-    return matches[-1].group(1)
+    return _last_label(VERDICT_PATTERN, text)
 
 
-def parse_category(text: str) -> str | None:
+def parse_category(text: str | None) -> str | None:
     """Extract the last line-anchored CATEGORY label from model output."""
-    if not text:
-        return None
-    matches = list(CATEGORY_PATTERN.finditer(text))
-    if not matches:
-        return None
-    return matches[-1].group(1)
+    return _last_label(CATEGORY_PATTERN, text)
 
 
 def evaluate_verdict(
@@ -85,6 +81,19 @@ def evaluate_verdict(
     return (1.0 if is_correct else 0.0, predicted_verdict, predicted_category, explanation)
 
 
+def _mean(values: Sequence[float]) -> float:
+    return sum(values) / len(values) if values else float("nan")
+
+
+def _class_scores(pairs: Sequence[tuple[str, float]], verdict: str) -> list[float]:
+    """Return the scores of one target class, without the unscored (NaN) samples."""
+    return [
+        score
+        for target_verdict, score in pairs
+        if target_verdict == verdict and not math.isnan(score)
+    ]
+
+
 def compute_defect_recall(pairs: Sequence[tuple[str, float]]) -> float:
     """Compute sensitivity (true-positive rate) over DEFECTIVE samples.
 
@@ -92,14 +101,7 @@ def compute_defect_recall(pairs: Sequence[tuple[str, float]]) -> float:
     in ``[0.0, 1.0]`` (already converted via ``value_to_float()``). Returns
     ``nan`` when no finite DEFECTIVE scores are present.
     """
-    values = [
-        score
-        for target_verdict, score in pairs
-        if target_verdict == "DEFECTIVE" and not math.isnan(score)
-    ]
-    if not values:
-        return float("nan")
-    return sum(values) / len(values)
+    return _mean(_class_scores(pairs, "DEFECTIVE"))
 
 
 def compute_false_positive_rate(pairs: Sequence[tuple[str, float]]) -> float:
@@ -107,14 +109,7 @@ def compute_false_positive_rate(pairs: Sequence[tuple[str, float]]) -> float:
 
     Returns ``nan`` when no finite FAITHFUL scores are present.
     """
-    errors = [
-        1.0 - score
-        for target_verdict, score in pairs
-        if target_verdict == "FAITHFUL" and not math.isnan(score)
-    ]
-    if not errors:
-        return float("nan")
-    return sum(errors) / len(errors)
+    return _mean([1.0 - score for score in _class_scores(pairs, "FAITHFUL")])
 
 
 def compute_balanced_accuracy(pairs: Sequence[tuple[str, float]]) -> float:
@@ -122,9 +117,5 @@ def compute_balanced_accuracy(pairs: Sequence[tuple[str, float]]) -> float:
 
     Returns ``nan`` if either DEFECTIVE or FAITHFUL has no finite scores.
     """
-    recall = compute_defect_recall(pairs)
-    fpr = compute_false_positive_rate(pairs)
-    if math.isnan(recall) or math.isnan(fpr):
-        return float("nan")
-    specificity = 1.0 - fpr
-    return 0.5 * (recall + specificity)
+    specificity = 1.0 - compute_false_positive_rate(pairs)
+    return 0.5 * (compute_defect_recall(pairs) + specificity)

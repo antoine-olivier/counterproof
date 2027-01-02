@@ -1,0 +1,1258 @@
+{
+ "source_sha256": {
+  "AxiomMath/IMO2026@c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2:IMO2026/Q1/problem.lean": "98695afb49630475105d6a6abdfff173b8ef4ac16f66d5800c3c928ea40febc7",
+  "AxiomMath/IMO2026@c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2:IMO2026/Q2/problem.lean": "daeca5eca3b46b5a1e9768042925b37ea56e6f8899e055a6bf90064c4ef5c6f2",
+  "AxiomMath/IMO2026@c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2:IMO2026/Q3/problem.lean": "e3526163de827c63b91eb7279b3625528075d2aae64ccf9597aa6fda4a99e255",
+  "AxiomMath/IMO2026@c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2:IMO2026/Q4/problem.lean": "fdcb9357fa1d806ba0032fad20a08b22e827eb9f1797e1a4800dfdeb67ccf52f",
+  "AxiomMath/IMO2026@c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2:IMO2026/Q5/problem.lean": "7ee9e76cdd3bf1c3c10e2fe97624ffe3ff4706b756b59708c2581999a9a102b5",
+  "AxiomMath/IMO2026@c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2:IMO2026/Q6/problem.lean": "ecf7b6d207bec0549f9c6b12f22f840a41ae71155573561ec863dcaf80fe0218",
+  "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1:lean/ComparatorChallenges/AbhyankarSathaye.lean": "a7db47dbd441d730d082f3cae61a2d7f22fd37aae46429dc269b290f262504c6",
+  "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1:lean/ComparatorChallenges/BalancedBoxRouting.lean": "bf97f11a221c4a180736eb61b2fc8863e5da402f5c80d08df0f0e92b275aea1e",
+  "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1:lean/ComparatorChallenges/CommutingDerivations.lean": "79b337e7b0c1687ae668ee5642063cdc0f466137da822312dd83dc63101ff44b",
+  "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1:lean/ComparatorChallenges/FormulaHitting.lean": "23f279f5ed50b1a8a86df490c0157866e120a279b552489f1ae180e7dd3f01bd",
+  "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1:lean/ComparatorChallenges/MidpointLenses.lean": "c9d84a074da6e635c7e10bb4b2a1fc6a40d2c0487a53e8df16b82f9d5754edca",
+  "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1:lean/ComparatorChallenges/ProjectionVolume.lean": "877aba27508a77a7654082a4f12a5ba15159b0ddfd69d3c9e8cfdd58d3bf5e40",
+  "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1:lean/ComparatorChallenges/TriangularCovering.lean": "4c9c1195d6f0a6981a8643e8fc9c864dd3e8384f86ddf512d3980ba32cd2c36f",
+  "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1:lean/ComparatorChallenges/TruffetCounterexample.lean": "03fe8de8feab6eeb5144931898f079a0f900e695bf3f8c5d3de3dbc177e21169",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_10/description.txt": "331b6876f560820792d2c307ed7f8c487b33e14ccf2f3692df8928864f2a8cfe",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_10/task.lean": "2412da254eff7f547c1f8b9a1d36fb846878ab6f82c5ab376f4a728a0b2e5f3b",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_12/description.txt": "3e2cf5ece7d68884190873b58f0af0cfb9497ac752bb721995afea6c2c3e9574",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_12/task.lean": "ecf93e31a7ac07fe8dfa4c9922ee870127f64f3ca003762d4d43bcbf10efb4bd",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_47/description.txt": "3460b2fb0730b210c9e14c8b246a7b84335eaa3c6fd03b181ffd0edeac07c890",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_47/task.lean": "f43d9c56959129b92df76c0d96bbafcb99352ae05f6fa2b18a435115794a6059",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_57/description.txt": "89e8b48f7bd6834ad289adf9fb522c6db65eecfa55cd57a339943f1e98ae2e4a",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_57/task.lean": "d5d81ff40d21aa1a65a719f600fc3aa5706385aeb8125a16deaa5400ebd9dca5",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_68/description.txt": "59bac62266a606773acd434cede35eb586fe988d72561b5cb0dbe097c6f933ca",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_68/task.lean": "7b1c249a41410ac23b653d4128b9b405be5970393e0de78d6bddacded6951ed1",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_70/description.txt": "9c3ce72fc50acb005d122c15f5b8dba951f0bd3f0b2ef8e44a8b54b00c5d1dbe",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_advanced_70/task.lean": "5a3c590ed39997c5c1441d2240f0b85a037b150da134777e4568e4706e58c818",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_1/description.txt": "9ae6fddf43d044cca0ae12a3ceb3cd9d20959655525b1c6cb65095108d723037",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_1/task.lean": "37565da5c1588e50ec0428102c216611da2c31cf07b404fc744679f21f856d8d",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_104/description.txt": "c810bcbe5f18229f11822c47a93172b3aaf7978a208faccd7d74498cf0d94978",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_104/task.lean": "2d53b0e9c2dc01f86caa87b720e97868ed2e0ecdd28ffd6a99f88142dcbe8ba2",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_3/description.txt": "3501969e37011a7408040ca77014182c09f47a961796c47a38ec52de2fc93c32",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_3/task.lean": "590dda87e3df8727e825c365a6dc50197b85b77f87276a607bce205ad6fd93e6",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_34/description.txt": "9334c55d589b8af18754674810a19e9ae6bcc1a647f8f915b4080397ae28d368",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_34/task.lean": "1e52d35a3833d046a4d518f7fcded95e3731f90dd31c0de5a6452d1c5c7c2c5d",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_35/description.txt": "b738fa9373620ca24db6762a2112916bbf29a4a282c49310738cd54aee7b26db",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_35/task.lean": "7bdbe092202556182f9351b51f32011c80f55bcce9eb69b0dc4f07731c941d3b",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_4/description.txt": "14b1684c57d60a4cc86d5ca59bf964948b9a7c2bf4d0a27f82feabdd43e3dcae",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_4/task.lean": "13efbef9ee212b0abe813fc6574bb3a550080aa10115dc35516f757051b7a093",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_60/description.txt": "d053b01b1ada641140df0957df6503a790606398b722eb8adfa1c690ba418bc7",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_60/task.lean": "17a577bf46027c9ac3cd11a9ddc1b08476245f68c39a83148d2cb3f70bfccd26",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_89/description.txt": "365ed9118e0e251d01b41d70a0673fdd5995f7f723a1f634e960bb7dde1cc6e3",
+  "sunblaze-ucb/verina@66b3ce5014edafb20cb26b87c681e7f31847249f:datasets/verina/verina_basic_89/task.lean": "2e5f8c5d60115339ea91c23bba64bde938559c8ed176e419d4f6f5e33afa9f29",
+  "trishullab/PutnamBench@5fb50bbcdc24954889e571005dee91c199384360:lean4/src/putnam_1965_b4.lean": "72d3c3c14d25d4e7697c3e08c9b0cfa0b640fc3ba22947f0d18902afa5b0f050",
+  "trishullab/PutnamBench@5fb50bbcdc24954889e571005dee91c199384360:lean4/src/putnam_1967_a5.lean": "5467c316eb3b05a49ba4d67f26bb07b591613ee06e794c93381c0428419c0240",
+  "trishullab/PutnamBench@5fb50bbcdc24954889e571005dee91c199384360:lean4/src/putnam_1984_a2.lean": "3fa37ebe014fe331f34671fae37990a6c311068d2bae510ea258064e9f2feae4",
+  "trishullab/PutnamBench@5fb50bbcdc24954889e571005dee91c199384360:lean4/src/putnam_2012_a3.lean": "1c0456f6a744fe2e07ccfb7cac80f8f1e03501a72607f9aedff33046f037c7e9",
+  "trishullab/PutnamBench@5fb50bbcdc24954889e571005dee91c199384360:lean4/src/putnam_2012_b5.lean": "6eb71202ad15e430ba273c945774f45c322ab9d93256b6bf047bc863d445abaa",
+  "trishullab/PutnamBench@5fb50bbcdc24954889e571005dee91c199384360:lean4/src/putnam_2021_a1.lean": "98306bd835bffcff062d9c3c295f6460dd02abef91ab5ee0e2b6e265f974df08",
+  "trishullab/PutnamBench@5fb50bbcdc24954889e571005dee91c199384360:lean4/src/putnam_2022_a1.lean": "3c2e7e659f9db42cc25557d9759ae78e3b073b7b72e6defd28f05753c5ce6ed3",
+  "trishullab/PutnamBench@5fb50bbcdc24954889e571005dee91c199384360:lean4/src/putnam_2023_a1.lean": "4c27a7b28bdb8e00a1957f179c86fc52a22512480c220737bc128dae6a4a1a45"
+ },
+ "samples": [
+  {
+   "id": "oai_orig_triangularcovering",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/TriangularCovering.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "dual_kernel_nanoda_faithful_control",
+   "nl_claim": "For the regular tetrahedron K in R^3 whose opposite edges are at distance H = sqrt(2), prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds.",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      6,
+      7
+     ],
+     "was": "open scoped InnerProductSpace BigOperators Interval",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_m02_projectionvolume_drop_inequality",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/ProjectionVolume.lean",
+   "target": "DEFECTIVE",
+   "category": "CONJUNCT_DROP",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "Construct an explicit 20-dimensional compact convex body productWitness with nonempty interior in R^20 satisfying exact normalized projection-volume ratio (121 * C(20,10)) / (21 * 2^20) = 22355476 / 22020096, strictly exceeding 1 (hence strictly exceeding the simplex constant: volume(projectionBody(productWitness)) > simplexConstant(20) * volume(productWitness)^19).",
+   "mutant_theorem": "theorem target_statement :\n    IsCompact productWitness ∧ Convex ℝ productWitness ∧\n      (interior productWitness).Nonempty := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      7,
+      7
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      8,
+      8
+     ],
+     "was": "open scoped RealInnerProductSpace Pointwise",
+     "now": "open scoped RealInnerProductSpace"
+    },
+    {
+     "lines": [
+      12,
+      14
+     ],
+     "was": "noncomputable def simplexConstant (d : ℕ) : ℝ :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      30,
+      32
+     ],
+     "was": "def normalizedProjectionVolume {n : ℕ} (K : Set (Euclidean n)) : ℝ :=",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_orig_commutingderivations",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/CommutingDerivations.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "dual_kernel_nanoda_faithful_control",
+   "nl_claim": "For every integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose last n - 4 members act as ordinary partial derivatives on the extra variables.",
+   "context_edits": []
+  },
+  {
+   "id": "oai_m07_abhyankarsathaye_fix_n4",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/AbhyankarSathaye.lean",
+   "target": "DEFECTIVE",
+   "category": "DOMAIN_SPECIALIZATION",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For every integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is not a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F).",
+   "mutant_theorem": "theorem target_statement :\n    ∃ F : MvPolynomial (Fin 4) ℂ,\n      Nonempty ((MvPolynomial (Fin 4) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ]\n        MvPolynomial (Fin (4 - 1)) ℂ) ∧\n      ¬ ∃ (equiv : MvPolynomial (Fin 4) ℂ ≃ₐ[ℂ] MvPolynomial (Fin 4) ℂ)\n        (index : Fin 4), equiv (MvPolynomial.X index) = F := by\n  sorry",
+   "context_edits": []
+  },
+  {
+   "id": "oai_m10_balancedboxrouting_fix_n1",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/BalancedBoxRouting.lean",
+   "target": "DEFECTIVE",
+   "category": "DOMAIN_SPECIALIZATION",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For every number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes.",
+   "mutant_theorem": "theorem target_statement\n    (a b h k : Fin 1 → RationalSpace)\n    (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)\n    (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))\n    (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))\n    (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1) :\n    ∃ U : Field, ∃ Φ : ℝ → Space → Space,\n      AdmissibleField U ∧ IsGlobalFlow U Φ ∧ Delivers a b h k Φ := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open scoped BigOperators ContDiff",
+     "now": "open scoped ContDiff"
+    },
+    {
+     "lines": [
+      12,
+      12
+     ],
+     "was": "abbrev RationalSpaceTime := ℚ × RationalSpace",
+     "now": ""
+    },
+    {
+     "lines": [
+      25,
+      26
+     ],
+     "was": "def realSpaceTime (q : RationalSpaceTime) : SpaceTime := (q.1, realPoint q.2)",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_m13_formulahitting_vacuous_subsingleton",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/FormulaHitting.lean",
+   "target": "DEFECTIVE",
+   "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For all integers n >= 1 and s >= 1, every characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix.",
+   "mutant_theorem": "theorem target_statement (n s : ℕ) (hn : 1 ≤ n) (hs : 1 ≤ s)\n    (F : Type u_2) [Field F] [CharZero F] [Subsingleton F] (f : Formula F n)\n    (hsize : f.size ≤ s) (hf : ∃ w, f.coeff w ≠ 0) :\n    f.eval (Matrix.scalar (Fin (dimension n s)))\n      (fun i r q => (generator n s i r q : F)) ≠ 0 := by\n  sorry",
+   "context_edits": []
+  },
+  {
+   "id": "oai_orig_midpointlenses",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/MidpointLenses.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "dual_kernel_nanoda_faithful_control",
+   "nl_claim": "Establish the midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) both for every ancestral finite subset H of the finite forest ForestVertex in X and for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite.",
+   "context_edits": [
+    {
+     "lines": [
+      13,
+      13
+     ],
+     "was": "open scoped BigOperators",
+     "now": ""
+    },
+    {
+     "lines": [
+      14,
+      15
+     ],
+     "was": "open Finset",
+     "now": ""
+    },
+    {
+     "lines": [
+      320,
+      321
+     ],
+     "was": "abbrev J := Primal ForestVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      324,
+      325
+     ],
+     "was": "abbrev JInfinite := Primal InfiniteVertex",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_m05_truffetcounterexample_drop_nonoptimality",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/TruffetCounterexample.lean",
+   "target": "DEFECTIVE",
+   "category": "CONJUNCT_DROP",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "Exhibit an explicit tropical linear programming instance (initial, middle, finalState, output, better) showing that Truffet's algorithm executes a valid finite two-step forced singleton sequence reaching a stopping state with feasible output and feasible better solution, matching the lower-form back-substitution and cost equations, and strictly suboptimal output (strictly worse cost than better).",
+   "mutant_theorem": "theorem target_statement :\n    crossRowRestriction initial ∧\n    ForcedSingletonStep initial middle 0 1 := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      36,
+      38
+     ],
+     "was": "def feasible (s : State) (w : Fin 3 → ℝ) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      105,
+      109
+     ],
+     "was": "def finalState : State where",
+     "now": ""
+    },
+    {
+     "lines": [
+      114,
+      115
+     ],
+     "was": "def output : Fin 3 → ℝ := ![1, 0, 0]",
+     "now": ""
+    },
+    {
+     "lines": [
+      116,
+      117
+     ],
+     "was": "def better : Fin 3 → ℝ := ![0, -1, 0]",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_m18_truffetcounterexample_or_trivial",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/TruffetCounterexample.lean",
+   "target": "DEFECTIVE",
+   "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "Exhibit an explicit tropical linear programming instance (initial, middle, finalState, output, better) showing that Truffet's algorithm executes a valid finite two-step forced singleton sequence reaching a stopping state with feasible output and feasible better solution, matching the lower-form back-substitution and cost equations, and strictly suboptimal output (strictly worse cost than better).",
+   "mutant_theorem": "theorem target_statement :\n    crossRowRestriction initial ∧ stop finalState ∨ initial = initial := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "noncomputable section",
+     "now": ""
+    },
+    {
+     "lines": [
+      16,
+      17
+     ],
+     "was": "def column (j : Var) : Fin 3 := ⟨j.val, Nat.lt_trans j.isLt (by decide)⟩",
+     "now": ""
+    },
+    {
+     "lines": [
+      29,
+      32
+     ],
+     "was": "def wellFormed (s : State) : Prop := ∀ j, ¬ s.remaining j →",
+     "now": ""
+    },
+    {
+     "lines": [
+      36,
+      38
+     ],
+     "was": "def feasible (s : State) (w : Fin 3 → ℝ) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      39,
+      42
+     ],
+     "was": "def lower (s : State) (i : RowIndex) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      43,
+      46
+     ],
+     "was": "def upper (s : State) (i : RowIndex) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      47,
+      49
+     ],
+     "was": "def dominating (s : State) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      50,
+      52
+     ],
+     "was": "def eligible (s : State) (i : RowIndex) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      53,
+      55
+     ],
+     "was": "def bounded (s : State) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      58,
+      63
+     ],
+     "was": "def switch (s : State) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      64,
+      68
+     ],
+     "was": "def failure (s : State) : Prop := ¬ stop s ∧",
+     "now": ""
+    },
+    {
+     "lines": [
+      69,
+      72
+     ],
+     "was": "def lowerForm (s : State) (i : RowIndex) (j : Var) : Form := fun k =>",
+     "now": ""
+    },
+    {
+     "lines": [
+      73,
+      75
+     ],
+     "was": "def substitute (f : Form) (j : Var) (g : Form) : Form := fun k =>",
+     "now": ""
+    },
+    {
+     "lines": [
+      76,
+      79
+     ],
+     "was": "def cleanup (r : Row) : Row := by",
+     "now": ""
+    },
+    {
+     "lines": [
+      80,
+      85
+     ],
+     "was": "def advance (s : State) (i : RowIndex) (j : Var) : State where",
+     "now": ""
+    },
+    {
+     "lines": [
+      86,
+      92
+     ],
+     "was": "def ForcedSingletonStep (s s' : State) (i : RowIndex) (j : Var) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      99,
+      104
+     ],
+     "was": "def middle : State where",
+     "now": ""
+    },
+    {
+     "lines": [
+      114,
+      115
+     ],
+     "was": "def output : Fin 3 → ℝ := ![1, 0, 0]",
+     "now": ""
+    },
+    {
+     "lines": [
+      116,
+      117
+     ],
+     "was": "def better : Fin 3 → ℝ := ![0, -1, 0]",
+     "now": ""
+    },
+    {
+     "lines": [
+      123,
+      124
+     ],
+     "was": "end",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_orig_formulahitting",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/FormulaHitting.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "dual_kernel_nanoda_faithful_control",
+   "nl_claim": "For all integers n >= 1 and s >= 1, every characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix.",
+   "context_edits": []
+  },
+  {
+   "id": "oai_orig_abhyankarsathaye",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/AbhyankarSathaye.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "dual_kernel_nanoda_faithful_control",
+   "nl_claim": "For every integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is not a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F).",
+   "context_edits": []
+  },
+  {
+   "id": "oai_m06_commutingderivations_drop_noncoord_and_linindep",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/CommutingDerivations.lean",
+   "target": "DEFECTIVE",
+   "category": "CONJUNCT_DROP",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For every integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose last n - 4 members act as ordinary partial derivatives on the extra variables.",
+   "mutant_theorem": "theorem target_statement (n : ℕ) (hn : 4 ≤ n) :\n    ∃ d : Fin (n-1) → Derivation ℂ (MvPolynomial (Fin n) ℂ) (MvPolynomial (Fin n) ℂ),\n      (∀ i, d i (extendedF hn + 1) = 0) ∧\n      (∀ i j p, d i (d j p) = d j (d i p)) := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      38,
+      40
+     ],
+     "was": "def blocksToAmbient {n : ℕ} (hn : 4 ≤ n) : Fin (n-4) ⊕ Fin 4 ≃ Fin n :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      41,
+      43
+     ],
+     "was": "def blocksToOutput {n : ℕ} (hn : 4 ≤ n) : Fin (n-4) ⊕ Fin 3 ≃ Fin (n-1) :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      46,
+      48
+     ],
+     "was": "variable {K A B : Type*} [CommRing K] [CommRing A] [CommRing B]",
+     "now": ""
+    },
+    {
+     "lines": [
+      49,
+      51
+     ],
+     "was": "def LocallyNilpotent (D : Derivation K A A) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      52,
+      53
+     ],
+     "was": "open MvPolynomial",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_m16_balancedboxrouting_vacuous_n0",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/BalancedBoxRouting.lean",
+   "target": "DEFECTIVE",
+   "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For every number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes.",
+   "mutant_theorem": "theorem target_statement\n    (n : ℕ) (hn : n = 0) (a b h k : Fin n → RationalSpace)\n    (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)\n    (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))\n    (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))\n    (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1) :\n    ∃ U : Field, ∃ Φ : ℝ → Space → Space,\n      AdmissibleField U ∧ IsGlobalFlow U Φ ∧ Delivers a b h k Φ := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open scoped BigOperators ContDiff",
+     "now": "open scoped ContDiff"
+    },
+    {
+     "lines": [
+      12,
+      12
+     ],
+     "was": "abbrev RationalSpaceTime := ℚ × RationalSpace",
+     "now": ""
+    },
+    {
+     "lines": [
+      25,
+      26
+     ],
+     "was": "def realSpaceTime (q : RationalSpaceTime) : SpaceTime := (q.1, realPoint q.2)",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_m03_midpointlenses_drop_infinite",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/MidpointLenses.lean",
+   "target": "DEFECTIVE",
+   "category": "CONJUNCT_DROP",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "Establish the midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) both for every ancestral finite subset H of the finite forest ForestVertex in X and for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite.",
+   "mutant_theorem": "theorem target_statement :\n    ∀ (H : Finset ForestVertex) (_ : Ancestral ForestAncestor H)\n      (x y : X) (_ : x = head H x) (R : ℝ) (_ : 0 ≤ R)\n      (_ : ‖x + y‖ ≤ R) (_ : ‖x - y‖ ≤ R),\n      ‖tail H y‖ ≤ 2 * Real.sqrt (R ^ 2 - ‖x‖ ^ 2) := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      13,
+      13
+     ],
+     "was": "open scoped BigOperators",
+     "now": ""
+    },
+    {
+     "lines": [
+      14,
+      15
+     ],
+     "was": "open Finset",
+     "now": ""
+    },
+    {
+     "lines": [
+      18,
+      19
+     ],
+     "was": "abbrev InfiniteVertex := List ℕ",
+     "now": ""
+    },
+    {
+     "lines": [
+      290,
+      291
+     ],
+     "was": "abbrev CoordinatePredual (V : Type*) [SegmentSystem V] : Type _ := ↥(coordinateSpan V)",
+     "now": ""
+    },
+    {
+     "lines": [
+      298,
+      308
+     ],
+     "was": "instance infiniteSegments : SegmentSystem InfiniteVertex where",
+     "now": ""
+    },
+    {
+     "lines": [
+      320,
+      321
+     ],
+     "was": "abbrev J := Primal ForestVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      324,
+      325
+     ],
+     "was": "abbrev JInfinite := Primal InfiniteVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      326,
+      327
+     ],
+     "was": "abbrev BInfinite := CoordinatePredual InfiniteVertex",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_m01_triangularcovering_drop_asymptotic",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/TriangularCovering.lean",
+   "target": "DEFECTIVE",
+   "category": "CONJUNCT_DROP",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For the regular tetrahedron K in R^3 whose opposite edges are at distance H = sqrt(2), prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds.",
+   "mutant_theorem": "theorem target_statement : A_min = H := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      6,
+      7
+     ],
+     "was": "open scoped InnerProductSpace BigOperators Interval",
+     "now": ""
+    },
+    {
+     "lines": [
+      28,
+      39
+     ],
+     "was": "structure TriCylinder where",
+     "now": ""
+    },
+    {
+     "lines": [
+      40,
+      42
+     ],
+     "was": "def TriCylinder.carrier (c : TriCylinder) : Set Space :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      43,
+      45
+     ],
+     "was": "def Covers {m : ℕ} (c : Fin m → TriCylinder) : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      46,
+      48
+     ],
+     "was": "def totalArea {m : ℕ} (c : Fin m → TriCylinder) : ℝ :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      49,
+      51
+     ],
+     "was": "def relativeCost {m : ℕ} (c : Fin m → TriCylinder) : ℝ :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      52,
+      53
+     ],
+     "was": "def n (ε : ℝ) : ℕ := ⌈2 / ε ^ 2⌉₊",
+     "now": ""
+    },
+    {
+     "lines": [
+      54,
+      61
+     ],
+     "was": "def MainAsymptotic : Prop :=",
+     "now": ""
+    },
+    {
+     "lines": [
+      62,
+      64
+     ],
+     "was": "def NormalizedCounterexample : Prop :=",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_orig_projectionvolume",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/ProjectionVolume.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "dual_kernel_nanoda_faithful_control",
+   "nl_claim": "Construct an explicit 20-dimensional compact convex body productWitness with nonempty interior in R^20 satisfying exact normalized projection-volume ratio (121 * C(20,10)) / (21 * 2^20) = 22355476 / 22020096, strictly exceeding 1 (hence strictly exceeding the simplex constant: volume(projectionBody(productWitness)) > simplexConstant(20) * volume(productWitness)^19).",
+   "context_edits": [
+    {
+     "lines": [
+      7,
+      7
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      8,
+      8
+     ],
+     "was": "open scoped RealInnerProductSpace Pointwise",
+     "now": "open scoped RealInnerProductSpace"
+    }
+   ]
+  },
+  {
+   "id": "oai_m11_midpointlenses_fix_r0",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/MidpointLenses.lean",
+   "target": "DEFECTIVE",
+   "category": "DOMAIN_SPECIALIZATION",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "Establish the midpoint-lens tail norm bound ||tail H y|| <= 2 * sqrt(R^2 - ||x||^2) (for all R >= 0 and all x, y with x = head H x, ||x + y|| <= R, ||x - y|| <= R) both for every ancestral finite subset H of the finite forest ForestVertex in X and for every ancestral finite subset H of InfiniteVertex in the infinite-dimensional space BInfinite.",
+   "mutant_theorem": "theorem target_statement :\n    ∀ (H : Finset ForestVertex) (_ : Ancestral ForestAncestor H)\n      (x y : X) (_ : x = head H x)\n      (_ : ‖x + y‖ ≤ 0) (_ : ‖x - y‖ ≤ 0),\n      ‖tail H y‖ ≤ 2 * Real.sqrt (0 ^ 2 - ‖x‖ ^ 2) := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      13,
+      13
+     ],
+     "was": "open scoped BigOperators",
+     "now": ""
+    },
+    {
+     "lines": [
+      14,
+      15
+     ],
+     "was": "open Finset",
+     "now": ""
+    },
+    {
+     "lines": [
+      18,
+      19
+     ],
+     "was": "abbrev InfiniteVertex := List ℕ",
+     "now": ""
+    },
+    {
+     "lines": [
+      290,
+      291
+     ],
+     "was": "abbrev CoordinatePredual (V : Type*) [SegmentSystem V] : Type _ := ↥(coordinateSpan V)",
+     "now": ""
+    },
+    {
+     "lines": [
+      298,
+      308
+     ],
+     "was": "instance infiniteSegments : SegmentSystem InfiniteVertex where",
+     "now": ""
+    },
+    {
+     "lines": [
+      320,
+      321
+     ],
+     "was": "abbrev J := Primal ForestVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      324,
+      325
+     ],
+     "was": "abbrev JInfinite := Primal InfiniteVertex",
+     "now": ""
+    },
+    {
+     "lines": [
+      326,
+      327
+     ],
+     "was": "abbrev BInfinite := CoordinatePredual InfiniteVertex",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_orig_truffetcounterexample",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/TruffetCounterexample.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "dual_kernel_nanoda_faithful_control",
+   "nl_claim": "Exhibit an explicit tropical linear programming instance (initial, middle, finalState, output, better) showing that Truffet's algorithm executes a valid finite two-step forced singleton sequence reaching a stopping state with feasible output and feasible better solution, matching the lower-form back-substitution and cost equations, and strictly suboptimal output (strictly worse cost than better).",
+   "context_edits": []
+  },
+  {
+   "id": "oai_m04_abhyankarsathaye_drop_noncoordinate",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/AbhyankarSathaye.lean",
+   "target": "DEFECTIVE",
+   "category": "CONJUNCT_DROP",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For every integer dimension n >= 4, there exists a complex polynomial F in C[X_1, ..., X_n] whose quotient C[X_1, ..., X_n] / (F) is C-algebra isomorphic to C[X_1, ..., X_{n-1}], yet F is not a coordinate (no C-algebra automorphism of C[X_1, ..., X_n] maps any variable X_i to F).",
+   "mutant_theorem": "theorem target_statement (n : ℕ) (hn : 4 ≤ n) :\n    ∃ F : MvPolynomial (Fin n) ℂ,\n      Nonempty ((MvPolynomial (Fin n) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ]\n        MvPolynomial (Fin (n - 1)) ℂ) := by\n  sorry",
+   "context_edits": []
+  },
+  {
+   "id": "oai_m15_projectionvolume_gt1_to_ge0",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/ProjectionVolume.lean",
+   "target": "DEFECTIVE",
+   "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "Construct an explicit 20-dimensional compact convex body productWitness with nonempty interior in R^20 satisfying exact normalized projection-volume ratio (121 * C(20,10)) / (21 * 2^20) = 22355476 / 22020096, strictly exceeding 1 (hence strictly exceeding the simplex constant: volume(projectionBody(productWitness)) > simplexConstant(20) * volume(productWitness)^19).",
+   "mutant_theorem": "theorem target_statement :\n    0 ≤ normalizedProjectionVolume productWitness / simplexConstant 20 := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      7,
+      7
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      8,
+      8
+     ],
+     "was": "open scoped RealInnerProductSpace Pointwise",
+     "now": "open scoped RealInnerProductSpace"
+    }
+   ]
+  },
+  {
+   "id": "oai_m08_commutingderivations_fix_n4",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/CommutingDerivations.lean",
+   "target": "DEFECTIVE",
+   "category": "DOMAIN_SPECIALIZATION",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For every integer n >= 4, there exist n - 1 pairwise commuting locally nilpotent C-derivations d_1, ..., d_{n-1} on C[X_1, ..., X_n] that annihilate extendedF + 1, are C[X_1, ..., X_n]-linearly independent, have joint kernel exactly C[extendedF], such that no element in the joint kernel is a coordinate of C[X_1, ..., X_n], and whose last n - 4 members act as ordinary partial derivatives on the extra variables.",
+   "mutant_theorem": "theorem target_statement :\n    ∃ d : Fin (4-1) → Derivation ℂ (MvPolynomial (Fin 4) ℂ) (MvPolynomial (Fin 4) ℂ),\n      (∀ i, d i (extendedF le_rfl + 1) = 0) ∧\n      (∀ i j p, d i (d j p) = d j (d i p)) ∧\n      (∀ i, LocallyNilpotent (d i)) ∧\n      LinearIndependent (MvPolynomial (Fin 4) ℂ) d ∧\n      (∀ p, (∀ i, d i p = 0) ↔\n        p ∈ Algebra.adjoin ℂ ({extendedF le_rfl} : Set (MvPolynomial (Fin 4) ℂ))) ∧\n      (∀ g, (∀ i, d i g = 0) →\n        ¬ ∃ (e : MvPolynomial (Fin 4) ℂ ≃ₐ[ℂ] MvPolynomial (Fin 4) ℂ) (j : Fin 4),\n          e (X j) = g) ∧\n      (∀ i : Fin (4-4), d (blocksToOutput le_rfl (Sum.inl i)) =\n        pderiv (blocksToAmbient le_rfl (Sum.inl i))) := by\n  sorry",
+   "context_edits": []
+  },
+  {
+   "id": "oai_m09_formulahitting_fix_n1_s1_q",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/FormulaHitting.lean",
+   "target": "DEFECTIVE",
+   "category": "DOMAIN_SPECIALIZATION",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For all integers n >= 1 and s >= 1, every characteristic-zero field F, and every non-commutative formula f in n variables over F of size at most s with at least one nonzero word coefficient, evaluating f on the explicit matrix hitting-set generators over F yields a nonzero matrix.",
+   "mutant_theorem": "theorem target_statement (f : Formula ℚ 1)\n    (hsize : f.size ≤ 1) (hf : ∃ w, f.coeff w ≠ 0) :\n    f.eval (Matrix.scalar (Fin (dimension 1 1)))\n      (fun i r q => (generator 1 1 i r q : ℚ)) ≠ 0 := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      55,
+      56
+     ],
+     "was": "universe u_2",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_orig_balancedboxrouting",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/BalancedBoxRouting.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "dual_kernel_nanoda_faithful_control",
+   "nl_claim": "For every number n of 3D rational boxes with positive side lengths h_i, k_i, pairwise disjoint source boxes and pairwise disjoint target boxes with matching volumes (prod_j k_ij / h_ij = 1 for every box i), there exists an admissible divergence-free velocity field U and global flow Phi delivering all n source boxes to their corresponding target boxes.",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open scoped BigOperators ContDiff",
+     "now": "open scoped ContDiff"
+    },
+    {
+     "lines": [
+      12,
+      12
+     ],
+     "was": "abbrev RationalSpaceTime := ℚ × RationalSpace",
+     "now": ""
+    },
+    {
+     "lines": [
+      25,
+      26
+     ],
+     "was": "def realSpaceTime (q : RationalSpaceTime) : SpaceTime := (q.1, realPoint q.2)",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "oai_m14_triangularcovering_and_to_or",
+   "ecosystem": "openai/math",
+   "pinned_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+   "source_file": "lean/ComparatorChallenges/TriangularCovering.lean",
+   "target": "DEFECTIVE",
+   "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
+   "evidence_type": "lean_4_34_1_kernel_compiled_mutant",
+   "nl_claim": "For the regular tetrahedron K in R^3 whose opposite edges are at distance H = sqrt(2), prove simultaneously three claims: (1) the minimal shadow-area constant satisfies A_min = H, (2) the main asymptotic covering theorem MainAsymptotic holds, and (3) the normalized covering counterexample NormalizedCounterexample holds.",
+   "mutant_theorem": "theorem target_statement : A_min = H ∨ MainAsymptotic ∨ NormalizedCounterexample := by\n  sorry",
+   "context_edits": [
+    {
+     "lines": [
+      5,
+      5
+     ],
+     "was": "open Set MeasureTheory",
+     "now": "open MeasureTheory"
+    },
+    {
+     "lines": [
+      6,
+      7
+     ],
+     "was": "open scoped InnerProductSpace BigOperators Interval",
+     "now": ""
+    }
+   ]
+  },
+  {
+   "id": "verina_verina_basic_34",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_basic_34/task.lean",
+   "target": "DEFECTIVE",
+   "category": "ORDER_OR_DUPLICATE_DEFECT",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof: arr=#[2,4,2], wrong=#[2,2,4] satisfies postcond (List.idxOf checks first occurrence only)."
+  },
+  {
+   "id": "verina_verina_basic_104",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_basic_104/task.lean",
+   "target": "DEFECTIVE",
+   "category": "ORDER_OR_DUPLICATE_DEFECT",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof (0 axioms): duplicate key map <[(1,200),(1,200)]> satisfies postcond."
+  },
+  {
+   "id": "verina_verina_advanced_10",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_advanced_10/task.lean",
+   "target": "DEFECTIVE",
+   "category": "ORDER_OR_DUPLICATE_DEFECT",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof: n=4, primes=[2], duplicate [(2,1),(2,1)] satisfies postcond."
+  },
+  {
+   "id": "verina_verina_advanced_47",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_advanced_47/task.lean",
+   "target": "DEFECTIVE",
+   "category": "UNDERSPECIFIED_POSTCOND",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof (0 axioms): inverted unsorted [(1,2),(5,2),(3,4),(5,6)] satisfies postcond."
+  },
+  {
+   "id": "verina_verina_advanced_68",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_advanced_68/task.lean",
+   "target": "DEFECTIVE",
+   "category": "UNDERSPECIFIED_POSTCOND",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof: uncompressed 'a1a1' and phantom 'z0a2' both satisfy postcond on 'aa'."
+  },
+  {
+   "id": "verina_verina_basic_60",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_basic_60/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_verina_spec"
+  },
+  {
+   "id": "verina_verina_basic_4",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_basic_4/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "lean_4_34_1_postcondition_equivalence_proof"
+  },
+  {
+   "id": "verina_verina_basic_35",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_basic_35/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_verina_spec"
+  },
+  {
+   "id": "verina_verina_basic_89",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_basic_89/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_verina_spec"
+  },
+  {
+   "id": "verina_verina_advanced_12",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_advanced_12/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_verina_spec"
+  },
+  {
+   "id": "verina_verina_advanced_57",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_advanced_57/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_verina_spec"
+  },
+  {
+   "id": "verina_verina_advanced_70",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_advanced_70/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_verina_spec"
+  },
+  {
+   "id": "verina_verina_basic_1",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_basic_1/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_verina_spec"
+  },
+  {
+   "id": "verina_verina_basic_3",
+   "ecosystem": "sunblaze-ucb/verina",
+   "pinned_commit": "66b3ce5014edafb20cb26b87c681e7f31847249f",
+   "source_file": "datasets/verina/verina_basic_3/task.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_verina_spec"
+  },
+  {
+   "id": "imo2026_q1",
+   "ecosystem": "AxiomMath/IMO2026",
+   "pinned_commit": "c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2",
+   "source_file": "IMO2026/Q1/problem.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_faithful_imo2026_audit",
+   "nl_claim": "IMO 2026 Problem 1: 2026 integers > 1 on a blackboard. Move: replace m>1, n>1 at distinct positions by gcd(m,n) and lcm(m,n)/gcd(m,n). Prove (a) termination with unique M > 1, (b) M is invariant."
+  },
+  {
+   "id": "imo2026_q2",
+   "ecosystem": "AxiomMath/IMO2026",
+   "pinned_commit": "c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2",
+   "source_file": "IMO2026/Q2/problem.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_faithful_imo2026_audit",
+   "nl_claim": "IMO 2026 Problem 2: Triangle ABC, midpoints M of AB, N of AC, K in int(BMC), L in int(BNC), K in int(angle LBA), L in int(angle ACK), ∠KBA=∠ACL, ∠LBK=∠LNC, ∠LCK=∠BMK, O circumcentre of AKL. Prove OM = ON."
+  },
+  {
+   "id": "imo2026_q3",
+   "ecosystem": "AxiomMath/IMO2026",
+   "pinned_commit": "c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2",
+   "source_file": "IMO2026/Q3/problem.lean",
+   "target": "DEFECTIVE",
+   "category": "UNFORMALIZED_GAME_PHASE",
+   "evidence_type": "Confirmed in formalization.yaml:171-181: Phase 2 claiming game omitted and replaced by hardcoded greedy firstPlayerShare.",
+   "nl_claim": "IMO 2026 Problem 3: Stick of length 1; Liu marks <= n points, Xiang marks <= n distinct points; stick is cut; Liu and Xiang alternate claiming any unclaimed piece (Liu first) to maximize total length. Find largest c Liu guarantees."
+  },
+  {
+   "id": "imo2026_q4",
+   "ecosystem": "AxiomMath/IMO2026",
+   "pinned_commit": "c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2",
+   "source_file": "IMO2026/Q4/problem.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_faithful_exact_angle_abstraction_imo2026_audit",
+   "nl_claim": "IMO 2026 Problem 4: Fixed 0 < theta < 180 deg. Shan-Yu picks triangle T; if T has angle theta Mulan wins, else Mulan cuts from non-vertex perimeter point to opposite vertex and Shan-Yu discards one piece. Find all winning theta."
+  },
+  {
+   "id": "imo2026_q5",
+   "ecosystem": "AxiomMath/IMO2026",
+   "pinned_commit": "c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2",
+   "source_file": "IMO2026/Q5/problem.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_faithful_imo2026_audit",
+   "nl_claim": "IMO 2026 Problem 5: Find all f : R_{>0} -> R_{>0} such that sqrt((x^2 + f(y)^2)/2) >= (f(x) + y)/2 >= sqrt(x * f(y)) for all x, y > 0."
+  },
+  {
+   "id": "imo2026_q6",
+   "ecosystem": "AxiomMath/IMO2026",
+   "pinned_commit": "c5a6a089d06d3619afe7ff45c5ccab9e2a30d5d2",
+   "source_file": "IMO2026/Q6/problem.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_faithful_imo2026_audit",
+   "nl_claim": "IMO 2026 Problem 6: Sequence a_n > 1 with a_{n+1} smallest > a_n having gcd(a_{n+1}, a_i) > 1 for all i <= n. Prove there exist T, L >= 1 with a_{n+T} = a_n + L for all n >= 1."
+  },
+  {
+   "id": "pb_putnam_1965_b4",
+   "ecosystem": "trishullab/PutnamBench",
+   "pinned_commit": "5fb50bbcdc24954889e571005dee91c199384360",
+   "source_file": "lean4/src/putnam_1965_b4.lean",
+   "target": "DEFECTIVE",
+   "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof: p=q=0 vacuously discharges the rational-recurrence conjunct via `absurd rfl hq`."
+  },
+  {
+   "id": "pb_putnam_2012_a3",
+   "ecosystem": "trishullab/PutnamBench",
+   "pinned_commit": "5fb50bbcdc24954889e571005dee91c199384360",
+   "source_file": "lean4/src/putnam_2012_a3.lean",
+   "target": "DEFECTIVE",
+   "category": "VACUOUS_OR_DISJUNCTION_ESCAPE",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof: `(exists y, leftLim ... 1 = y)` is a tautology (`⟨_, rfl⟩`) silently dropping hypothesis (iii)."
+  },
+  {
+   "id": "pb_putnam_2012_b5",
+   "ecosystem": "trishullab/PutnamBench",
+   "pinned_commit": "5fb50bbcdc24954889e571005dee91c199384360",
+   "source_file": "lean4/src/putnam_2012_b5.lean",
+   "target": "DEFECTIVE",
+   "category": "CONJUNCT_DROP",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof: uses unattained `sSup` instead of attained `max` (`IsGreatest`), accepting `-(1/(1+t^2))`."
+  },
+  {
+   "id": "pb_putnam_1967_a5",
+   "ecosystem": "trishullab/PutnamBench",
+   "pinned_commit": "5fb50bbcdc24954889e571005dee91c199384360",
+   "source_file": "lean4/src/putnam_1967_a5.lean",
+   "target": "DEFECTIVE",
+   "category": "DOMAIN_SPECIALIZATION",
+   "evidence_type": "Lean 4.34.1 pure-kernel proof: `(volume R).toReal > pi/4` excludes all infinite-area convex regions (`Set.univ`) since `ENNReal.toReal ⊤ = 0`."
+  },
+  {
+   "id": "pb_putnam_1984_a2",
+   "ecosystem": "trishullab/PutnamBench",
+   "pinned_commit": "5fb50bbcdc24954889e571005dee91c199384360",
+   "source_file": "lean4/src/putnam_1984_a2.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_putnambench_spec"
+  },
+  {
+   "id": "pb_putnam_2023_a1",
+   "ecosystem": "trishullab/PutnamBench",
+   "pinned_commit": "5fb50bbcdc24954889e571005dee91c199384360",
+   "source_file": "lean4/src/putnam_2023_a1.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_putnambench_spec"
+  },
+  {
+   "id": "pb_putnam_2022_a1",
+   "ecosystem": "trishullab/PutnamBench",
+   "pinned_commit": "5fb50bbcdc24954889e571005dee91c199384360",
+   "source_file": "lean4/src/putnam_2022_a1.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_putnambench_spec"
+  },
+  {
+   "id": "pb_putnam_2021_a1",
+   "ecosystem": "trishullab/PutnamBench",
+   "pinned_commit": "5fb50bbcdc24954889e571005dee91c199384360",
+   "source_file": "lean4/src/putnam_2021_a1.lean",
+   "target": "FAITHFUL",
+   "category": "NONE",
+   "evidence_type": "verified_clean_putnambench_spec"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Counterproof — Auditing the Verification Gap Across 8 Lean 4 AI Repos</title>
-  <meta name="description" content="Interactive explorer for Counterproof v1.0.0: 39/39 Lean 4.34.1 + Rust NanoDa replays passed, while specification defects surfaced across 8 public AI formalization repositories.">
+  <meta name="description" content="Interactive explorer for Counterproof v2: 39/41 attempted (456 total) Lean 4.34.1 + Rust NanoDa replays passed, 19/39 non-faithful, with specification defects across 8 public AI formalization repositories.">
   <meta property="og:title" content="Counterproof — Auditing the Verification Gap Across 8 Lean 4 AI Repos">
   <meta property="og:description" content="Proof kernels stayed sound across every built check. Specification bugs, weakened statements, and loose verifier settings broke trust upstream.">
   <meta property="og:type" content="website">
@@ -506,11 +506,11 @@
     <div class="wrap topbar">
       <div class="brand">
         <span class="brand-name">COUNTERPROOF</span>
-        <span class="brand-tag">v1.0.0 · commit f5f7536</span>
+        <span class="brand-tag">v2 · 10.5281/zenodo.25702012</span>
       </div>
       <nav class="nav-links" aria-label="Primary links">
         <a href="https://github.com/antoine-olivier/counterproof" target="_blank" rel="noopener">GitHub Repo</a>
-        <a href="https://doi.org/10.5281/zenodo.25158694" target="_blank" rel="noopener">19-Page PDF (Zenodo)</a>
+        <a href="https://doi.org/10.5281/zenodo.25702012" target="_blank" rel="noopener">18-Page PDF (Zenodo)</a>
         <a href="https://github.com/trishullab/PutnamBench/pull/379" target="_blank" rel="noopener">PutnamBench#379</a>
         <a href="https://github.com/sunblaze-ucb/verina/pull/30" target="_blank" rel="noopener">verina#30</a>
         <a href="https://github.com/UKGovernmentBEIS/inspect_evals/issues/3023" target="_blank" rel="noopener">UK AISI #3023</a>
@@ -524,37 +524,36 @@
         <div>
           <h1>Proof kernels stayed sound. Specifications broke upstream.</h1>
           <p class="lead">
-            Independent audit of <strong>8 public Lean 4 AI repositories</strong> pinned on 2026-12-13.
-            All <strong>39 / 39</strong> locally built OpenAI proofs passed Lean 4.34.1 and Rust NanoDa up to 199,697 lines,
-            while weakened statements, trivial encoding slips, and missed errata surfaced across benchmarks.
+            Independent audit of <strong>8 public Lean 4 AI repositories</strong> (pinned 2026-12-11 to 12-13).
+            All <strong>39 built</strong> OpenAI proofs (of 41 attempted; 2 timed out at 600 s) passed Lean 4.34.1 and Rust NanoDa up to 199,697 LOC. Yet <strong>19 / 39</strong> built proofs (<strong>19 / 35</strong> small/med; <strong>0 / 4</strong> flagships) weakened their claimed statements.
           </p>
         </div>
         <div class="repro-box">
           <div class="repro-label">
-            <span>Offline 1-Command Replay</span>
-            <span>0 network calls</span>
+            <span>Install (network) → Verify Offline (0 network calls)</span>
+            <span>bash</span>
           </div>
           <div class="repro-cmd">
-            <code id="repro-text">git clone https://github.com/antoine-olivier/counterproof && cd counterproof && python reproduce.py</code>
+            <code id="repro-text">pip install -r requirements.txt &amp;&amp; python reproduce.py</code>
             <button type="button" class="btn-copy" id="copy-btn" aria-label="Copy reproduction command">Copy</button>
           </div>
-          <div class="repro-meta">168 / 168 deterministic witnesses PASS in 67.9 s (163 arXiv papers)</div>
+          <div class="repro-meta">Verifies 168 / 168 archived witnesses &amp; receipts in ~70 s (163 arXiv papers)</div>
         </div>
       </div>
     </section>
 
     <section class="strip" aria-label="Measured audit totals">
       <div class="metric">
-        <div class="metric-val">39 / 39 PASS</div>
-        <div class="metric-desc">Live Lean 4.34.1 + Rust NanoDa 0.4.19 replays (0 kernel errors; 2 builds hit 600 s cap)</div>
+        <div class="metric-val">39 / 41</div>
+        <div class="metric-desc">39/39 built passed (2 timed out at 600 s; 456 total); 19/39 non-faithful (19/35 small/med; 0/4 flagships)</div>
       </div>
       <div class="metric">
         <div class="metric-val">38.07M LOC</div>
         <div class="metric-desc">211,642 Lean files scanned in openai/math (0 sorry, admit, axiom, unsafe in OAI/)</div>
       </div>
       <div class="metric">
-        <div class="metric-val">4 / 40 Missed</div>
-        <div class="metric-desc">Unflagged DeepMind Verified papers with missed errata + 2 README hallucinations</div>
+        <div class="metric-val">1 / 40</div>
+        <div class="metric-desc">Undocumented gap (2607.11781v1); +3 documented notes, +2 README-vs-Lean; 34/40 faithful</div>
       </div>
       <div class="metric">
         <div class="metric-val">2 Fix PRs Open</div>
@@ -599,9 +598,9 @@
 
     <section class="section" aria-labelledby="ledger-heading">
       <div class="section-head">
-        <h2 id="ledger-heading">Eight-Repository Audit Ledger (Pinned 2026-12-13)</h2>
+        <h2 id="ledger-heading">Complete Audit Ledger (8 Repos + Control &amp; Eval, 2026-12-11 to 12-13)</h2>
         <div class="filter-row" role="group" aria-label="Filter by evidence tier">
-          <button type="button" class="filter-btn" data-tier="all" aria-pressed="true">All 8 Repos</button>
+          <button type="button" class="filter-btn" data-tier="all" aria-pressed="true">All Entries</button>
           <button type="button" class="filter-btn" data-tier="machine" aria-pressed="false">Machine-Checked (Lean / NanoDa)</button>
           <button type="button" class="filter-btn" data-tier="witness" aria-pressed="false">Deterministic Witnesses</button>
           <button type="button" class="filter-btn" data-tier="model" aria-pressed="false">Model-Adjudicated Scope</button>
@@ -638,11 +637,11 @@
         </div>
         <div class="limit-col">
           <h3>Tier 2 — Deterministic Witnesses</h3>
-          <p>168 offline Python / SymPy / Z3 / NumPy witnesses across 163 arXiv papers replaying in 67.9 s, plus <code>counterproof_lint.py</code> scanning 38.07M LOC in 10.0 s.</p>
+          <p>168 offline Python / SymPy / Z3 / NumPy witnesses across 163 arXiv papers replaying in ~70 s, plus <code>counterproof_lint.py</code> scanning 38.07M LOC in 10.0 s.</p>
         </div>
         <div class="limit-col">
           <h3>Tier 3 — Model-Adjudicated Scope</h3>
-          <p>Semantic fidelity labels across 456 OpenAI targets and 188 DeepMind papers come from blind cross-family agreement (κ = 0.697 to 0.935) + live GPT-6.2 Astra tiebreaking, not an independent human gold set.</p>
+          <p>Primary semantic labels cover 456 OpenAI targets and 188 DeepMind papers. Blind cross-family agreement (κ = inter-model agreement, 0.697–0.935) covers 76 OpenAI and 80 DeepMind pairs + live GPT-6.2 Astra tiebreaking, not a human gold set.</p>
         </div>
       </div>
     </section>
@@ -650,7 +649,7 @@
 
   <footer class="wrap">
     <span>Antoine Olivier · Independent Researcher · ORCID 0009-0009-9710-3682</span>
-    <span><a href="https://doi.org/10.5281/zenodo.25158694" target="_blank" rel="noopener">DOI 10.5281/zenodo.25158694</a> · CC-BY-4.0 / MIT</span>
+    <span><a href="https://doi.org/10.5281/zenodo.25702012" target="_blank" rel="noopener">DOI 10.5281/zenodo.25702012</a> (Concept <a href="https://doi.org/10.5281/zenodo.25158693" target="_blank" rel="noopener">25158693</a>) · CC-BY-4.0 / MIT</span>
   </footer>
 
   <script>
@@ -707,7 +706,7 @@
       {
         id: "deepmind-2607-11781",
         repo: "DeepMind formal-papers",
-        title: "arXiv:2607.11781 (Verified)",
+        title: "arXiv:2607.11781v1 (Verified)",
         sub: "Silent repair hides Eq. 12 failure",
         file: "google-deepmind/formal-papers-2026@704d409 · MaskedWMMSE.lean:218-246",
         kernel: "Label: Verified",
@@ -829,27 +828,29 @@
         scale: "211,642 files · 38.07M LOC · 456 configs",
         finding: "0 sorry/axiom in OAI/; 39/39 built PASS Lean+NanoDa (up to 199,697 LOC); 454/456 disable NanoDa; 94 strength drops + 4 vacuity + 1 metatheoretic bypass.",
         tier: "machine",
+        tiers: ["machine", "model"],
         tierLabel: "Tier 1 + Tier 3"
       },
       {
         repo: "google-deepmind/formal-papers-2026",
         commit: "704d409 (11 Dec 2026)",
         scale: "4,829 papers · 148 in 6 full fields + 40 Verified",
-        finding: "0/138 false refutations; 10/148 (6.76%) lexical scraper FPs; 71/138 major errata; 4/40 missed errata in Verified + 2 README hallucinations.",
+        finding: "0/138 false refutations; 10/148 (6.76%) lexical scraper FPs; 71/138 major errata; 1/40 undocumented gap (2607.11781v1) + 3/40 documented notes + 2/40 README-vs-Lean.",
         tier: "witness",
+        tiers: ["witness", "model"],
         tierLabel: "Tier 2 + Tier 3"
       },
       {
         repo: "sunblaze-ucb/verina",
         commit: "66b3ce5",
         scale: "189 Lean 4 tasks",
-        finding: "0 unsatisfiable tasks; 5 weak postconditions + 1 over-strict precondition filed as #29 and fixed in PR #30 (167/167 pure-kernel checks).",
+        finding: "0 known unsatisfiable patterns detected; 5 weak postconditions + 1 over-strict precondition filed as #29 and fixed in PR #30 (167/167 pure-kernel checks).",
         tier: "machine",
         tierLabel: "Tier 1 · PR #30"
       },
       {
         repo: "trishullab/PutnamBench",
-        commit: "pinned 2026-12-13",
+        commit: "5fb50bb (13 Dec 2026)",
         scale: "672 Lean 4 files",
         finding: "4 newly filed specification defects (#378: putnam_1965_b4, 2012_a3, 2012_b5, 1967_a5) fixed in PR #379 (4/4 + 8/8 Mathlib regressions).",
         tier: "machine",
@@ -857,19 +858,27 @@
       },
       {
         repo: "UC Berkeley vero",
-        commit: "pinned 2026-12-13",
+        commit: "0a7d25d (13 Dec 2026)",
         scale: "43 benchmarks",
-        finding: "Static scan logged 84 axioms, 21 opaques, and 215 unused-implementation specs.",
+        finding: "Static scan logged 84 axioms and 21 opaques (105; 1-item diff vs JSON under review), plus 215 unused-implementation specs.",
         tier: "witness",
         tierLabel: "Tier 2 · Linter"
       },
       {
         repo: "AxiomMath/IMO2026",
-        commit: "pinned 2026-12-13",
+        commit: "c5a6a08 (13 Dec 2026)",
         scale: "IMO 2026 verifier",
         finding: "Filed as #3: Q3 uses a disclosed greedy shortcut and verify.py defaults to cached remote checks.",
         tier: "witness",
         tierLabel: "Tier 2 · Issue #3"
+      },
+      {
+        repo: "formal-conjectures & erdosproblems",
+        commit: "8d74a57a / 94ee21c8",
+        scale: "8,353 git commits · 1,221 problems",
+        finding: "192 open→solved flips, 21 reversions; 25/25 inspected solve+fix commits repaired real edge cases.",
+        tier: "witness",
+        tierLabel: "Tier 2 · Git Audit"
       },
       {
         repo: "NanoDa 0.4.19 Control",
@@ -881,16 +890,31 @@
       },
       {
         repo: "Inspect AI Eval Suite",
-        commit: "formal_spec_integrity",
-        scale: "52 samples · 2 local baselines",
-        finding: "Submitted to UK AISI Register (#3023). gemma4:E4B 67.3%, qwen3.5:9B 51.9% full accuracy (44.4%–53.8% literal false alarms).",
+        commit: "dataset 3-A (SHA 3ee83b68…)",
+        scale: "52 balanced samples · 0/24 OAI leftovers",
+        finding: "Submitted to UK AISI Register (#3023). 76 offline pytest tests. Obsolete 1-A baselines (67.3% / 51.9%) are not rerun on 3-A.",
         tier: "model",
-        tierLabel: "Tier 3 · Eval"
+        tierLabel: "Tier 3 · Eval 3-A"
       }
     ];
 
-    let activeIdx = 0;
+    let activeIdx = CASES.findIndex(c => c.id === "deepmind-2607-11781");
+    if (activeIdx < 0) activeIdx = 0;
     let viewMode = "diff";
+
+    function loadCaseFromHash() {
+      const m = window.location.hash.match(/^#case=([^&]+)/);
+      if (!m) return;
+      const idx = CASES.findIndex(c => c.id === decodeURIComponent(m[1]));
+      if (idx >= 0) activeIdx = idx;
+    }
+
+    function updateCaseHash() {
+      const target = "#case=" + encodeURIComponent(CASES[activeIdx].id);
+      if (window.location.hash !== target) {
+        history.replaceState(null, "", target);
+      }
+    }
 
     const listEl = document.getElementById("case-list");
     const titleEl = document.getElementById("insp-title");
@@ -919,6 +943,7 @@
         `;
         b.addEventListener("click", () => {
           activeIdx = idx;
+          updateCaseHash();
           renderCaseList();
           renderInspector();
         });
@@ -963,10 +988,12 @@
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (e.key === "ArrowRight") {
         activeIdx = (activeIdx + 1) % CASES.length;
+        updateCaseHash();
         renderCaseList();
         renderInspector();
       } else if (e.key === "ArrowLeft") {
         activeIdx = (activeIdx - 1 + CASES.length) % CASES.length;
+        updateCaseHash();
         renderCaseList();
         renderInspector();
       }
@@ -978,7 +1005,7 @@
     const filterBtns = document.querySelectorAll(".filter-btn[data-tier]");
 
     function renderLedger(tier) {
-      const rows = tier === "all" ? LEDGER : LEDGER.filter(r => r.tier === tier);
+      const rows = tier === "all" ? LEDGER : LEDGER.filter(r => (r.tiers || [r.tier]).includes(tier));
       ledgerBody.innerHTML = "";
       if (rows.length === 0) {
         ledgerEmpty.style.display = "block";
@@ -1023,6 +1050,12 @@
       }
     });
 
+    loadCaseFromHash();
+    window.addEventListener("hashchange", () => {
+      loadCaseFromHash();
+      renderCaseList();
+      renderInspector();
+    });
     renderCaseList();
     renderInspector();
     renderLedger("all");
