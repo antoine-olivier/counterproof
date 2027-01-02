@@ -21,6 +21,19 @@ function extractSortedErrorCodes(r) {
   return [...codes].sort();
 }
 
+function projectUseful(v, r) {
+  const out = { ok: r.ok };
+  if (r.ok) {
+    if (v.kind === "jcs_canon") out.output = r.output;
+    if (v.kind === "merkle_root") out.root = r.root;
+    if (v.kind === "bundle_verify") out.trust_level = r.trust_level;
+    if (v.kind === "bridge_v1") out.canonical_statement = r.canonical_statement;
+  } else {
+    out.error_codes = extractSortedErrorCodes(r);
+  }
+  return out;
+}
+
 function parseNdjsonById(stdout, expectedIds) {
   const lines = stdout.trim().split(/\r?\n/).filter(Boolean);
   const byId = new Map();
@@ -31,40 +44,21 @@ function parseNdjsonById(stdout, expectedIds) {
     byId.set(obj.id, obj.result);
   }
   assert.equal(byId.size, expectedIds.size, `Cardinality mismatch: got ${byId.size}, expected ${expectedIds.size}`);
-  for (const id of expectedIds) {
-    assert.equal(byId.has(id), true, `Missing expected vector id: ${id}`);
-  }
-  for (const id of byId.keys()) {
-    assert.equal(expectedIds.has(id), true, `Unexpected extra vector id: ${id}`);
-  }
+  for (const id of expectedIds) assert.equal(byId.has(id), true, `Missing expected vector id: ${id}`);
+  for (const id of byId.keys()) assert.equal(expectedIds.has(id), true, `Unexpected extra vector id: ${id}`);
   return byId;
 }
 
 function assertMatchesExpectation(implName, v, r) {
-  assert.equal(r.ok, v.expected_ok, `${implName} [${v.id}] ok mismatch: got ${r.ok}, expected ${v.expected_ok}`);
+  assert.equal(r.ok, v.expected_ok, `${implName} [${v.id}] ok mismatch`);
   if (v.expected_ok) {
-    if (v.expected_output !== undefined) {
-      assert.equal(r.output, v.expected_output, `${implName} [${v.id}] expected_output mismatch`);
-    }
-    if (v.expected_root !== undefined) {
-      assert.equal(r.root, v.expected_root, `${implName} [${v.id}] expected_root mismatch`);
-    }
-    if (v.expected_trust_level !== undefined) {
-      assert.equal(r.trust_level, v.expected_trust_level, `${implName} [${v.id}] expected_trust_level mismatch`);
-    }
-    if (v.kind === "bridge_v1") {
-      assert.ok(
-        typeof r.canonical_statement === "string" && r.canonical_statement.length > 0,
-        `${implName} [${v.id}] missing canonical_statement`
-      );
-    }
+    if (v.expected_output !== undefined) assert.equal(r.output, v.expected_output, `${implName} [${v.id}] expected_output mismatch`);
+    if (v.expected_root !== undefined) assert.equal(r.root, v.expected_root, `${implName} [${v.id}] expected_root mismatch`);
+    if (v.expected_trust_level !== undefined) assert.equal(r.trust_level, v.expected_trust_level, `${implName} [${v.id}] expected_trust_level mismatch`);
+    if (v.kind === "bridge_v1") assert.ok(typeof r.canonical_statement === "string" && r.canonical_statement.length > 0, `${implName} [${v.id}] missing canonical_statement`);
   } else if (v.expected_error_code) {
     const codes = extractSortedErrorCodes(r);
-    assert.equal(
-      codes.includes(v.expected_error_code),
-      true,
-      `${implName} [${v.id}] error_code mismatch: expected ${v.expected_error_code}, got ${JSON.stringify(codes)}`
-    );
+    assert.equal(codes.includes(v.expected_error_code), true, `${implName} [${v.id}] error_code mismatch`);
   }
 }
 
@@ -76,19 +70,13 @@ function assertCrossLanguageParity(v, nr, gr) {
     if (v.kind === "jcs_canon") assert.equal(nr.output, gr.output, `JCS divergence on ${v.id}`);
     if (v.kind === "merkle_root") assert.equal(nr.root, gr.root, `Merkle root divergence on ${v.id}`);
     if (v.kind === "bundle_verify") assert.equal(nr.trust_level, gr.trust_level, `Trust level divergence on ${v.id}`);
-    if (v.kind === "bridge_v1") {
-      assert.equal(nr.canonical_statement, gr.canonical_statement, `Bridge V1 canonical_statement divergence on ${v.id}`);
-    }
+    if (v.kind === "bridge_v1") assert.equal(nr.canonical_statement, gr.canonical_statement, `Bridge V1 canonical_statement divergence on ${v.id}`);
   } else {
-    assert.deepEqual(
-      extractSortedErrorCodes(nr),
-      extractSortedErrorCodes(gr),
-      `Cross-language error-code set divergence on ${v.id}`
-    );
+    assert.deepEqual(extractSortedErrorCodes(nr), extractSortedErrorCodes(gr), `Cross-language error-code set divergence on ${v.id}`);
   }
 }
 
-test("P0 Condition 3 (S3): cross-language 96/96 typed parity Node == Go == vectors + persisted log", () => {
+test("P0 Condition 3 (S3): cross-language 96/96 typed parity + persisted dual Node/Go archive + 11-case meta-test", () => {
   const doc = JSON.parse(fs.readFileSync(VECTORS_PATH, "utf8"));
   const vectors = doc.vectors;
   assert.equal(vectors.length, 96);
@@ -124,40 +112,51 @@ test("P0 Condition 3 (S3): cross-language 96/96 typed parity Node == Go == vecto
     parityRecords.push({
       id: v.id,
       kind: v.kind,
-      ok: nr.ok,
-      trust_level: nr.trust_level ?? null,
-      root: nr.root ?? null,
-      error_codes: nr.ok ? [] : extractSortedErrorCodes(nr),
+      node: projectUseful(v, nr),
+      go: projectUseful(v, gr),
     });
   }
 
-  if (process.env.PARITY_LOG_PATH) {
-    fs.writeFileSync(
-      process.env.PARITY_LOG_PATH,
-      JSON.stringify({ total: 96, node_go_exact_parity: true, records: parityRecords }, null, 2),
-      "utf8"
-    );
-  }
-});
-
-test("P0 Condition 3 (S3 meta-test): all 11 Astra Tour 4 synthetic counterexamples are REJECTED", () => {
-  const vectors = JSON.parse(fs.readFileSync(VECTORS_PATH, "utf8")).vectors;
-  const byId = new Map(vectors.map((v) => [v.id, v]));
-
-  // 1. V15-V17: same wrong Merkle root -> MUST FAIL
+  // Meta-test: explicitly count and reject all 3 + 7 + 1 = 11 Astra Tour 4 synthetic counterexamples
+  let rootRejected = 0;
   for (const v of vectors.filter((x) => /^V1[567]_/.test(x.id))) {
-    const bad = { ok: true, root: "0".repeat(64) };
-    assert.throws(() => assertCrossLanguageParity(v, bad, bad), /expected_root mismatch/);
+    assert.throws(() => assertCrossLanguageParity(v, { ok: true, root: "0".repeat(64) }, { ok: true, root: "0".repeat(64) }), /expected_root mismatch/);
+    rootRejected++;
   }
-  // 2. V39-V43, V81, V94: same wrong trust_level -> MUST FAIL
+  assert.equal(rootRejected, 3);
+
+  let trustRejected = 0;
   for (const v of vectors.filter((x) => /^(V39|V40|V41|V42|V43|V81|V94)_/.test(x.id))) {
-    const bad = { ok: true, trust_level: "BOGUS_LEVEL" };
-    assert.throws(() => assertCrossLanguageParity(v, bad, bad), /expected_trust_level mismatch/);
+    assert.throws(() => assertCrossLanguageParity(v, { ok: true, trust_level: "BOGUS_LEVEL" }, { ok: true, trust_level: "BOGUS_LEVEL" }), /expected_trust_level mismatch/);
+    trustRejected++;
   }
-  // 3. V44: divergent canonical_statement A vs B -> MUST FAIL
-  const v44 = [...byId.values()].find((x) => x.id.startsWith("V44_"));
-  assert.throws(
-    () => assertCrossLanguageParity(v44, { ok: true, canonical_statement: '{"a":1}' }, { ok: true, canonical_statement: '{"a":2}' }),
-    /canonical_statement divergence/
-  );
+  assert.equal(trustRejected, 7);
+
+  let bridgeRejected = 0;
+  for (const v of vectors.filter((x) => /^V44_/.test(x.id))) {
+    assert.throws(
+      () => assertCrossLanguageParity(v, { ok: true, canonical_statement: '{"a":1}' }, { ok: true, canonical_statement: '{"a":2}' }),
+      /canonical_statement divergence/
+    );
+    bridgeRejected++;
+  }
+  assert.equal(bridgeRejected, 1);
+  assert.equal(rootRejected + trustRejected + bridgeRejected, 11);
+
+  if (process.env.PARITY_LOG_PATH) {
+    const archive = {
+      total: 96,
+      node_go_exact_parity: true,
+      meta_negative_rejected: { root: rootRejected, trust_level: trustRejected, bridge_v1: bridgeRejected, total: 11 },
+      records: parityRecords,
+    };
+    fs.writeFileSync(process.env.PARITY_LOG_PATH, JSON.stringify(archive, null, 2), "utf8");
+
+    // Re-read persisted archive and verify exact Node == Go equality from disk
+    const reread = JSON.parse(fs.readFileSync(process.env.PARITY_LOG_PATH, "utf8"));
+    assert.equal(reread.records.length, 96);
+    for (const rec of reread.records) {
+      assert.deepEqual(rec.node, rec.go, `Persisted archive Node != Go on ${rec.id}`);
+    }
+  }
 });
