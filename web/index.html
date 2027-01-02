@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Counterproof — Vérificateur mécanique de science (WASM local)</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --border: #e3e1da;
+      --ink: #141413;
+      --muted: #57534e;
+      --ok-bg: #ecfdf3;
+      --ok-ink: #065f46;
+      --ok-border: #a7f3d0;
+      --err-bg: #fef3f2;
+      --err-ink: #991b1b;
+      --err-border: #fecaca;
+      --warn-bg: #fffaeb;
+      --warn-ink: #92400e;
+      --warn-border: #fde68a;
+      --unk-bg: #f4f4f5;
+      --unk-ink: #3f3f46;
+      --unk-border: #d4d4d8;
+      --accent: #1c1917;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 24px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+    main { padding: 24px 0 48px; display: grid; gap: 20px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button {
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 7px 12px;
+    }
+    button:hover { background: #eceae2; }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    button.primary:hover { background: #292524; }
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      resize: vertical;
+      background: #fcfcfb;
+      color: var(--ink);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .controls label { font-size: 0.85rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+    input[type="number"], input[type="file"], select {
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    /* Carte 3 niveaux */
+    .cards-l1 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+    .card.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+    .card.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
+    .card.unk { background: var(--unk-bg); border-color: var(--unk-border); color: var(--unk-ink); }
+    .card .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .card .big { font-size: 1.75rem; font-weight: 700; margin: 4px 0; font-family: var(--mono); }
+    .card .desc { font-size: 0.84rem; margin: 0; }
+    .provenance {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    details {
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    code { font-family: var(--mono); font-size: 0.82rem; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .b-err { background: var(--err-bg); color: var(--err-ink); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    pre {
+      background: #141413;
+      color: #e7e5e4;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      font-family: var(--mono);
+    }
+    .grim-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .grim-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--muted); }
+    .grim-out { margin-top: 12px; font-size: 0.88rem; font-family: var(--mono); }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      background: #fcfcfb;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: #f0eee8;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <h1>Counterproof — Vérificateur mécanique de science</h1>
+        <span id="wasm-status" class="pill">Chargement WASM...</span>
+      </div>
+    <p class="subtitle">
+        Colle un DOI / lien arXiv (rétractations &amp; sources rétractées) ou un extrait d'article (Statcheck + GRIMMER).
+        Les calculs statistiques tournent <strong>100 % en local en WebAssembly</strong>.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- MODULE C : CONTRÔLE DOI / RÉTRACTATIONS -->
+    <section class="panel">
+      <h2>0. Vérification DOI / arXiv (rétractations, errata &amp; références rétractées)</h2>
+      <div class="presets">
+        <button type="button" data-doi="10.1016/S0140-6736(97)11096-0">Exemple rétracté (Lancet 1998)</button>
+        <button type="button" data-doi="10.1038/nature14539">Exemple non rétracté (Nature 2015)</button>
+      </div>
+      <div class="controls" style="margin-top:0;">
+        <input id="doi-input" type="text" placeholder="Colle un DOI (ex: 10.1016/...) ou une URL doi.org / arxiv.org" style="flex:1; min-width:260px; padding:8px 10px; border:1px solid var(--border); border-radius:7px; font-family:var(--mono); font-size:0.85rem;" />
+        <button id="doi-btn" class="primary" type="button">Vérifier le DOI</button>
+      </div>
+      <div id="doi-out" style="margin-top:14px; display:none;"></div>
+    </section>
+
+    <!-- COUCHE 1 : ENTRÉE 1 CLIC -->
+    <section class="panel">
+      <h2>1. Entrée 1 clic (glisser-déposer PDF ou texte d'article)</h2>
+      <div id="dropzone" class="dropzone">
+        Glisse-dépose un <strong>PDF scientifique</strong> (ou <code>.txt</code> / <code>.tex</code>) ici — extraction 100 % locale, zéro envoi serveur.
+        <div id="pdf-status" style="margin-top:4px; font-family:var(--mono); font-size:0.8rem;"></div>
+      </div>
+      <div class="presets">
+        <button type="button" data-preset="pmc">Essai clinique PMC10434400</button>
+        <button type="button" data-preset="error">Exemple avec erreur de décision</button>
+        <button type="button" data-preset="arxiv">Extrait arXiv LaTeX + ×10⁻⁵</button>
+      </div>
+      <textarea id="input-text" placeholder="Colle ici un paragraphe d'article contenant des tests t(df), F(df1, df2), chi2(df), r(df), z..."></textarea>
+      <div class="controls">
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <label>Seuil α : <input id="alpha" type="number" step="0.01" min="0.001" max="0.2" value="0.05" style="width:76px;" /></label>
+          <label>Fichier local : <input id="file-input" type="file" accept=".pdf,.txt,.tex,.md,.xml,.csv" /></label>
+        </div>
+        <button id="run-btn" class="primary" type="button">Vérifier mécaniquement</button>
+      </div>
+    </section>
+
+    <!-- COUCHE 3 : CARTE 3 NIVEAUX -->
+    <section class="panel" id="card-panel" style="display:none;">
+      <h2>2. Carte Counterproof (3 niveaux)</h2>
+
+      <!-- Niveau 1 : Tout public -->
+      <div class="cards-l1">
+        <div class="card ok">
+          <div class="label">Vérifié mécaniquement</div>
+          <div class="big" id="c-ok">0</div>
+          <p class="desc" id="c-ok-desc">Tests statistiques recalculés et compatibles avec les arrondis.</p>
+        </div>
+        <div class="card err">
+          <div class="label">Écarts trouvés</div>
+          <div class="big" id="c-err">0</div>
+          <p class="desc" id="c-err-desc">Incohérences arithmétiques ou erreurs de décision à α.</p>
+        </div>
+        <div class="card unk">
+          <div class="label">Non vérifiable ici (Invariant C2)</div>
+          <div class="big" id="c-tier">INDETERMINATE</div>
+          <p class="desc">Données brutes non rejouées · Aucune preuve formelle de validité globale de l'étude.</p>
+        </div>
+      </div>
+
+      <div class="provenance">
+        <span>Calculé localement en <strong>Rust WebAssembly</strong> (<code>counterproof_stats.wasm</code>)</span>
+        <span id="sha-out">SHA-256 : …</span>
+      </div>
+
+      <!-- Niveau 2 : Chercheur / Journaliste -->
+      <details open>
+        <summary>Niveau 2 — Détail exact des tests extraits (chercheur / journaliste)</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Extrait brut</th>
+              <th>p annoncé</th>
+              <th>p recalculé (intervalle)</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </details>
+
+      <!-- Niveau 3 : Auditeur / Machine -->
+      <details>
+        <summary>Niveau 3 — Preuve machine, JSON & commande de rejeu hors ligne</summary>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button id="download-json" type="button">Télécharger le rapport JSON</button>
+        </div>
+        <pre id="json-out"></pre>
+      </details>
+    </section>
+
+    <!-- GRIM / GRIMMER -->
+    <section class="panel">
+      <h2>3. Calculateur GRIM &amp; GRIMMER (moyenne + écart-type sur entiers)</h2>
+      <div class="grim-grid">
+        <label>Effectif N <input id="g-n" type="number" value="15" min="2" style="width:80px;" /></label>
+        <label>Moyenne <input id="g-mean" type="number" step="0.01" value="2.00" style="width:90px;" /></label>
+        <label>Écart-type (SD) <input id="g-sd" type="number" step="0.01" value="0.50" style="width:90px;" /></label>
+        <label>Décimales <input id="g-dec" type="number" value="2" min="0" max="6" style="width:70px;" /></label>
+        <label>Formule
+          <select id="g-formula">
+            <option value="1" selected>Échantillon (N-1)</option>
+            <option value="0">Population (N)</option>
+          </select>
+        </label>
+        <button id="grim-btn" type="button">Tester GRIM / GRIMMER</button>
+      </div>
+      <div id="grim-out" class="grim-out"></div>
+    </section>
+
+    <!-- MODULE A : LEAN 4 SCANNER (COUNTERPROOF V2) -->
+    <section class="panel">
+      <h2>4. Preuves formelles Lean 4 (scanner statique Counterproof v2)</h2>
+      <div class="presets">
+        <button type="button" data-lean="bad">Exemple avec sorry + native_decide</button>
+        <button type="button" data-lean="ok">Exemple propre (sans échappatoire)</button>
+      </div>
+      <textarea id="lean-input" style="min-height:95px;" placeholder="Colle du code Lean 4 ici (ou dépose un fichier .lean)...">theorem demo_ok : 1 + 1 = 2 := rfl</textarea>
+      <div class="controls">
+        <label>Fichier .lean : <input id="lean-file" type="file" accept=".lean" /></label>
+        <button id="lean-btn" class="primary" type="button">Scanner Lean 4</button>
+      </div>
+      <div id="lean-out" style="margin-top:12px; display:none;"></div>
+    </section>
+
+    <!-- VÉRIFICATEUR DE REÇU DSSE ED25519 -->
+    <section class="panel">
+      <h2>5. Vérifier un reçu cryptographique DSSE Ed25519 (in-toto v1)</h2>
+      <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+        Vérifie la signature Ed25519 (<code>ed25519-dalek</code>), la canonisation JCS et l'invariant C2 d'un reçu <code>.dsse.json</code> hors ligne.
+      </p>
+      <div style="display:grid; gap:10px;">
+        <input id="dsse-pub" type="text" placeholder="Clé publique Ed25519 (64 caractères hexadécimaux)" style="padding:8px 10px; border:1px solid var(--border); border-radius:7px; font-family:var(--mono); font-size:0.83rem;" />
+        <textarea id="dsse-input" style="min-height:95px;" placeholder='Colle ici le contenu JSON du reçu .dsse.json...'></textarea>
+      </div>
+      <div class="controls">
+        <label>Reçu .dsse.json : <input id="dsse-file" type="file" accept=".json" /></label>
+        <button id="dsse-btn" class="primary" type="button">Vérifier le reçu Ed25519</button>
+      </div>
+      <div id="dsse-out" style="margin-top:12px; display:none;"></div>
+    </section>
+  </main>
+
+  <script src="./vendor/pdf.min.js"></script>
+  <script src="./wasm_bundle.js"></script>
+  <script>
+    const PRESETS = {
+      pmc: "Extrait réel PMC10434400 (essai clinique randomisé rTMS) : F (1, 53) = 0.15, p = 0.70.",
+      error: "Expérience 1 : t(28) = 2.15, p = .04.\nExpérience 2 : F(2, 40) = 1.10, p < .05.\nExpérience 3 (unilatéral candidat) : t(20) = 1.75, p = .048.\nExpérience 4 : χ²(1, N = 80) = 5.40, p = 0.020.",
+      arxiv: "Extrait arXiv LaTeX : $r = 0.31$ ($N = 190$, $p = 1.4 \\times 10^{-5}$). Corrélation 2 : $r(286) = 0.17$ ($p = 5.0 × 10^-3$). Test erroné : $\\chi^2(1) = 1.10$ ($p = 0.02$)."
+    };
+
+    let wasm = null;
+    let lastReport = null;
+
+    async function initWasm() {
+      const statusEl = document.getElementById("wasm-status");
+      try {
+        let bytes;
+        if (window.COUNTERPROOF_WASM_B64) {
+          const bin = atob(window.COUNTERPROOF_WASM_B64);
+          bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        } else {
+          const resp = await fetch("./counterproof.wasm");
+          bytes = new Uint8Array(await resp.arrayBuffer());
+        }
+        const { instance } = await WebAssembly.instantiate(bytes, {});
+        wasm = instance.exports;
+        statusEl.textContent = `Counterproof v2 WASM prêt (${(bytes.length / 1024).toFixed(0)} Ko · Lean 4 + Stats + Ed25519)`;
+      } catch (err) {
+        statusEl.textContent = "Erreur chargement WASM";
+        statusEl.style.background = "#fef3f2";
+        statusEl.style.color = "#991b1b";
+        console.error(err);
+      }
+    }
+
+    function callWasmScan(text, alpha) {
+      const enc = new TextEncoder().encode(text);
+      const inPtr = wasm.cp_alloc(enc.length);
+      if (enc.length > 0) {
+        new Uint8Array(wasm.memory.buffer, inPtr, enc.length).set(enc);
+      }
+      const outPtr = wasm.cp_scan_stats_json(inPtr, enc.length, alpha);
+      const outLen = wasm.cp_result_len();
+      const outBytes = new Uint8Array(wasm.memory.buffer, outPtr, outLen).slice();
+      wasm.cp_free(inPtr, enc.length);
+      wasm.cp_free(outPtr, outLen);
+      return JSON.parse(new TextDecoder().decode(outBytes));
+    }
+
+    function callWasmLean(src) {
+      const enc = new TextEncoder().encode(src);
+      const inPtr = wasm.cp_alloc(enc.length);
+      if (enc.length > 0) new Uint8Array(wasm.memory.buffer, inPtr, enc.length).set(enc);
+      const outPtr = wasm.cp_scan_lean_json(inPtr, enc.length);
+      const outLen = wasm.cp_result_len();
+      const outBytes = new Uint8Array(wasm.memory.buffer, outPtr, outLen).slice();
+      wasm.cp_free(inPtr, enc.length);
+      wasm.cp_free(outPtr, outLen);
+      return JSON.parse(new TextDecoder().decode(outBytes));
+    }
+
+    function callWasmVerifyDsse(receiptStr, pubHex) {
+      const er = new TextEncoder().encode(receiptStr);
+      const ep = new TextEncoder().encode(pubHex);
+      const pr = wasm.cp_alloc(er.length);
+      const pp = wasm.cp_alloc(ep.length);
+      if (er.length > 0) new Uint8Array(wasm.memory.buffer, pr, er.length).set(er);
+      if (ep.length > 0) new Uint8Array(wasm.memory.buffer, pp, ep.length).set(ep);
+      const outPtr = wasm.cp_verify_receipt_json(pr, er.length, pp, ep.length);
+      const outLen = wasm.cp_result_len();
+      const outBytes = new Uint8Array(wasm.memory.buffer, outPtr, outLen).slice();
+      wasm.cp_free(pr, er.length);
+      wasm.cp_free(pp, ep.length);
+      wasm.cp_free(outPtr, outLen);
+      return JSON.parse(new TextDecoder().decode(outBytes));
+    }
+
+    function callWasmGrimmer(n, mean, dec, sd, formula) {
+      const outPtr = wasm.cp_grimmer_json(n, mean, dec, sd, dec, formula);
+      const outLen = wasm.cp_result_len();
+      const outBytes = new Uint8Array(wasm.memory.buffer, outPtr, outLen).slice();
+      wasm.cp_free(outPtr, outLen);
+      return JSON.parse(new TextDecoder().decode(outBytes));
+    }
+
+    async function sha256Hex(text) {
+      if (!crypto || !crypto.subtle) return "indisponible (contexte non sécurisé)";
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function verdictBadge(v) {
+      if (v === "consistent") return '<span class="badge b-ok">Consistent</span>';
+      if (v === "decision_error") return '<span class="badge b-err">DecisionError</span>';
+      if (v === "inconsistent") return '<span class="badge b-warn">Inconsistent</span>';
+      return '<span class="badge b-warn">OneTailedCandidate</span>';
+    }
+
+    function compSymbol(c) {
+      return ({ equal: "=", less: "<", less_or_equal: "<=", greater: ">", greater_or_equal: ">=" })[c] || c;
+    }
+
+    async function runScan() {
+      if (!wasm) return;
+      const text = document.getElementById("input-text").value;
+      const alpha = parseFloat(document.getElementById("alpha").value) || 0.05;
+      const res = callWasmScan(text, alpha);
+      const data = res.summary;
+      const rep = res.report;
+      lastReport = { ...res, alpha, engine: "counterproof-v2-wasm-2.0.0" };
+
+      document.getElementById("card-panel").style.display = "block";
+      document.getElementById("c-ok").textContent = `${data.consistent} / ${data.tests_extracted}`;
+      document.getElementById("c-err").textContent = `${data.decision_errors + data.inconsistent}`;
+      document.getElementById("c-err-desc").textContent =
+        data.decision_errors > 0
+          ? `${data.decision_errors} erreur(s) de décision à α=${alpha} · ${data.inconsistent} écart(s) arithmétique(s).`
+          : data.one_tailed > 0
+          ? `0 erreur bloquante · ${data.one_tailed} candidat(s) unilatéral(aux).`
+          : "Aucun écart arithmétique détecté sur les tests extraits.";
+      document.getElementById("c-tier").textContent =
+        rep.verdict.trust_tier === "t4_incomplete_or_vacuous" ? "T4 (Défaut)" : "Indeterminate";
+      document.getElementById("sha-out").textContent = `SHA-256 : ${rep.sources_sha256.slice(0, 16)}…`;
+
+      const tbody = document.getElementById("results-tbody");
+      tbody.innerHTML = "";
+      if (data.results.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Aucun triplet statistique (t, F, chi2, r, z) détecté dans ce texte.</td></tr>';
+      } else {
+        for (const r of data.results) {
+          const ex = r.extracted;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><code>${escHtml(ex.raw_snippet)}</code></td>
+            <td><code>p ${compSymbol(ex.p_comp)} ${ex.reported_p}</code></td>
+            <td><code>${r.computed_p.toFixed(5)}</code> <span style="color:var(--muted);">[${r.computed_p_min.toFixed(5)}, ${r.computed_p_max.toFixed(5)}]</span></td>
+            <td>${verdictBadge(r.verdict)}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+      document.getElementById("json-out").textContent = JSON.stringify(lastReport, null, 2);
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("input-text").value = PRESETS[btn.dataset.preset];
+        runScan();
+      });
+    });
+
+    document.getElementById("run-btn").addEventListener("click", runScan);
+
+    async function extractPdfTextLocal(file) {
+      const status = document.getElementById("pdf-status");
+      if (!window.pdfjsLib) {
+        status.textContent = "Erreur : pdf.min.js non chargé.";
+        return "";
+      }
+      const isFileProto = location.protocol === "file:";
+      if (!isFileProto) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.js";
+      }
+      status.textContent = `Lecture locale de ${file.name}…`;
+      const buf = await file.arrayBuffer();
+      const doc = await pdfjsLib.getDocument({ data: new Uint8Array(buf), disableWorker: isFileProto }).promise;
+      let fullText = "";
+      for (let p = 1; p <= doc.numPages; p++) {
+        status.textContent = `Extraction PDF locale : page ${p} / ${doc.numPages}…`;
+        const page = await doc.getPage(p);
+        const content = await page.getTextContent();
+        fullText += content.items.map(it => it.str).join(" ") + "\n";
+      }
+      status.textContent = `${file.name} extrait (${doc.numPages} pages · ${fullText.length} caractères · 100 % local).`;
+      // Auto-detect DOI in first 6000 chars and pre-fill the DOI box.
+      const doiMatch = fullText.slice(0, 6000).match(/\b(10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+)\b/);
+      if (doiMatch) {
+        const cleanDoi = doiMatch[1].replace(/[.,;)\]]+$/, "");
+        document.getElementById("doi-input").value = cleanDoi;
+        status.textContent += ` · DOI détecté : ${cleanDoi}`;
+      }
+      return fullText;
+    }
+
+    async function handleFile(file) {
+      if (!file) return;
+      const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
+      const text = isPdf ? await extractPdfTextLocal(file) : await file.text();
+      document.getElementById("input-text").value = text;
+      runScan();
+    }
+
+    document.getElementById("file-input").addEventListener("change", (e) => {
+      handleFile(e.target.files[0]);
+    });
+
+    const dz = document.getElementById("dropzone");
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById("grim-btn").addEventListener("click", () => {
+      if (!wasm) return;
+      const n = parseInt(document.getElementById("g-n").value, 10);
+      const mean = parseFloat(document.getElementById("g-mean").value);
+      const sd = parseFloat(document.getElementById("g-sd").value);
+      const dec = parseInt(document.getElementById("g-dec").value, 10);
+      const formula = parseInt(document.getElementById("g-formula").value, 10);
+      const res = callWasmGrimmer(n, mean, dec, sd, formula);
+      const out = document.getElementById("grim-out");
+      const ok = res.grimmer === "consistent";
+      out.innerHTML = `GRIM : <strong>${res.grim}</strong> · GRIMMER : <span class="badge ${ok ? "b-ok" : "b-err"}">${res.grimmer}</span>`;
+    });
+
+    document.getElementById("download-json").addEventListener("click", () => {
+      if (!lastReport) return;
+      const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "counterproof-stats-report.json";
+      a.click();
+    });
+
+    initWasm().then(() => {
+      document.getElementById("input-text").value = PRESETS.error;
+      runScan();
+      document.getElementById("grim-btn").click();
+    });
+
+    // --- Module C : DOI / OpenAlex / CrossRef Retraction Check ---
+    function normalizeDoi(raw) {
+      let s = (raw || "").trim();
+      s = s.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "");
+      const arxivMatch = s.match(/arxiv\.org\/(?:abs|pdf)\/([0-9]{4}\.[0-9]{4,5}(?:v\d+)?)/i);
+      if (arxivMatch) return `10.48550/arXiv.${arxivMatch[1].replace(/v\d+$/i, "")}`;
+      if (/^[0-9]{4}\.[0-9]{4,5}$/.test(s)) return `10.48550/arXiv.${s}`;
+      return s;
+    }
+
+    function escHtml(s) {
+      return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    async function checkDoi() {
+      const out = document.getElementById("doi-out");
+      const doi = normalizeDoi(document.getElementById("doi-input").value);
+      if (!doi) return;
+      out.style.display = "block";
+      out.innerHTML = '<div style="color:var(--muted); font-size:0.86rem;">Interrogation OpenAlex + CrossRef en cours…</div>';
+
+      const encDoi = encodeURIComponent(doi);
+      const oaUrl = `https://api.openalex.org/works/https://doi.org/${encDoi}?select=id,doi,title,publication_year,is_retracted,cited_by_count,referenced_works`;
+      const crUrl = `https://api.crossref.org/works/${encDoi}`;
+
+      const [oaRes, crRes] = await Promise.allSettled([
+        fetch(oaUrl).then(r => (r.ok ? r.json() : Promise.reject(r.status))),
+        fetch(crUrl).then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      ]);
+
+      const oa = oaRes.status === "fulfilled" ? oaRes.value : null;
+      const cr = crRes.status === "fulfilled" ? crRes.value.message : null;
+
+      if (!oa && !cr) {
+        out.innerHTML = `<div class="card err"><div class="label">Introuvable</div><p class="desc">DOI <code>${escHtml(doi)}</code> non trouvé dans OpenAlex ni CrossRef (ou accès réseau indisponible).</p></div>`;
+        return;
+      }
+
+      const title = (oa && oa.title) || (cr && cr.title && cr.title[0]) || "(Titre indisponible)";
+      const year = (oa && oa.publication_year) || (cr && cr.issued && cr.issued["date-parts"] && cr.issued["date-parts"][0][0]) || "—";
+      const updates = (cr && cr["updated-by"]) || [];
+      const crRetracted = updates.some(u => /retract/i.test(u.type || ""));
+      const isRetracted = Boolean((oa && oa.is_retracted) || crRetracted);
+      const citedBy = oa && typeof oa.cited_by_count === "number" ? oa.cited_by_count : "—";
+      const refs = (oa && oa.referenced_works) || [];
+
+      let retractedRefs = [];
+      let checkedRefs = 0;
+      if (refs.length > 0) {
+        const batch = refs.slice(0, 50).map(u => u.replace(/^https?:\/\/openalex\.org\//i, ""));
+        checkedRefs = batch.length;
+        try {
+          const rResp = await fetch(`https://api.openalex.org/works?filter=openalex:${batch.join("|")},is_retracted:true&select=doi,title,publication_year&per-page=50`);
+          if (rResp.ok) {
+            const rJson = await rResp.json();
+            retractedRefs = rJson.results || [];
+          }
+        } catch (_) {}
+      }
+
+      const noticesHtml = updates.length > 0
+        ? `<div style="margin-top:8px; font-size:0.84rem;"><strong>Notices CrossRef :</strong> ${updates.map(u => `<span class="badge ${/retract/i.test(u.type) ? "b-err" : "b-warn"}">${escHtml(u.type)}</span> <code>${escHtml(u.DOI || "")}</code>`).join(" · ")}</div>`
+        : "";
+
+      const refsHtml = checkedRefs > 0
+        ? (retractedRefs.length > 0
+          ? `<div style="margin-top:8px; color:var(--err-ink); font-size:0.85rem;"><strong>⚠️ ${retractedRefs.length} référence(s) rétractée(s) citée(s)</strong> (sur ${checkedRefs} vérifiées) :<ul>${retractedRefs.map(x => `<li>${escHtml(x.title)} (${x.publication_year || "—"}) — <code>${escHtml(x.doi || "")}</code></li>`).join("")}</ul></div>`
+          : `<div style="margin-top:8px; color:var(--ok-ink); font-size:0.85rem;">0 référence rétractée détectée (sur ${checkedRefs} vérifiées via OpenAlex).</div>`)
+        : `<div style="margin-top:8px; color:var(--muted); font-size:0.84rem;">Références citées non indexées dans OpenAlex.</div>`;
+
+      out.innerHTML = `
+        <div class="card ${isRetracted ? "err" : "ok"}">
+          <div class="label">${isRetracted ? "⚠️ ARTICLE RÉTRACTÉ" : "AUCUNE RÉTRACTATION DÉTECTÉE"} · ${escHtml(year)} · Citations : ${escHtml(citedBy)}</div>
+          <div style="font-weight:600; margin:6px 0 4px;">${escHtml(title)}</div>
+          <div style="font-size:0.82rem;">DOI : <code>${escHtml(doi)}</code> · Sources : OpenAlex${oa ? " ✓" : " ✗"} / CrossRef${cr ? " ✓" : " ✗"}</div>
+          ${noticesHtml}
+          ${refsHtml}
+          <p class="desc" style="margin-top:8px; opacity:0.85;">Note C2 : l'absence de rétractation ne prouve pas la validité scientifique de l'étude.</p>
+        </div>
+      `;
+    }
+
+    document.getElementById("doi-btn").addEventListener("click", checkDoi);
+    document.getElementById("doi-input").addEventListener("keydown", e => { if (e.key === "Enter") checkDoi(); });
+    document.querySelectorAll("[data-doi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("doi-input").value = btn.dataset.doi;
+        checkDoi();
+      });
+    });
+
+    // --- Module A : Lean 4 static scanner (WASM) ---
+    const LEAN_PRESETS = {
+      bad: "theorem fake_proof : 1 = 2 := by sorry\ntheorem fast_check : 2 + 2 = 4 := by native_decide",
+      ok: "theorem add_zero_right (n : Nat) : n + 0 = n := Nat.add_zero n"
+    };
+
+    function runLeanScan() {
+      if (!wasm) return;
+      const src = document.getElementById("lean-input").value;
+      const rep = callWasmLean(src);
+      const out = document.getElementById("lean-out");
+      out.style.display = "block";
+      const isT4 = rep.verdict.trust_tier === "t4_incomplete_or_vacuous";
+      const list = rep.findings.length > 0
+        ? `<ul>${rep.findings.map(f => `<li><code>${escHtml(f.rule_id)}:${escHtml(f.code)}</code> (L${f.line}:${f.column}) — ${escHtml(f.message)}</li>`).join("")}</ul>`
+        : `<p class="desc">0 échappatoire statique détectée (${rep.declarations.total_theorems_and_lemmas} théorème(s)). Non vérifié par noyau ici (C2 → Indeterminate).</p>`;
+      out.innerHTML = `
+        <div class="card ${isT4 ? "err" : "ok"}">
+          <div class="label">Verdict Lean 4 : ${escHtml(rep.verdict.trust_tier)} · Coverage : ${escHtml(rep.verdict.coverage)}</div>
+          ${list}
+          <div style="font-size:0.8rem; margin-top:6px;">Manquants : <code>${escHtml(rep.verdict.checks_missing.join(", "))}</code></div>
+        </div>
+      `;
+    }
+
+    document.getElementById("lean-btn").addEventListener("click", runLeanScan);
+    document.querySelectorAll("[data-lean]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("lean-input").value = LEAN_PRESETS[btn.dataset.lean];
+        runLeanScan();
+      });
+    });
+    document.getElementById("lean-file").addEventListener("change", async (e) => {
+      if (!e.target.files[0]) return;
+      document.getElementById("lean-input").value = await e.target.files[0].text();
+      runLeanScan();
+    });
+
+    // --- DSSE Ed25519 Receipt Verifier (WASM ed25519-dalek) ---
+    function runDsseVerify() {
+      if (!wasm) return;
+      const rec = document.getElementById("dsse-input").value;
+      const pub = document.getElementById("dsse-pub").value;
+      const res = callWasmVerifyDsse(rec, pub);
+      const out = document.getElementById("dsse-out");
+      out.style.display = "block";
+      const ok = Boolean(res.verified);
+      out.innerHTML = `
+        <div class="card ${ok ? "ok" : "err"}">
+          <div class="label">${ok ? "REÇU DSSE ED25519 VALIDE" : "REÇU NON VALIDE / NON CONFORME"}</div>
+          <div style="font-family:var(--mono); font-size:0.82rem; margin-top:6px;">
+            signature_valid=${res.signature_valid} · signer_trusted=${res.signer_trusted} · policy_compliant=${res.policy_compliant} · tier=${escHtml(res.trust_tier || "—")}
+          </div>
+          ${res.errors && res.errors.length ? `<div style="margin-top:6px; font-size:0.82rem;">Erreurs : ${escHtml(res.errors.join(" | "))}</div>` : ""}
+          ${res.error ? `<div style="margin-top:6px; font-size:0.82rem;">Erreur : ${escHtml(res.error)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    document.getElementById("dsse-btn").addEventListener("click", runDsseVerify);
+    document.getElementById("dsse-file").addEventListener("change", async (e) => {
+      if (!e.target.files[0]) return;
+      document.getElementById("dsse-input").value = await e.target.files[0].text();
+      runDsseVerify();
+    });
+  </script>
+</body>
+</html>

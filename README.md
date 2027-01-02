@@ -26,6 +26,28 @@ Read the complete three-level scientific report in **[REPORT.md](REPORT.md)** or
 
 ---
 
+## Counterproof Engine (Rust CLI & 1-Click Browser WebAssembly)
+
+Counterproof also ships a unified Rust engine (`Cargo.toml`, `src/`) and a zero-backend browser app (`web/index.html`) compiled to WebAssembly (`counterproof.wasm`):
+
+- **1-click local browser app (`web/index.html`)**: open directly in any browser (zero server upload). Combines:
+  - **DOI / arXiv retraction check** (OpenAlex + CrossRef notices and cited retracted references),
+  - **Local PDF / text Statcheck** (PDF.js extraction + exact `t`, `F`, `chi2`, `r`, `z` p-value interval recomputation + 3-level card),
+  - **GRIM & GRIMMER** integer granularity tests (mean and standard deviation),
+  - **Lean 4 static scanner** (`sorry`, `native_decide`, escape hatches, 4D policy),
+  - **Offline DSSE Ed25519 receipt verifier** (`ed25519-dalek` in WASM, verifying receipts signed by the native CLI).
+- **Native Rust CLI** (`cargo build --release`):
+  ```bash
+  counterproof scan <lean-dir> --sarif report.sarif --receipt receipt.dsse.json --sign-key priv.hex
+  counterproof stats <paper.pdf|paper.txt|paper.tex> --sarif stats.sarif --receipt stats.dsse.json --sign-key priv.hex
+  counterproof audit <lean-dir> --sandbox-bwrap --sarif audit.sarif --receipt audit.dsse.json --sign-key priv.hex
+  counterproof keygen --out-priv priv.hex --out-pub pub.hex
+  counterproof verify receipt.dsse.json --pub-key pub.hex
+  ```
+- **Hard C2 policy invariant**: static scans and statistical checks alone remain at `coverage: static_only` and never emit `T0..T3` (`Indeterminate` when clean, `T4` only on proven blocking defects).
+
+---
+
 ## Multi-Ecosystem Results Across Eight 2026 Repositories
 
 | Repository and pinned commit | Scope audited | Certified mechanical and semantic findings |
@@ -64,9 +86,11 @@ Read the complete three-level scientific report in **[REPORT.md](REPORT.md)** or
 
 ## Repository Layout
 
-### Core Verification and Reports
+### Core Verification, Engine, and Reports
 
-- `reproduce.py` — one-command offline verifier replaying all 168 witnesses, linter tests, cold packets, kernel receipt checks, and benchmark checksums.
+- `Cargo.toml`, `src/`, `tests/`, `lean/`, `sandbox/` — unified Rust engine (Lean 4 static/AST/dual-kernel audit, `CP008` Statcheck/GRIMMER/tables module, 4D trust policy, SARIF 2.1.0, in-toto DSSE Ed25519 receipts, and `wasm32-unknown-unknown` target).
+- `web/` — zero-backend 1-click browser app (`index.html`, `counterproof.wasm`, local PDF.js bundle).
+- `reproduce.py` — one-command offline verifier replaying all 168 v1.0.0 witnesses, linter tests, cold packets, kernel receipt checks, and benchmark checksums.
 - `REPORT.md` — full three-level publication report with exact line citations, methodology, honest boundaries, related work, and AI disclosure.
 - `code/` — `counterproof_lint.py`, 12 linter unit tests, 13 offline witness scripts, and 4 portable 300 DPI figure generators.
 - `figures/` — 4 publication-grade 300 DPI PNG figures visually inspected prior to release.
