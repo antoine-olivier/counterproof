@@ -36,6 +36,15 @@ python code/counterproof_lint.py <path-to-lean-repo> --json report.json --sarif 
 
 Full evidence: **[REPORT.md](REPORT.md)** · Interactive explorer: **[docs/index.html](docs/index.html)** · Preprint (`v2`): **[10.5281/zenodo.25702012](https://doi.org/10.5281/zenodo.25702012)** (Concept DOI **[10.5281/zenodo.25158693](https://doi.org/10.5281/zenodo.25158693)**, `v1.0.0` **[10.5281/zenodo.25158694](https://doi.org/10.5281/zenodo.25158694)**).
 
+### 2027-01-02 Extension (`formal-papers-2026` at `1159bbbade0a6fc16bc8f303f95ff344090e204b`, `4,838` entries)
+*Status: `NON RELU` pending cross-family review (`gpt-6.3-astra` / Codex). Published v2 counts above remain the peer-frozen baseline.*
+- **Rust static scan (`N = 1,000` uniform, `floor(k * 4838 / 1000)`)**: `1,000/1,000` scanned (`8,528` `.lean` files, `424,653` Lean 4 declarations), `0` `sorry`/`axiom`/`native_decide`/`unsafe` static alerts, `996/1,000` accepted on initial run; the remaining `4/1,000` (`2602.17900`, `2603.08929`, `2606.29389`, `2607.23443`) were `CP002:AMBIGUOUS_SYNTAX` lexer false positives on standard Lean 4 `BitVec` radix literals (`0x...#64`, `0b...#6`). **Fixed in `src/scan.rs`** (`is_lean_radix_literal`, 2 new unit tests passing) → **`4/4` re-scanned `indeterminate` (`findings_count = 0`, `EXIT=0`)**.
+- **Blind `.tex` audit (`667` unique flagged papers / `2,109` unique units, `0` pairwise overlaps, `638/638 = 100%` of flagged papers in `N = 1,000` + `29` from `audit38`)**:
+  - Unbiased uniform flagged reference (**Wave 1, Jan–Dec 2026**): **`43/104` (`41.3%`)** papers with ≥ 1 `INVALIDATES_RESULT` unit (`101/331 = 30.5%` units).
+  - Size/density-selected cohorts (**Wave 2 Top 120**: `92/120 = 76.7%`; **Wave 3 next 120**: `66/120 = 55.0%`; **Wave 4 remaining 231 non-`D_FALLBACK`**: `104/231 = 45.0%`; **`D_FALLBACK` 54**: `0/54 = 0.0%`, `52` benign + `2` `MATHEMATICAL_ERROR`). Do **not** extrapolate size-selected cohort rates to the full repository.
+  - Across all **`2,109`** units (`1,902` non-benign): `663` `INVALIDATES_RESULT`, `1,109` `MATHEMATICAL_ERROR`, `373` `IMPLICIT_HYPOTHESIS`, `326` `TYPO_NOTATION`, `91` `PROOF_GAP`, `207` `NOT_A_DISCREPANCY`, **`1` `AI_TRANSLATION_DRIFT`** (`2603.24317#2`), **`2` `INCONNU`** (`2601.07071`, PDF-only arXiv upload). Units ≠ distinct theorems.
+- **Unflagged control (`unflagged30`, deterministic stride over `362` unflagged papers)**: `26/30` (`86.7%`) `CLEAN_NO_FLAG_FOUND`, `3/30` (`10.0%`) local `FALSE_NEGATIVE_DISCREPANCY` (`2605.02988`, `2605.14596`, `2609.37197` — all `LOCAL_FORMULA_OR_SCOPE`, **`0` `INVALIDATES_RESULT` missed**), `1/30` (`3.3%`) `AMBIGUOUS_OR_INCONNU` (`2608.09866`).
+
 ---
 
 ## Counterproof Engine (Rust CLI & 1-Click Browser WebAssembly)

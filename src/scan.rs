@@ -328,6 +328,35 @@ fn block_comment_end(src: &str, at: usize) -> Result<usize, &'static str> {
     Err("unclosed Lean block comment")
 }
 
+/// Returns true if `tok` is a standard Lean 4 radix integer literal (`0x...`, `0b...`, `0o...`).
+fn is_lean_radix_literal(tok: &str) -> bool {
+    let Some(rest) = tok.strip_prefix('0') else {
+        return false;
+    };
+    let mut chars = rest.chars();
+    let Some(prefix) = chars.next() else {
+        return false;
+    };
+    let digits = chars.as_str();
+    let is_valid_digit = match prefix {
+        'x' | 'X' => |c: char| c.is_ascii_hexdigit(),
+        'b' | 'B' => |c: char| matches!(c, '0' | '1'),
+        'o' | 'O' => |c: char| matches!(c, '0'..='7'),
+        _ => return false,
+    };
+    let mut saw_digit = false;
+    for ch in digits.chars() {
+        if ch == '_' {
+            continue;
+        }
+        if !is_valid_digit(ch) {
+            return false;
+        }
+        saw_digit = true;
+    }
+    saw_digit
+}
+
 /// Returns true if a char literal at `at..end` encloses a quote or escape (`"` or `\`)
 /// that could alter string/comment boundaries if misparsed as non-char syntax.
 fn char_literal_affects_boundaries(src: &str, at: usize, end: usize) -> bool {
@@ -372,8 +401,12 @@ fn next_lexeme(src: &str, at: usize, prev: Option<char>) -> Result<Lexeme, &'sta
         let len = rest
             .find(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
             .unwrap_or(rest.len());
-        let ambiguous = !rest[..len].bytes().all(|b| b.is_ascii_digit())
-            && rest[len..].starts_with(['\'', '"', '#']);
+        let tok = &rest[..len];
+        let trailing = &rest[len..];
+        let is_lean_bitvec = trailing.starts_with('#') && is_lean_radix_literal(tok);
+        let ambiguous = !is_lean_bitvec
+            && !tok.bytes().all(|b| b.is_ascii_digit())
+            && trailing.starts_with(['\'', '"', '#']);
         (Kind::Other, at + len, ambiguous)
     } else if first.is_alphabetic() || first == '_' {
         let mut ambiguous = false;
@@ -1505,4 +1538,29 @@ pub fn scan_directory(root: &Path, config: &ScanConfig) -> io::Result<ScanReport
         findings,
         verdict,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bitvec_radix_literals_are_not_ambiguous() {
+        let src = r#"
+def goldenConst : BitVec 64 := 0x9E3779B97F4A7C15#64
+def f175 : BitVec 6 := 0b001111#6
+def oct : BitVec 12 := 0o755#12
+def grouped : BitVec 16 := 0xFF_00#16
+theorem t : True := trivial
+"#;
+        let scan = scan_lean_source(src).expect("valid Lean source");
+        assert!(!scan.ambiguous, "standard BitVec radix literals must not set ambiguous");
+    }
+
+    #[test]
+    fn non_radix_hash_and_quote_suffixes_stay_fail_closed() {
+        assert!(scan_lean_source("def x := 12foo#bar").unwrap().ambiguous);
+        assert!(scan_lean_source("def x := 12foo\"bar\"").unwrap().ambiguous);
+        assert!(scan_lean_source("def x := 0x#8").unwrap().ambiguous);
+    }
 }
