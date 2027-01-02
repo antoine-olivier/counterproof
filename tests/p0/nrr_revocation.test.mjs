@@ -31,13 +31,6 @@ const WITNESS_SEED = "4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4f
 const REVOCATION_SEED = "c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7";
 const ATTACKER_SEED = "833fe62409237b9d62ec77587520911e9a759cec1d19755b7da901b96dca3d42";
 
-/**
- * Evaluate persisted NRR v0.2.5 card against signed NISO RP-45-2024 revocations.
- * Enforces:
- * 1. Dedicated revocation mandate (`revocationAuthorityIds`), rejecting ordinary signers.
- * 2. Exact version-digest binding (`target_digest_sha256 === dep.digest_sha256`).
- * 3. Strict offline distinction (`historical_authenticity` vs `current_validity = UNKNOWN_OFFLINE`).
- */
 function evaluateNrrFromDisk(nrrFilePath, revocationBundlesJson, keyring, revocationAuthorityIds, { onlineSync, syncedAt }) {
   const nrrBundleJson = fs.readFileSync(nrrFilePath, "utf8");
   const nrrCheck = verifyBundleJson(nrrBundleJson, { integrityOnly: true, keyring });
@@ -68,14 +61,12 @@ function evaluateNrrFromDisk(nrrFilePath, revocationBundlesJson, keyring, revoca
     if (!revCheck.ok) continue;
 
     const revOuter = JSON.parse(revJson);
-    // Mandate check (S4): signature MUST come from a dedicated revocation_authority keyid
     const authorizedSigner = (revOuter.dsse.signatures || []).some((s) => revocationAuthorityIds.has(s.keyid));
     if (!authorizedSigner) continue;
 
     const revStmt = JSON.parse(Buffer.from(revOuter.dsse.payload, "base64").toString("utf8"));
     const rev = revStmt.predicate.witness.inputs;
     const dep = depMap.get(rev.target_artifact_id);
-    // Version-digest binding check (S4): must match the exact pinned dependency digest
     if (
       rev.event_type === "NISO_RP_45_2024_REVOCATION" &&
       dep &&
@@ -103,7 +94,7 @@ function evaluateNrrFromDisk(nrrFilePath, revocationBundlesJson, keyring, revoca
   };
 }
 
-test("P0 Condition 4 (S4+M1): real audited NRR v0.2.5 persisted & reread, authority mandate + version-digest binding", () => {
+test("P0 Condition 4 (S4+M1): real imported Lean dependency audited, raw report persisted, unrelated file ignored", () => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "discoveria-nrr-"));
   try {
     const witnessPub = ed25519PublicKeyHexFromSeedHex(WITNESS_SEED);
@@ -114,13 +105,33 @@ test("P0 Condition 4 (S4+M1): real audited NRR v0.2.5 persisted & reread, author
     };
     const revocationAuthorityIds = new Set(["discoveria-revocation-authority-1"]);
 
-    // 1. Run REAL counterproof audit on 02_guillemet_sorry.lean (S4: no hardcoded findings/cost)
-    const wsDir = path.join(work, "ws_sorry");
+    // 1. Real two-file Lean project where ImpasseTarget ACTUALLY imports & uses DepLemma
+    const wsDir = path.join(work, "ws_imported_impasse");
     fs.mkdirSync(wsDir, { recursive: true });
     fs.writeFileSync(path.join(wsDir, "lean-toolchain"), "leanprover/lean4:v4.36.0\n", "utf8");
-    const targetFixture = path.join(REPO_ROOT, "lean", "fixtures", "02_guillemet_sorry.lean");
-    fs.copyFileSync(targetFixture, path.join(wsDir, "02_guillemet_sorry.lean"));
 
+    const depContent = "theorem helper_comm (a b : Nat) : a + b = b + a := Nat.add_comm a b\n";
+    const targetContent = [
+      "import DepLemma",
+      "theorem impasse_using_dep (a b c : Nat) : a + b + c = b + a + c := by",
+      "  have h := helper_comm a b",
+      "  sorry",
+      "",
+    ].join("\n");
+    const unrelatedContent = "theorem unrelated_lemma : 1 = 1 := rfl\n";
+
+    const depPath = path.join(wsDir, "DepLemma.lean");
+    const targetPath = path.join(wsDir, "ImpasseTarget.lean");
+    const unrelatedPath = path.join(work, "Unrelated.lean"); // outside audited workspace
+    fs.writeFileSync(depPath, depContent, "utf8");
+    fs.writeFileSync(targetPath, targetContent, "utf8");
+    fs.writeFileSync(unrelatedPath, unrelatedContent, "utf8");
+
+    // Verify syntactically that ImpasseTarget imports DepLemma and calls helper_comm
+    assert.match(targetContent, /^import DepLemma\b/m);
+    assert.match(targetContent, /\bhelper_comm\b/);
+
+    // 2. Run REAL counterproof audit over the 2-file workspace
     const t0 = Date.now();
     let auditRaw = "";
     try {
@@ -134,30 +145,32 @@ test("P0 Condition 4 (S4+M1): real audited NRR v0.2.5 persisted & reread, author
     }
     const auditCostMs = Date.now() - t0;
     const auditDoc = JSON.parse(auditRaw);
+    assert.equal(auditDoc.files_scanned, 2, "Audit must scan BOTH DepLemma.lean and ImpasseTarget.lean");
     assert.equal(auditDoc.trust_tier, "t4_incomplete_or_vacuous");
     assert.ok(auditDoc.findings_count > 0);
+    assert.ok(auditDoc.checks_run.includes("CP003_transitive_import_graph"));
+
+    if (process.env.NRR_AUDIT_RAW_PATH) {
+      fs.writeFileSync(process.env.NRR_AUDIT_RAW_PATH, auditRaw, "utf8");
+    }
+
     const auditReportSha256 = crypto.createHash("sha256").update(auditRaw, "utf8").digest("hex");
-
-    // 2. Real target & real upstream dependency file digests (no dummy "1".repeat(64))
-    const targetBytes = fs.readFileSync(targetFixture);
-    const targetSha256 = crypto.createHash("sha256").update(targetBytes).digest("hex");
-    const targetSha3 = crypto.createHash("sha3-256").update(targetBytes).digest("hex");
-
-    const depFixture = path.join(REPO_ROOT, "lean", "fixtures", "01_faithful.lean");
-    const depBytes = fs.readFileSync(depFixture);
-    const depSha256 = crypto.createHash("sha256").update(depBytes).digest("hex");
-    const depSha3 = crypto.createHash("sha3-256").update(depBytes).digest("hex");
+    const targetSha256 = crypto.createHash("sha256").update(targetContent, "utf8").digest("hex");
+    const targetSha3 = crypto.createHash("sha3-256").update(targetContent, "utf8").digest("hex");
+    const depSha256 = crypto.createHash("sha256").update(depContent, "utf8").digest("hex");
+    const depSha3 = crypto.createHash("sha3-256").update(depContent, "utf8").digest("hex");
+    const unrelatedSha256 = crypto.createHash("sha256").update(unrelatedContent, "utf8").digest("hex");
 
     const nrrStatement = {
       _type: "https://in-toto.io/Statement/v1",
-      subject: [{ name: "nrr:discoveria-p0-001:guillemet-sorry-obstruction", digest: { sha256: targetSha256, sha3_256: targetSha3 } }],
+      subject: [{ name: "nrr:discoveria-p0-001:impasse-using-dep", digest: { sha256: targetSha256, sha3_256: targetSha3 } }],
       predicateType: "https://verify-receipts.org/predicates/mechanical-audit/v2",
       predicate: {
         spec_version: "verify-receipts/2",
-        receipt_id: "vr2:2027-01-02:nrr:001",
+        receipt_id: "vr2:2027-01-02:nrr:002",
         domain: "mathematics",
-        created_at: "2027-01-02T05:45:00Z",
-        claim_ref: { id: "nrr-001-guillemet-sorry", category: "nrr_v0_2_5", check_type: "formal_obstruction", verdict_code: "CLOSED_BOUNDED" },
+        created_at: "2027-01-02T05:52:00Z",
+        claim_ref: { id: "nrr-001-impasse-using-dep", category: "nrr_v0_2_5", check_type: "formal_obstruction", verdict_code: "CLOSED_BOUNDED" },
         witness: {
           kind: "nrr_v0_2_5_bounded_dead_end",
           inputs: {
@@ -166,9 +179,12 @@ test("P0 Condition 4 (S4+M1): real audited NRR v0.2.5 persisted & reread, author
             impasse_class: "formal_obstruction",
             status: "CLOSED_BOUNDED",
             bounded_scope: {
-              scope_level: "SINGLE_FILE_TOOLCHAIN_PINNED",
+              scope_level: "WORKSPACE_TWO_FILE_TOOLCHAIN_PINNED",
               lean_toolchain: auditDoc.lean_toolchain,
-              target_file: "lean/fixtures/02_guillemet_sorry.lean",
+              target_file: "ImpasseTarget.lean",
+              imported_module: "DepLemma",
+              referenced_symbol: "helper_comm",
+              files_scanned: auditDoc.files_scanned,
               audit_report_sha256: auditReportSha256,
               audit_sources_sha256: auditDoc.sources_sha256,
               audit_cost_ms: auditCostMs,
@@ -176,9 +192,9 @@ test("P0 Condition 4 (S4+M1): real audited NRR v0.2.5 persisted & reread, author
             },
             upstream_dependencies: [
               {
-                artifact_id: "lean:lean/fixtures/01_faithful.lean",
+                artifact_id: "lean:DepLemma.lean",
                 digest_sha256: depSha256,
-                role: "pinned_upstream_fixture",
+                role: "imported_lean_module",
               },
             ],
             reopen_conditions: ["UPSTREAM_DEPENDENCY_REVOKED", "LEAN_TOOLCHAIN_KERNEL_CVE_FIXED"],
@@ -196,33 +212,32 @@ test("P0 Condition 4 (S4+M1): real audited NRR v0.2.5 persisted & reread, author
     const nrrBundle = createSignedBundle(nrrStatement, [{ keyid: "discoveria-nrr-witness-1", seed_hex: WITNESS_SEED }]);
     fs.writeFileSync(nrrPath, JSON.stringify(nrrBundle, null, 2), "utf8");
 
-    // 3. Re-read from disk & verify offline distinction
     const offline = evaluateNrrFromDisk(nrrPath, [], keyring, revocationAuthorityIds, {
       onlineSync: false,
-      syncedAt: "2027-01-02T05:45:00Z",
+      syncedAt: "2027-01-02T05:52:00Z",
     });
     assert.equal(offline.ok, true);
     assert.equal(offline.historical_authenticity, "VERIFIED");
     assert.equal(offline.current_validity, "UNKNOWN_OFFLINE");
     assert.equal(offline.status, "CLOSED_BOUNDED");
 
-    const makeRevStatement = (targetDigest) => ({
+    const makeRevStatement = (artifactId, targetDigest) => ({
       _type: "https://in-toto.io/Statement/v1",
-      subject: [{ name: "revocation:lean:lean/fixtures/01_faithful.lean", digest: { sha256: targetDigest, sha3_256: depSha3 } }],
+      subject: [{ name: `revocation:${artifactId}`, digest: { sha256: targetDigest, sha3_256: depSha3 } }],
       predicateType: "https://verify-receipts.org/predicates/mechanical-audit/v2",
       predicate: {
         spec_version: "verify-receipts/2",
-        receipt_id: "vr2:2027-01-02:rev:001",
+        receipt_id: "vr2:2027-01-02:rev:002",
         domain: "mathematics",
-        created_at: "2027-01-02T05:46:00Z",
-        claim_ref: { id: "rev-01-faithful", category: "niso_rp_45_2024", check_type: "revocation_notice", verdict_code: "REVOKED" },
+        created_at: "2027-01-02T05:53:00Z",
+        claim_ref: { id: "rev-dep-lemma", category: "niso_rp_45_2024", check_type: "revocation_notice", verdict_code: "REVOKED" },
         witness: {
           kind: "niso_rp_45_2024_revocation",
           inputs: {
             event_type: "NISO_RP_45_2024_REVOCATION",
-            target_artifact_id: "lean:lean/fixtures/01_faithful.lean",
+            target_artifact_id: artifactId,
             target_digest_sha256: targetDigest,
-            revocation_code: "COUNTEREXAMPLE_INVALIDATES_UPSTREAM_FIXTURE",
+            revocation_code: "COUNTEREXAMPLE_INVALIDATES_IMPORTED_LEMMA",
           },
           expected_output: { propagate_reopen: true },
         },
@@ -230,41 +245,35 @@ test("P0 Condition 4 (S4+M1): real audited NRR v0.2.5 persisted & reread, author
       },
     });
 
-    // Negative A: forged key (signature invalid) -> MUST NOT reopen
+    // Negative A: forged signature -> CLOSED_BOUNDED
     const forgedRev = JSON.stringify(
-      createSignedBundle(makeRevStatement(depSha256), [{ keyid: "discoveria-revocation-authority-1", seed_hex: ATTACKER_SEED }])
+      createSignedBundle(makeRevStatement("lean:DepLemma.lean", depSha256), [{ keyid: "discoveria-revocation-authority-1", seed_hex: ATTACKER_SEED }])
     );
-    assert.equal(
-      evaluateNrrFromDisk(nrrPath, [forgedRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:46:10Z" }).status,
-      "CLOSED_BOUNDED"
-    );
+    assert.equal(evaluateNrrFromDisk(nrrPath, [forgedRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:53:10Z" }).status, "CLOSED_BOUNDED");
 
-    // Negative B (S4): known valid signer WITHOUT revocation_authority mandate -> MUST NOT reopen
-    const unauthorizedKnownSignerRev = JSON.stringify(
-      createSignedBundle(makeRevStatement(depSha256), [{ keyid: "discoveria-nrr-witness-1", seed_hex: WITNESS_SEED }])
+    // Negative B: known signer WITHOUT revocation_authority mandate -> CLOSED_BOUNDED
+    const noMandateRev = JSON.stringify(
+      createSignedBundle(makeRevStatement("lean:DepLemma.lean", depSha256), [{ keyid: "discoveria-nrr-witness-1", seed_hex: WITNESS_SEED }])
     );
-    assert.equal(
-      evaluateNrrFromDisk(nrrPath, [unauthorizedKnownSignerRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:46:20Z" }).status,
-      "CLOSED_BOUNDED"
-    );
+    assert.equal(evaluateNrrFromDisk(nrrPath, [noMandateRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:53:20Z" }).status, "CLOSED_BOUNDED");
 
-    // Negative C (S4): authorized revocation_authority targeting a DIFFERENT version digest -> MUST NOT reopen
-    const wrongVersionRev = JSON.stringify(
-      createSignedBundle(makeRevStatement("f".repeat(64)), [{ keyid: "discoveria-revocation-authority-1", seed_hex: REVOCATION_SEED }])
+    // Negative C: authorized revocation targeting DIFFERENT version digest -> CLOSED_BOUNDED
+    const wrongVerRev = JSON.stringify(
+      createSignedBundle(makeRevStatement("lean:DepLemma.lean", "f".repeat(64)), [{ keyid: "discoveria-revocation-authority-1", seed_hex: REVOCATION_SEED }])
     );
-    assert.equal(
-      evaluateNrrFromDisk(nrrPath, [wrongVersionRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:46:30Z" }).status,
-      "CLOSED_BOUNDED"
-    );
+    assert.equal(evaluateNrrFromDisk(nrrPath, [wrongVerRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:53:30Z" }).status, "CLOSED_BOUNDED");
 
-    // Positive: authorized revocation_authority targeting exact depSha256 -> REOPEN
+    // Negative D (Astra S4): authorized revocation targeting UNRELATED file outside audit -> CLOSED_BOUNDED
+    const unrelatedRev = JSON.stringify(
+      createSignedBundle(makeRevStatement("lean:Unrelated.lean", unrelatedSha256), [{ keyid: "discoveria-revocation-authority-1", seed_hex: REVOCATION_SEED }])
+    );
+    assert.equal(evaluateNrrFromDisk(nrrPath, [unrelatedRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:53:40Z" }).status, "CLOSED_BOUNDED");
+
+    // Positive: authorized revocation targeting exact imported DepLemma.lean digest -> REOPEN
     const validRev = JSON.stringify(
-      createSignedBundle(makeRevStatement(depSha256), [{ keyid: "discoveria-revocation-authority-1", seed_hex: REVOCATION_SEED }])
+      createSignedBundle(makeRevStatement("lean:DepLemma.lean", depSha256), [{ keyid: "discoveria-revocation-authority-1", seed_hex: REVOCATION_SEED }])
     );
-    const reopened = evaluateNrrFromDisk(nrrPath, [validRev], keyring, revocationAuthorityIds, {
-      onlineSync: true,
-      syncedAt: "2027-01-02T05:46:40Z",
-    });
+    const reopened = evaluateNrrFromDisk(nrrPath, [validRev], keyring, revocationAuthorityIds, { onlineSync: true, syncedAt: "2027-01-02T05:53:50Z" });
     assert.equal(reopened.ok, true);
     assert.equal(reopened.status, "REOPEN");
     assert.equal(reopened.current_validity, "REOPENED_BY_UPSTREAM_REVOCATION");

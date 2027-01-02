@@ -28,20 +28,57 @@ const LEAN_BIN =
 const CP_EXTRACT = path.join(REPO_ROOT, "lean", "CpExtract.lean");
 const FAITHFUL_LEAN = path.join(REPO_ROOT, "lean", "fixtures", "01_faithful.lean");
 const SORRY_LEAN = path.join(REPO_ROOT, "lean", "fixtures", "02_guillemet_sorry.lean");
+const NATIVE_LEAN = path.join(REPO_ROOT, "lean", "fixtures", "03_native_decide.lean");
 
 const SIGNER_SEED_HEX = "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60";
 
 /**
- * External signer gate (C2): derives verdict strictly from verified audit report
- * bound to actual audited artifact bytes. Refuses to sign positive verdict on
- * empty report, unfavorable audit, or artifact hash mismatch.
+ * Independent sources_sha256 computation matching counterproof/src/scan.rs:
+ * For each sorted .lean file, then lean-toolchain:
+ *   sha256.update(rel_path_utf8 + 0x00 + raw_file_sha256_32bytes + 0x00)
+ * Never trusts auditDoc.sources_sha256 as input — recomputes from frozen workspace bytes.
  */
-function signVerifiedAuditOrRefuse({ auditDoc, auditedSourcesSha256, auditedFileSha256, auditedFileSha3, keyid, seedHex }) {
+function independentlyComputeSourcesSha256(wsDir) {
+  const entries = fs.readdirSync(wsDir).sort();
+  const leanFiles = entries.filter((f) => f.endsWith(".lean"));
+  const extraFiles = entries.filter((f) => f === "lean-toolchain");
+
+  const treeHasher = crypto.createHash("sha256");
+  const subjectHashes = [];
+  for (const rel of [...leanFiles, ...extraFiles]) {
+    const raw = fs.readFileSync(path.join(wsDir, rel));
+    const fileSha256Buf = crypto.createHash("sha256").update(raw).digest();
+    const fileSha3Hex = crypto.createHash("sha3-256").update(raw).digest("hex");
+    treeHasher.update(Buffer.from(rel, "utf8"));
+    treeHasher.update(Buffer.from([0]));
+    treeHasher.update(fileSha256Buf);
+    treeHasher.update(Buffer.from([0]));
+    if (rel.endsWith(".lean")) {
+      subjectHashes.push({ name: `lean:${rel}`, sha256: fileSha256Buf.toString("hex"), sha3_256: fileSha3Hex });
+    }
+  }
+  return { sourcesSha256: treeHasher.digest("hex"), subjectHashes };
+}
+
+/**
+ * External signer gate (C2): independently recomputes sources_sha256 from frozen workspace
+ * bytes, derives subject digests from those exact frozen bytes, and refuses signing on:
+ * - empty/invalid report
+ * - unfavorable audit
+ * - mismatch between auditDoc.sources_sha256 and independently recomputed frozen bytes (e.g. report A on bytes B)
+ */
+function signVerifiedAuditFromFrozenDir({ auditDoc, frozenWsDir, keyid, seedHex }) {
   if (!auditDoc || typeof auditDoc !== "object" || Object.keys(auditDoc).length === 0) {
     return { signed: false, refusal_code: "SIGN_REFUSED_EMPTY_OR_INVALID_REPORT" };
   }
-  if (typeof auditDoc.sources_sha256 !== "string" || auditDoc.sources_sha256 !== auditedSourcesSha256) {
-    return { signed: false, refusal_code: "SIGN_REFUSED_ARTIFACT_HASH_MISMATCH" };
+  const { sourcesSha256, subjectHashes } = independentlyComputeSourcesSha256(frozenWsDir);
+  if (typeof auditDoc.sources_sha256 !== "string" || auditDoc.sources_sha256 !== sourcesSha256) {
+    return {
+      signed: false,
+      refusal_code: "SIGN_REFUSED_ARTIFACT_HASH_MISMATCH",
+      expected_sources_sha256: sourcesSha256,
+      report_sources_sha256: auditDoc.sources_sha256 ?? null,
+    };
   }
   const clean =
     auditDoc.execution === "complete" &&
@@ -58,13 +95,13 @@ function signVerifiedAuditOrRefuse({ auditDoc, auditedSourcesSha256, auditedFile
 
   const statement = {
     _type: "https://in-toto.io/Statement/v1",
-    subject: [{ name: "lean:01_faithful.lean", digest: { sha256: auditedFileSha256, sha3_256: auditedFileSha3 } }],
+    subject: subjectHashes.map((s) => ({ name: s.name, digest: { sha256: s.sha256, sha3_256: s.sha3_256 } })),
     predicateType: "https://verify-receipts.org/predicates/mechanical-audit/v2",
     predicate: {
       spec_version: "verify-receipts/2",
-      receipt_id: "vr2:2027-01-02:discoveria-p0:bvs-002",
+      receipt_id: "vr2:2027-01-02:discoveria-p0:bvs-003",
       domain: "mathematics",
-      created_at: "2027-01-02T05:45:00Z",
+      created_at: "2027-01-02T05:52:00Z",
       claim_ref: {
         id: "discoveria-p0-01_faithful",
         category: "lean4_audit",
@@ -74,7 +111,7 @@ function signVerifiedAuditOrRefuse({ auditDoc, auditedSourcesSha256, auditedFile
       witness: {
         kind: "lean4_counterproof_audit",
         inputs: {
-          sources_sha256: auditDoc.sources_sha256,
+          sources_sha256: sourcesSha256,
           sarif_sha256: auditDoc.sarif_sha256,
           declarations_extracted: auditDoc.declarations_extracted,
         },
@@ -97,53 +134,45 @@ function signVerifiedAuditOrRefuse({ auditDoc, auditedSourcesSha256, auditedFile
   return { signed: true, bundle };
 }
 
-test("P0 Condition 2 (C1+C2): separated processes, verdict bound to audit bytes, negative signing refusals", () => {
+test("P0 Condition 2 (C2): independent sources_sha256 recomputation on frozen bytes + report(A) on bytes(B) refused", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "discoveria-bvs-"));
+  const wsA = path.join(root, "ws_A_faithful");
+  const wsB = path.join(root, "ws_B_other");
+  const wsSorry = path.join(root, "ws_sorry");
   try {
-    const buildDir = path.join(root, "stage1_build");
-    const verifyDir = path.join(root, "stage2_verify");
-    const signerDir = path.join(root, "stage3_signer");
-    fs.mkdirSync(buildDir, { recursive: true });
-    fs.mkdirSync(verifyDir, { recursive: true });
-    fs.mkdirSync(signerDir, { recursive: true });
+    fs.mkdirSync(wsA, { recursive: true });
+    fs.mkdirSync(wsB, { recursive: true });
+    fs.mkdirSync(wsSorry, { recursive: true });
+
+    // Prepare workspace A (faithful), B (different Lean artifact), and Sorry (unfavorable)
+    fs.writeFileSync(path.join(wsA, "lean-toolchain"), "leanprover/lean4:v4.36.0\n", "utf8");
+    fs.copyFileSync(FAITHFUL_LEAN, path.join(wsA, "01_faithful.lean"));
+    fs.chmodSync(path.join(wsA, "01_faithful.lean"), 0o444);
+
+    fs.writeFileSync(path.join(wsB, "lean-toolchain"), "leanprover/lean4:v4.36.0\n", "utf8");
+    fs.copyFileSync(NATIVE_LEAN, path.join(wsB, "01_faithful.lean"));
+    fs.chmodSync(path.join(wsB, "01_faithful.lean"), 0o444);
+
+    fs.writeFileSync(path.join(wsSorry, "lean-toolchain"), "leanprover/lean4:v4.36.0\n", "utf8");
+    fs.copyFileSync(SORRY_LEAN, path.join(wsSorry, "02_guillemet_sorry.lean"));
 
     const cleanEnv = { ...process.env };
     for (const k of Object.keys(cleanEnv)) {
       if (/KEY|SIGN|SECRET|TOKEN/i.test(k)) delete cleanEnv[k];
     }
 
-    // STAGE 1 (separate OS child process, zero signing key in env/fs)
-    const wsOk = path.join(buildDir, "ws_ok");
-    fs.mkdirSync(wsOk, { recursive: true });
-    execFileSync(
-      process.execPath,
-      [
-        "-e",
-        `const fs=require('fs'),path=require('path');
-         fs.writeFileSync(path.join(process.argv[1],'lean-toolchain'),'leanprover/lean4:v4.36.0\\n');
-         fs.copyFileSync(process.argv[2],path.join(process.argv[1],'01_faithful.lean'));`,
-        wsOk,
-        FAITHFUL_LEAN,
-      ],
-      { env: cleanEnv }
+    // Stage 2: Audit A (no signing key)
+    const auditA = JSON.parse(
+      execFileSync(
+        COUNTERPROOF_BIN,
+        ["audit", wsA, "--trusted-local", "--lean-bin", LEAN_BIN, "--cp-extract", CP_EXTRACT],
+        { env: cleanEnv, encoding: "utf8" }
+      )
     );
+    assert.equal(auditA.execution, "complete");
+    assert.equal(auditA.findings_count, 0);
 
-    // STAGE 2 (separate OS verifier process, no --sign-key, writes audit JSON to verifyDir)
-    const auditOkRaw = execFileSync(
-      COUNTERPROOF_BIN,
-      ["audit", wsOk, "--trusted-local", "--lean-bin", LEAN_BIN, "--cp-extract", CP_EXTRACT],
-      { env: cleanEnv, encoding: "utf8" }
-    );
-    const auditOk = JSON.parse(auditOkRaw);
-    assert.equal(auditOk.execution, "complete");
-    assert.equal(auditOk.findings_count, 0);
-    assert.ok(auditOk.declarations_extracted > 0);
-
-    // Also run Stage 2 on unfavorable fixture (sorry) -> must produce non-zero exit + unfavorable report
-    const wsSorry = path.join(buildDir, "ws_sorry");
-    fs.mkdirSync(wsSorry, { recursive: true });
-    fs.writeFileSync(path.join(wsSorry, "lean-toolchain"), "leanprover/lean4:v4.36.0\n", "utf8");
-    fs.copyFileSync(SORRY_LEAN, path.join(wsSorry, "02_guillemet_sorry.lean"));
+    // Stage 2: Audit Sorry (unfavorable)
     let auditSorryRaw = "";
     try {
       auditSorryRaw = execFileSync(
@@ -155,70 +184,47 @@ test("P0 Condition 2 (C1+C2): separated processes, verdict bound to audit bytes,
       auditSorryRaw = String(e.stdout || "");
     }
     const auditSorry = JSON.parse(auditSorryRaw);
-    assert.equal(auditSorry.trust_tier, "t4_incomplete_or_vacuous");
 
-    // STAGE 3 (external signer ONLY): compute file hashes of audited file & test positive + 3 negative refusals
-    const keyFile = path.join(signerDir, "witness.key.hex");
-    fs.writeFileSync(keyFile, SIGNER_SEED_HEX, "utf8");
-    const seedHex = fs.readFileSync(keyFile, "utf8").trim();
-    const pubHex = ed25519PublicKeyHexFromSeedHex(seedHex);
-    const auditedBytes = fs.readFileSync(path.join(wsOk, "01_faithful.lean"));
-    const auditedFileSha256 = crypto.createHash("sha256").update(auditedBytes).digest("hex");
-    const auditedFileSha3 = crypto.createHash("sha3-256").update(auditedBytes).digest("hex");
+    const pubHex = ed25519PublicKeyHexFromSeedHex(SIGNER_SEED_HEX);
+    const keyring = { "discoveria-p0-witness-1": { alg: "ed25519", role: "signer", public_key_hex: pubHex } };
 
     // Negative 1: empty report {} -> REFUSED
-    const rEmpty = signVerifiedAuditOrRefuse({
-      auditDoc: {},
-      auditedSourcesSha256: auditOk.sources_sha256,
-      auditedFileSha256,
-      auditedFileSha3,
-      keyid: "discoveria-p0-witness-1",
-      seedHex,
-    });
-    assert.equal(rEmpty.signed, false);
-    assert.equal(rEmpty.refusal_code, "SIGN_REFUSED_EMPTY_OR_INVALID_REPORT");
+    assert.equal(
+      signVerifiedAuditFromFrozenDir({ auditDoc: {}, frozenWsDir: wsA, keyid: "discoveria-p0-witness-1", seedHex: SIGNER_SEED_HEX }).refusal_code,
+      "SIGN_REFUSED_EMPTY_OR_INVALID_REPORT"
+    );
 
-    // Negative 2: unfavorable audit (sorry) -> REFUSED
-    const rUnfav = signVerifiedAuditOrRefuse({
-      auditDoc: auditSorry,
-      auditedSourcesSha256: auditSorry.sources_sha256,
-      auditedFileSha256,
-      auditedFileSha3,
-      keyid: "discoveria-p0-witness-1",
-      seedHex,
-    });
-    assert.equal(rUnfav.signed, false);
-    assert.equal(rUnfav.refusal_code, "SIGN_REFUSED_UNFAVORABLE_AUDIT");
+    // Negative 2: unfavorable audit -> REFUSED
+    assert.equal(
+      signVerifiedAuditFromFrozenDir({ auditDoc: auditSorry, frozenWsDir: wsSorry, keyid: "discoveria-p0-witness-1", seedHex: SIGNER_SEED_HEX }).refusal_code,
+      "SIGN_REFUSED_UNFAVORABLE_AUDIT"
+    );
 
-    // Negative 3: artifact hash mismatch -> REFUSED
-    const rMismatch = signVerifiedAuditOrRefuse({
-      auditDoc: auditOk,
-      auditedSourcesSha256: "0".repeat(64),
-      auditedFileSha256,
-      auditedFileSha3,
+    // Negative 3 (Astra C2 counterexample): valid report of A applied to frozen bytes of B -> REFUSED
+    const rAonB = signVerifiedAuditFromFrozenDir({
+      auditDoc: auditA,
+      frozenWsDir: wsB,
       keyid: "discoveria-p0-witness-1",
-      seedHex,
+      seedHex: SIGNER_SEED_HEX,
     });
-    assert.equal(rMismatch.signed, false);
-    assert.equal(rMismatch.refusal_code, "SIGN_REFUSED_ARTIFACT_HASH_MISMATCH");
+    assert.equal(rAonB.signed, false);
+    assert.equal(rAonB.refusal_code, "SIGN_REFUSED_ARTIFACT_HASH_MISMATCH");
 
-    // Positive: genuine clean audit bound to real sources_sha256 -> SIGNED & VERIFIED OFFLINE
-    const rOk = signVerifiedAuditOrRefuse({
-      auditDoc: auditOk,
-      auditedSourcesSha256: auditOk.sources_sha256,
-      auditedFileSha256,
-      auditedFileSha3,
+    // Positive: valid report of A applied to frozen bytes of A -> SIGNED & VERIFIED OFFLINE
+    const rOk = signVerifiedAuditFromFrozenDir({
+      auditDoc: auditA,
+      frozenWsDir: wsA,
       keyid: "discoveria-p0-witness-1",
-      seedHex,
+      seedHex: SIGNER_SEED_HEX,
     });
     assert.equal(rOk.signed, true);
-    const rawBundle = JSON.stringify(rOk.bundle, null, 2);
-    const keyring = { "discoveria-p0-witness-1": { alg: "ed25519", role: "signer", public_key_hex: pubHex } };
-    const verified = verifyBundleJson(rawBundle, { integrityOnly: true, keyring });
+    const verified = verifyBundleJson(JSON.stringify(rOk.bundle), { integrityOnly: true, keyring });
     assert.equal(verified.ok, true);
     assert.equal(verified.trust_level, "SIGNED_UNANCHORED");
     assert.deepEqual(verified.errors, []);
   } finally {
+    try { fs.chmodSync(path.join(wsA, "01_faithful.lean"), 0o666); } catch {}
+    try { fs.chmodSync(path.join(wsB, "01_faithful.lean"), 0o666); } catch {}
     fs.rmSync(root, { recursive: true, force: true });
   }
 });

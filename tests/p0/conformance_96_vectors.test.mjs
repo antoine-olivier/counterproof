@@ -12,13 +12,13 @@ const VECTORS_PATH = path.join(VERIFY_RECEIPTS_DIR, "vectors", "conformance_v2.j
 const NODE_CLI = path.join(VERIFY_RECEIPTS_DIR, "impl-node", "src", "cli.mjs");
 const GO_DIR = path.join(VERIFY_RECEIPTS_DIR, "impl-go");
 
-function extractErrorCodes(r) {
+function extractSortedErrorCodes(r) {
   const codes = new Set();
   if (r.code) codes.add(r.code);
   if (r.error_code) codes.add(r.error_code);
   if (Array.isArray(r.error_codes)) r.error_codes.forEach((c) => codes.add(c));
   if (Array.isArray(r.errors)) r.errors.forEach((e) => e && e.code && codes.add(e.code));
-  return codes;
+  return [...codes].sort();
 }
 
 function parseNdjsonById(stdout, expectedIds) {
@@ -42,34 +42,65 @@ function parseNdjsonById(stdout, expectedIds) {
 
 function assertMatchesExpectation(implName, v, r) {
   assert.equal(r.ok, v.expected_ok, `${implName} [${v.id}] ok mismatch: got ${r.ok}, expected ${v.expected_ok}`);
-  if (v.expected_ok && v.expected_output !== undefined) {
-    assert.equal(r.output, v.expected_output, `${implName} [${v.id}] output mismatch`);
-  }
-  if (!v.expected_ok && v.expected_error_code) {
-    const codes = extractErrorCodes(r);
+  if (v.expected_ok) {
+    if (v.expected_output !== undefined) {
+      assert.equal(r.output, v.expected_output, `${implName} [${v.id}] expected_output mismatch`);
+    }
+    if (v.expected_root !== undefined) {
+      assert.equal(r.root, v.expected_root, `${implName} [${v.id}] expected_root mismatch`);
+    }
+    if (v.expected_trust_level !== undefined) {
+      assert.equal(r.trust_level, v.expected_trust_level, `${implName} [${v.id}] expected_trust_level mismatch`);
+    }
+    if (v.kind === "bridge_v1") {
+      assert.ok(
+        typeof r.canonical_statement === "string" && r.canonical_statement.length > 0,
+        `${implName} [${v.id}] missing canonical_statement`
+      );
+    }
+  } else if (v.expected_error_code) {
+    const codes = extractSortedErrorCodes(r);
     assert.equal(
-      codes.has(v.expected_error_code),
+      codes.includes(v.expected_error_code),
       true,
-      `${implName} [${v.id}] error_code mismatch: expected ${v.expected_error_code}, got ${JSON.stringify([...codes])}`
+      `${implName} [${v.id}] error_code mismatch: expected ${v.expected_error_code}, got ${JSON.stringify(codes)}`
     );
   }
 }
 
-test("P0 Condition 3 (S3): cross-language 96/96 parity Node (impl-node) == Go (impl-go) == vectors", () => {
+function assertCrossLanguageParity(v, nr, gr) {
+  assertMatchesExpectation("impl-node", v, nr);
+  assertMatchesExpectation("impl-go", v, gr);
+  assert.equal(nr.ok, gr.ok, `Cross-language ok divergence on ${v.id}`);
+  if (nr.ok) {
+    if (v.kind === "jcs_canon") assert.equal(nr.output, gr.output, `JCS divergence on ${v.id}`);
+    if (v.kind === "merkle_root") assert.equal(nr.root, gr.root, `Merkle root divergence on ${v.id}`);
+    if (v.kind === "bundle_verify") assert.equal(nr.trust_level, gr.trust_level, `Trust level divergence on ${v.id}`);
+    if (v.kind === "bridge_v1") {
+      assert.equal(nr.canonical_statement, gr.canonical_statement, `Bridge V1 canonical_statement divergence on ${v.id}`);
+    }
+  } else {
+    assert.deepEqual(
+      extractSortedErrorCodes(nr),
+      extractSortedErrorCodes(gr),
+      `Cross-language error-code set divergence on ${v.id}`
+    );
+  }
+}
+
+test("P0 Condition 3 (S3): cross-language 96/96 typed parity Node == Go == vectors + persisted log", () => {
   const doc = JSON.parse(fs.readFileSync(VECTORS_PATH, "utf8"));
   const vectors = doc.vectors;
-  assert.equal(vectors.length, 96, "Conformance corpus must contain exactly 96 vectors");
+  assert.equal(vectors.length, 96);
 
   const expectedIds = new Set();
   for (const v of vectors) {
-    assert.equal(expectedIds.has(v.id), false, `Duplicate id in conformance_v2.json: ${v.id}`);
+    assert.equal(expectedIds.has(v.id), false);
     expectedIds.add(v.id);
   }
-  assert.equal(expectedIds.size, 96);
 
   const input = vectors.map((v) => JSON.stringify(v)).join("\n") + "\n";
 
-  // 1. Run Node implementation (impl-node)
   const nodeOut = execFileSync(process.execPath, [NODE_CLI, "batch-eval"], {
     input,
     encoding: "utf8",
@@ -77,7 +108,6 @@ test("P0 Condition 3 (S3): cross-language 96/96 parity Node (impl-node) == Go (i
   });
   const nodeMap = parseNdjsonById(nodeOut, expectedIds);
 
-  // 2. Run Go implementation (impl-go, with Ed25519 E[8] torsion rejection)
   const goOut = execFileSync("go", ["run", "./cmd/batch-eval"], {
     cwd: GO_DIR,
     input,
@@ -86,28 +116,48 @@ test("P0 Condition 3 (S3): cross-language 96/96 parity Node (impl-node) == Go (i
   });
   const goMap = parseNdjsonById(goOut, expectedIds);
 
-  // 3. Verify every single vector: Node == expected, Go == expected, Node == Go
+  const parityRecords = [];
   for (const v of vectors) {
     const nr = nodeMap.get(v.id);
     const gr = goMap.get(v.id);
-    assertMatchesExpectation("impl-node", v, nr);
-    assertMatchesExpectation("impl-go", v, gr);
-
-    assert.equal(nr.ok, gr.ok, `Cross-language ok divergence on ${v.id}`);
-    if (nr.ok) {
-      if (nr.output !== undefined || gr.output !== undefined) {
-        assert.equal(nr.output, gr.output, `Cross-language JCS output divergence on ${v.id}`);
-      }
-      if (nr.root !== undefined || gr.root !== undefined) {
-        assert.equal(nr.root, gr.root, `Cross-language Merkle root divergence on ${v.id}`);
-      }
-      if (nr.trust_level !== undefined || gr.trust_level !== undefined) {
-        assert.equal(nr.trust_level, gr.trust_level, `Cross-language trust_level divergence on ${v.id}`);
-      }
-    } else if (v.expected_error_code) {
-      const nc = extractErrorCodes(nr);
-      const gc = extractErrorCodes(gr);
-      assert.equal(nc.has(v.expected_error_code) && gc.has(v.expected_error_code), true, `Cross-language error code divergence on ${v.id}`);
-    }
+    assertCrossLanguageParity(v, nr, gr);
+    parityRecords.push({
+      id: v.id,
+      kind: v.kind,
+      ok: nr.ok,
+      trust_level: nr.trust_level ?? null,
+      root: nr.root ?? null,
+      error_codes: nr.ok ? [] : extractSortedErrorCodes(nr),
+    });
   }
+
+  if (process.env.PARITY_LOG_PATH) {
+    fs.writeFileSync(
+      process.env.PARITY_LOG_PATH,
+      JSON.stringify({ total: 96, node_go_exact_parity: true, records: parityRecords }, null, 2),
+      "utf8"
+    );
+  }
+});
+
+test("P0 Condition 3 (S3 meta-test): all 11 Astra Tour 4 synthetic counterexamples are REJECTED", () => {
+  const vectors = JSON.parse(fs.readFileSync(VECTORS_PATH, "utf8")).vectors;
+  const byId = new Map(vectors.map((v) => [v.id, v]));
+
+  // 1. V15-V17: same wrong Merkle root -> MUST FAIL
+  for (const v of vectors.filter((x) => /^V1[567]_/.test(x.id))) {
+    const bad = { ok: true, root: "0".repeat(64) };
+    assert.throws(() => assertCrossLanguageParity(v, bad, bad), /expected_root mismatch/);
+  }
+  // 2. V39-V43, V81, V94: same wrong trust_level -> MUST FAIL
+  for (const v of vectors.filter((x) => /^(V39|V40|V41|V42|V43|V81|V94)_/.test(x.id))) {
+    const bad = { ok: true, trust_level: "BOGUS_LEVEL" };
+    assert.throws(() => assertCrossLanguageParity(v, bad, bad), /expected_trust_level mismatch/);
+  }
+  // 3. V44: divergent canonical_statement A vs B -> MUST FAIL
+  const v44 = [...byId.values()].find((x) => x.id.startsWith("V44_"));
+  assert.throws(
+    () => assertCrossLanguageParity(v44, { ok: true, canonical_statement: '{"a":1}' }, { ok: true, canonical_statement: '{"a":2}' }),
+    /canonical_statement divergence/
+  );
 });
