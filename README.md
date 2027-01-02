@@ -7,7 +7,7 @@
 
 Independent audit of **eight public 2026 Lean 4 repositories**. Proof kernels stayed sound on every built check, while weakened statements, missing postconditions, and missed errata broke specification fidelity upstream.
 
-**Code:** `v1.0.0` · **Preprint:** `v2` (18 pp.) · **Eval dataset:** `3-A` (`0 / 24` edited `openai/math` samples with unused declarations, SHA-256 `3ee83b68…0382`)
+**Code:** `v1.0.0` · **Preprint:** `v1.0` (18 pp.) · **Eval dataset:** `3-A` (`0 / 24` edited `openai/math` samples with unused declarations, SHA-256 `3ee83b68…0382`)
 
 *Quick glossary:* **NanoDa** = independent Rust proof kernel; **kappa** = inter-model agreement (`1.0` = exact); **`sorry`** = placeholder skipping a proof.
 
@@ -34,7 +34,7 @@ python reproduce.py
 python code/counterproof_lint.py <path-to-lean-repo> --json report.json --sarif report.sarif
 ```
 
-Full evidence: **[REPORT.md](REPORT.md)** · Interactive explorer: **[docs/index.html](docs/index.html)** · Preprint (`v2`): **[10.5281/zenodo.25702012](https://doi.org/10.5281/zenodo.25702012)** (Concept DOI **[10.5281/zenodo.25158693](https://doi.org/10.5281/zenodo.25158693)**, `v1.0.0` **[10.5281/zenodo.25158694](https://doi.org/10.5281/zenodo.25158694)**).
+Full evidence: **[REPORT.md](REPORT.md)** · Interactive explorer: **[docs/index.html](docs/index.html)** · Preprint (`v1.0`): **[10.5281/zenodo.25702012](https://doi.org/10.5281/zenodo.25702012)** (Concept DOI **[10.5281/zenodo.25158693](https://doi.org/10.5281/zenodo.25158693)**, `v1.0.0` **[10.5281/zenodo.25158694](https://doi.org/10.5281/zenodo.25158694)**).
 
 ### 2027-01-02 Extension (`formal-papers-2026` at `1159bbbade0a6fc16bc8f303f95ff344090e204b`, `4,838` entries)
 *Status: `POST-CODEX` (adversarial cross-family review `SOUS RÉSERVE`, all 4 targeted reserves applied; published v1.0 counts above remain the peer-frozen baseline).*
@@ -126,6 +126,6 @@ Counterproof also ships a unified Rust engine (`Cargo.toml`, `src/`) and a zero-
 
 ## Citation and AI Disclosure
 
-Directed by **Antoine Olivier**, Independent Researcher, [ORCID 0009-0009-9710-3682](https://orcid.org/0009-0009-9710-3682), `antoineolivier@keplercircle.org`. Cite `v2` via [10.5281/zenodo.25702012](https://doi.org/10.5281/zenodo.25702012) (Concept [10.5281/zenodo.25158693](https://doi.org/10.5281/zenodo.25158693); `v1.0.0` [10.5281/zenodo.25158694](https://doi.org/10.5281/zenodo.25158694)); see [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json).
+Directed by **Antoine Olivier**, Independent Researcher, [ORCID 0009-0009-9710-3682](https://orcid.org/0009-0009-9710-3682), `antoineolivier@keplercircle.org`. Cite `v1.0` via [10.5281/zenodo.25702012](https://doi.org/10.5281/zenodo.25702012) (Concept [10.5281/zenodo.25158693](https://doi.org/10.5281/zenodo.25158693); `v1.0.0` [10.5281/zenodo.25158694](https://doi.org/10.5281/zenodo.25158694)); see [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json).
 
 Multi-family orchestration separated **Gemini 4 Neon**, **Claude 5.2–5.5**, **GPT-6.2 Astra**, and **Grok-4.7**. Every witness, Lean/Rust receipt, lint count, and checksum is verified offline via `python reproduce.py` (fresh Lean/Rust builds are documented in [REPORT.md](REPORT.md)).
