@@ -639,7 +639,7 @@
       out.innerHTML = '<div style="color:var(--muted); font-size:0.86rem;">Interrogation OpenAlex + CrossRef en cours…</div>';
 
       const encDoi = encodeURIComponent(doi);
-      const oaUrl = `https://api.openalex.org/works/https://doi.org/${encDoi}?select=id,doi,title,publication_year,is_retracted,cited_by_count,referenced_works`;
+      const oaUrl = `https://api.openalex.org/works/https://doi.org/${encDoi}?select=id,doi,title,publication_year,is_retracted,cited_by_count,reviewed_by_count,referenced_works`;
       const crUrl = `https://api.crossref.org/works/${encDoi}`;
 
       const [oaRes, crRes] = await Promise.allSettled([
@@ -661,6 +661,12 @@
       const crRetracted = updates.some(u => /retract/i.test(u.type || ""));
       const isRetracted = Boolean((oa && oa.is_retracted) || crRetracted);
       const citedBy = oa && typeof oa.cited_by_count === "number" ? oa.cited_by_count : "—";
+      const reviewedBy = oa && typeof oa.reviewed_by_count === "number" ? oa.reviewed_by_count : null;
+      const reviewBadge = reviewedBy !== null && reviewedBy > 0
+        ? `<span class="badge b-ok">OpenAlex peer reviews: ${escHtml(reviewedBy)}</span>`
+        : reviewedBy === 0
+          ? `<span class="badge b-warn">0 indexed reviews</span>`
+          : `<span class="badge b-warn">Reviews: —</span>`;
       const refs = (oa && oa.referenced_works) || [];
 
       let retractedRefs = [];
@@ -691,7 +697,7 @@
         <div class="card ${isRetracted ? "err" : "ok"}">
           <div class="label">${isRetracted ? "⚠️ ARTICLE RÉTRACTÉ" : "AUCUNE RÉTRACTATION DÉTECTÉE"} · ${escHtml(year)} · Citations : ${escHtml(citedBy)}</div>
           <div style="font-weight:600; margin:6px 0 4px;">${escHtml(title)}</div>
-          <div style="font-size:0.82rem;">DOI : <code>${escHtml(doi)}</code> · Sources : OpenAlex${oa ? " ✓" : " ✗"} / CrossRef${cr ? " ✓" : " ✗"}</div>
+          <div style="font-size:0.82rem;">DOI : <code>${escHtml(doi)}</code> · Sources : OpenAlex${oa ? " ✓" : " ✗"} / CrossRef${cr ? " ✓" : " ✗"} · ${reviewBadge}</div>
           ${noticesHtml}
           ${refsHtml}
           <p class="desc" style="margin-top:8px; opacity:0.85;">Note C2 : l'absence de rétractation ne prouve pas la validité scientifique de l'étude.</p>
