@@ -300,6 +300,69 @@ fn run_command_bounded(cmd: &mut Command, timeout: Duration) -> Result<BoundedOu
     }
 }
 
+/// Discover compiled Lake `.olean` search directories (`.lake/build/lib/lean` and
+/// `.lake/packages/*/.lake/build/lib/lean`) for `LEAN_PATH`.
+pub fn discover_lake_lean_paths(target_dir: &Path, mount_prefix: Option<&str>) -> Vec<String> {
+    let mut dirs = Vec::new();
+    let push_if_dir = |dirs: &mut Vec<String>, host_path: PathBuf, rel: &str| {
+        if host_path.is_dir() {
+            match mount_prefix {
+                Some(prefix) => dirs.push(format!("{prefix}/{rel}")),
+                None => dirs.push(host_path.to_string_lossy().into_owned()),
+            }
+        }
+    };
+
+    push_if_dir(
+        &mut dirs,
+        target_dir.join(".lake").join("build").join("lib").join("lean"),
+        ".lake/build/lib/lean",
+    );
+    push_if_dir(
+        &mut dirs,
+        target_dir.join("build").join("lib").join("lean"),
+        "build/lib/lean",
+    );
+
+    let pkgs_dir = target_dir.join(".lake").join("packages");
+    if let Ok(entries) = fs::read_dir(&pkgs_dir) {
+        let mut pkg_names: Vec<String> = entries
+            .filter_map(|e| e.ok())
+            .filter(|e| e.file_type().map(|ft| ft.is_dir()).unwrap_or(false))
+            .filter_map(|e| e.file_name().into_string().ok())
+            .collect();
+        pkg_names.sort();
+        for pkg in pkg_names {
+            let pkg_root = pkgs_dir.join(&pkg);
+            push_if_dir(
+                &mut dirs,
+                pkg_root.join(".lake").join("build").join("lib").join("lean"),
+                &format!(".lake/packages/{pkg}/.lake/build/lib/lean"),
+            );
+            push_if_dir(
+                &mut dirs,
+                pkg_root.join("build").join("lib").join("lean"),
+                &format!(".lake/packages/{pkg}/build/lib/lean"),
+            );
+        }
+    }
+    dirs
+}
+
+fn find_elan_root(lean_bin: &Path) -> Option<PathBuf> {
+    for anc in lean_bin.ancestors() {
+        if let Some(name) = anc.file_name().and_then(|n| n.to_str())
+            && (name == ".elan" || name == "elan")
+        {
+            return Some(anc.to_path_buf());
+        }
+    }
+    if Path::new("/opt/elan").exists() {
+        return Some(PathBuf::from("/opt/elan"));
+    }
+    None
+}
+
 /// Build bubblewrap (`bwrap`) arguments for read-only Lean extraction (Astra C2).
 pub fn build_bwrap_extract_args(
     target_dir: &Path,
@@ -322,30 +385,38 @@ pub fn build_bwrap_extract_args(
         "/lib64".into(),
     ];
 
-    let lean_str = config.lean_bin.to_string_lossy();
-    let lean_under_opt_elan =
-        config.lean_bin.starts_with("/opt/elan") || lean_str.starts_with("/opt/elan");
-    if Path::new("/opt/elan").exists() || lean_under_opt_elan {
+    let elan_root = find_elan_root(&config.lean_bin);
+    if let Some(ref root) = elan_root {
+        let root_str = root.to_string_lossy().into_owned();
         args.push("--ro-bind".into());
-        args.push("/opt/elan".into());
-        args.push("/opt/elan".into());
+        args.push(root.as_os_str().to_os_string());
+        args.push(root.as_os_str().to_os_string());
         args.push("--setenv".into());
         args.push("ELAN_HOME".into());
-        args.push("/opt/elan".into());
+        args.push(root.as_os_str().to_os_string());
         args.push("--setenv".into());
         args.push("PATH".into());
-        args.push("/opt/elan/bin:/usr/local/bin:/usr/bin:/bin".into());
+        args.push(format!("{root_str}/bin:/usr/local/bin:/usr/bin:/bin").into());
     }
 
     if let Some(parent) = config.lean_bin.parent() {
         let parent_str = parent.to_string_lossy();
         let outside_usr = !parent.starts_with("/usr") && !parent_str.starts_with("/usr");
-        let outside_elan = !parent.starts_with("/opt/elan") && !parent_str.starts_with("/opt/elan");
+        let outside_elan = elan_root
+            .as_ref()
+            .is_none_or(|r| !parent.starts_with(r));
         if !parent.as_os_str().is_empty() && outside_usr && outside_elan {
             args.push("--ro-bind".into());
             args.push(parent.as_os_str().to_os_string());
             args.push(parent.as_os_str().to_os_string());
         }
+    }
+
+    let lake_paths = discover_lake_lean_paths(target_dir, Some("/work"));
+    if !lake_paths.is_empty() {
+        args.push("--setenv".into());
+        args.push("LEAN_PATH".into());
+        args.push(lake_paths.join(":").into());
     }
 
     args.extend([
@@ -361,6 +432,8 @@ pub fn build_bwrap_extract_args(
         "--ro-bind".into(),
         config.cp_extract_path.as_os_str().to_os_string(),
         "/opt/CpExtract.lean".into(),
+        "--chdir".into(),
+        "/work".into(),
         "--".into(),
         config.lean_bin.as_os_str().to_os_string(),
         "--run".into(),
@@ -368,6 +441,27 @@ pub fn build_bwrap_extract_args(
         format!("/work/{rel}").into(),
     ]);
     args
+}
+
+/// Resolve a precompiled `cpextract` native binary adjacent to `CpExtract.lean`
+/// (e.g. `lean/.lake/build/bin/cpextract[.exe]`), or return `cp_extract_path` directly
+/// if it already points to a compiled executable rather than a `.lean` script.
+fn resolve_precompiled_cpextract(cp_extract_path: &Path) -> Option<PathBuf> {
+    if cp_extract_path.extension().and_then(|e| e.to_str()) != Some("lean") {
+        return Some(cp_extract_path.to_path_buf());
+    }
+    let parent = cp_extract_path.parent()?;
+    let bin_name = if cfg!(windows) {
+        "cpextract.exe"
+    } else {
+        "cpextract"
+    };
+    let candidate = parent.join(".lake").join("build").join("bin").join(bin_name);
+    if candidate.is_file() {
+        Some(candidate)
+    } else {
+        None
+    }
 }
 
 /// Run `lean/CpExtract.lean` on every `.lean` file in `target_dir`.
@@ -419,8 +513,42 @@ pub fn run_cp_extract(target_dir: &Path, config: &ExtractConfig) -> Result<Extra
         let mut cmd = match config.mode {
             ExecutionMode::Refused => return Err(ExtractError::RefusedWithoutMode),
             ExecutionMode::TrustedLocal => {
-                let mut c = Command::new(&config.lean_bin);
-                c.arg("--run").arg(&config.cp_extract_path).arg(full_path);
+                let precompiled = resolve_precompiled_cpextract(&config.cp_extract_path);
+                let mut c = match precompiled {
+                    Some(ref exe) => Command::new(exe),
+                    None => Command::new(&config.lean_bin),
+                };
+                c.current_dir(target_dir);
+                let sep = if cfg!(windows) { ";" } else { ":" };
+                let lake_paths = discover_lake_lean_paths(target_dir, None);
+                if !lake_paths.is_empty() {
+                    let mut combined = lake_paths.join(sep);
+                    if let Ok(existing) = std::env::var("LEAN_PATH")
+                        && !existing.is_empty()
+                    {
+                        combined.push_str(sep);
+                        combined.push_str(&existing);
+                    }
+                    c.env("LEAN_PATH", combined);
+                }
+                if precompiled.is_some() {
+                    if let Some(bin_dir) = config.lean_bin.parent() {
+                        if let Some(sysroot) = bin_dir.parent() {
+                            c.env("LEAN_SYSROOT", sysroot);
+                        }
+                        let mut new_path = bin_dir.to_string_lossy().into_owned();
+                        if let Ok(existing) = std::env::var("PATH")
+                            && !existing.is_empty()
+                        {
+                            new_path.push_str(sep);
+                            new_path.push_str(&existing);
+                        }
+                        c.env("PATH", new_path);
+                    }
+                    c.arg(full_path);
+                } else {
+                    c.arg("--run").arg(&config.cp_extract_path).arg(full_path);
+                }
                 c
             }
             ExecutionMode::BwrapSandbox => {

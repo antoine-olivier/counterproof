@@ -1,0 +1,7 @@
+name = "cpextract"
+defaultTargets = ["cpextract"]
+
+[[lean_exe]]
+name = "cpextract"
+root = "CpExtract"
+supportInterpreter = true

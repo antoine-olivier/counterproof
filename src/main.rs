@@ -11,7 +11,8 @@ use counterproof::policy::{
 };
 use counterproof::receipt::{
     DsseEnvelope, VerifyRequirements, build_statement, key_id_for_public_key, keygen_to_files,
-    read_hex_key_file, sign_statement, verify_receipt,
+    read_hex_key_file, sign_statement, sign_verify_receipts_bundle_v2, utc_now_rfc3339,
+    verify_receipt,
 };
 use counterproof::sarif::{build_sarif, sarif_sha256};
 use counterproof::scan::{
@@ -81,9 +82,9 @@ struct KeygenCliOutput {
 fn print_usage() {
     eprintln!(
         "Usage:
-  counterproof scan <dir> [--sarif <path>] [--receipt <path>] [--sign-key <pkcs8-hex-file>] [--policy <strict|standard>]
+  counterproof scan <dir> [--sarif <path>] [--receipt <path>] [--bundle-v2 <path>] [--sign-key <pkcs8-hex-file>] [--policy <strict|standard>]
   counterproof stats <file.pdf|file.txt|file.tex> [--alpha <f64>] [--policy <strict|standard>] [--sarif <path>] [--receipt <path>] [--sign-key <pkcs8-hex-file>]
-  counterproof audit <dir> (--trusted-local | --sandbox-bwrap) [--lean-bin <path>] [--cp-extract <path>] [--nanoda-bin <path>] [--leanchecker-bin <path>] [--export-file <path>] [--policy <strict|standard>] [--sarif <path>] [--receipt <path>] [--sign-key <pkcs8-hex-file>]
+  counterproof audit <dir> (--trusted-local | --sandbox-bwrap) [--lean-bin <path>] [--cp-extract <path>] [--nanoda-bin <path>] [--leanchecker-bin <path>] [--export-file <path>] [--kernel-timeout <secs>] [--policy <strict|standard>] [--sarif <path>] [--receipt <path>] [--bundle-v2 <path>] [--sign-key <pkcs8-hex-file>]
   counterproof keygen --out-priv <path> --out-pub <path>
   counterproof verify <receipt.json> --pub-key <path> [--require-coverage <static|extracted|kernel|multi>] [--require-max-tier <T0..T4>]"
     );
@@ -118,6 +119,7 @@ fn run_scan(args: &[String]) -> ExitCode {
     let mut dir: Option<PathBuf> = None;
     let mut sarif_path: Option<PathBuf> = None;
     let mut receipt_path: Option<PathBuf> = None;
+    let mut bundle_v2_path: Option<PathBuf> = None;
     let mut sign_key_path: Option<PathBuf> = None;
     let mut policy = PolicyProfile::Strict;
 
@@ -139,6 +141,14 @@ fn run_scan(args: &[String]) -> ExitCode {
                     return ExitCode::from(2);
                 };
                 receipt_path = Some(PathBuf::from(v));
+            }
+            "--bundle-v2" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("error: --bundle-v2 requires a path");
+                    return ExitCode::from(2);
+                };
+                bundle_v2_path = Some(PathBuf::from(v));
             }
             "--sign-key" => {
                 i += 1;
@@ -183,8 +193,8 @@ fn run_scan(args: &[String]) -> ExitCode {
         return ExitCode::from(2);
     };
 
-    if receipt_path.is_some() && sign_key_path.is_none() {
-        eprintln!("error: --receipt requires --sign-key <pkcs8-hex-file>");
+    if (receipt_path.is_some() || bundle_v2_path.is_some()) && sign_key_path.is_none() {
+        eprintln!("error: --receipt / --bundle-v2 requires --sign-key <pkcs8-hex-file>");
         return ExitCode::from(2);
     }
 
@@ -227,6 +237,47 @@ fn run_scan(args: &[String]) -> ExitCode {
             }
             Err(e) => {
                 eprintln!("error: failed to serialize SARIF: {e}");
+                return ExitCode::from(1);
+            }
+        }
+    }
+
+    if let (Some(bp), Some(sk)) = (&bundle_v2_path, &sign_key_path) {
+        let pkcs8 = match read_hex_key_file(sk) {
+            Ok(b) => b,
+            Err(e) => {
+                eprintln!("error: failed to read signing key: {e}");
+                return ExitCode::from(1);
+            }
+        };
+        let bundle = match sign_verify_receipts_bundle_v2(
+            &report,
+            &sarif_digest,
+            &pkcs8,
+            &utc_now_rfc3339(),
+        ) {
+            Ok(b) => b,
+            Err(e) => {
+                eprintln!("error: failed to sign bundle-v2: {e}");
+                return ExitCode::from(1);
+            }
+        };
+        if let Some(parent) = bp.parent()
+            && !parent.as_os_str().is_empty()
+            && let Err(e) = fs::create_dir_all(parent)
+        {
+            eprintln!("error: failed to create bundle-v2 directory: {e}");
+            return ExitCode::from(1);
+        }
+        match serde_json::to_string_pretty(&bundle) {
+            Ok(json) => {
+                if let Err(e) = fs::write(bp, json) {
+                    eprintln!("error: failed to write bundle-v2: {e}");
+                    return ExitCode::from(1);
+                }
+            }
+            Err(e) => {
+                eprintln!("error: failed to serialize bundle-v2: {e}");
                 return ExitCode::from(1);
             }
         }
@@ -738,8 +789,10 @@ fn run_audit(args: &[String]) -> ExitCode {
     let mut nanoda_bin: Option<PathBuf> = None;
     let mut leanchecker_bin: Option<PathBuf> = None;
     let mut export_file: Option<PathBuf> = None;
+    let mut kernel_timeout = DEFAULT_KERNEL_TIMEOUT;
     let mut sarif_path: Option<PathBuf> = None;
     let mut receipt_path: Option<PathBuf> = None;
+    let mut bundle_v2_path: Option<PathBuf> = None;
     let mut sign_key_path: Option<PathBuf> = None;
     let mut policy = PolicyProfile::Strict;
 
@@ -788,6 +841,22 @@ fn run_audit(args: &[String]) -> ExitCode {
                 };
                 export_file = Some(PathBuf::from(v));
             }
+            "--kernel-timeout" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("error: --kernel-timeout requires seconds (> 0)");
+                    return ExitCode::from(2);
+                };
+                match v.parse::<u64>() {
+                    Ok(secs) if secs > 0 => {
+                        kernel_timeout = std::time::Duration::from_secs(secs);
+                    }
+                    _ => {
+                        eprintln!("error: invalid --kernel-timeout `{v}` (expected integer > 0)");
+                        return ExitCode::from(2);
+                    }
+                }
+            }
             "--sarif" => {
                 i += 1;
                 let Some(v) = args.get(i) else {
@@ -803,6 +872,14 @@ fn run_audit(args: &[String]) -> ExitCode {
                     return ExitCode::from(2);
                 };
                 receipt_path = Some(PathBuf::from(v));
+            }
+            "--bundle-v2" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("error: --bundle-v2 requires a path");
+                    return ExitCode::from(2);
+                };
+                bundle_v2_path = Some(PathBuf::from(v));
             }
             "--sign-key" => {
                 i += 1;
@@ -852,8 +929,8 @@ fn run_audit(args: &[String]) -> ExitCode {
         return ExitCode::from(2);
     }
 
-    if receipt_path.is_some() && sign_key_path.is_none() {
-        eprintln!("error: --receipt requires --sign-key <pkcs8-hex-file>");
+    if (receipt_path.is_some() || bundle_v2_path.is_some()) && sign_key_path.is_none() {
+        eprintln!("error: --receipt / --bundle-v2 requires --sign-key <pkcs8-hex-file>");
         return ExitCode::from(2);
     }
 
@@ -932,7 +1009,7 @@ fn run_audit(args: &[String]) -> ExitCode {
     // 3. Optional independent multi-kernel replay (`leanchecker` + `nanoda_bin`).
     let leanchecker_verdict: Option<KernelVerdict> = leanchecker_bin.as_ref().map(|bin| {
         let modules: Vec<String> = report.imports.direct.keys().cloned().collect();
-        run_leanchecker(bin, &dir, &modules, DEFAULT_KERNEL_TIMEOUT)
+        run_leanchecker(bin, &dir, &modules, kernel_timeout)
     });
 
     let nanoda_verdict: Option<KernelVerdict> = nanoda_bin.as_ref().map(|bin| {
@@ -945,7 +1022,7 @@ fn run_audit(args: &[String]) -> ExitCode {
             .filter(|d| d.kind == "theorem")
             .map(|d| d.name.clone())
             .collect();
-        run_nanoda(bin, &exp, &expected_theorems, DEFAULT_KERNEL_TIMEOUT)
+        run_nanoda(bin, &exp, &expected_theorems, kernel_timeout)
     });
 
     let mut revalidated_on_patched_kernel = false;
@@ -1092,6 +1169,47 @@ fn run_audit(args: &[String]) -> ExitCode {
             }
             Err(e) => {
                 eprintln!("error: failed to serialize SARIF: {e}");
+                return ExitCode::from(1);
+            }
+        }
+    }
+
+    if let (Some(bp), Some(sk)) = (&bundle_v2_path, &sign_key_path) {
+        let pkcs8 = match read_hex_key_file(sk) {
+            Ok(b) => b,
+            Err(e) => {
+                eprintln!("error: failed to read signing key: {e}");
+                return ExitCode::from(1);
+            }
+        };
+        let bundle = match sign_verify_receipts_bundle_v2(
+            &report,
+            &sarif_digest,
+            &pkcs8,
+            &utc_now_rfc3339(),
+        ) {
+            Ok(b) => b,
+            Err(e) => {
+                eprintln!("error: failed to sign bundle-v2: {e}");
+                return ExitCode::from(1);
+            }
+        };
+        if let Some(parent) = bp.parent()
+            && !parent.as_os_str().is_empty()
+            && let Err(e) = fs::create_dir_all(parent)
+        {
+            eprintln!("error: failed to create bundle-v2 directory: {e}");
+            return ExitCode::from(1);
+        }
+        match serde_json::to_string_pretty(&bundle) {
+            Ok(json) => {
+                if let Err(e) = fs::write(bp, json) {
+                    eprintln!("error: failed to write bundle-v2: {e}");
+                    return ExitCode::from(1);
+                }
+            }
+            Err(e) => {
+                eprintln!("error: failed to serialize bundle-v2: {e}");
                 return ExitCode::from(1);
             }
         }

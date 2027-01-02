@@ -10,45 +10,27 @@ use crate::policy::{
     CoverageLevel, ExecutionStatus, PolicyProfile, SemanticStatus, TrustTier,
 };
 use crate::scan::ScanReport;
-#[cfg(not(target_arch = "wasm32"))]
+use crate::sha3::sha3_256_hex;
 use ring::signature::{ED25519, Ed25519KeyPair, KeyPair, UnparsedPublicKey};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
-#[cfg(not(target_arch = "wasm32"))]
 use std::fs::{self, OpenOptions};
-#[cfg(not(target_arch = "wasm32"))]
 use std::io::Write;
-#[cfg(not(target_arch = "wasm32"))]
 use std::path::Path;
 use thiserror::Error;
 
 fn verify_ed25519_sig(pub_key: &[u8], msg: &[u8], sig: &[u8]) -> bool {
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        UnparsedPublicKey::new(&ED25519, pub_key)
-            .verify(msg, sig)
-            .is_ok()
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        use ed25519_dalek::{Signature, VerifyingKey};
-        let Ok(pk_arr): Result<[u8; 32], _> = pub_key.try_into() else {
-            return false;
-        };
-        let Ok(vk) = VerifyingKey::from_bytes(&pk_arr) else {
-            return false;
-        };
-        let Ok(sig_arr): Result<[u8; 64], _> = sig.try_into() else {
-            return false;
-        };
-        let signature = Signature::from_bytes(&sig_arr);
-        vk.verify_strict(msg, &signature).is_ok()
-    }
+    UnparsedPublicKey::new(&ED25519, pub_key)
+        .verify(msg, sig)
+        .is_ok()
 }
 
 pub const IN_TOTO_STATEMENT_TYPE: &str = "https://in-toto.io/Statement/v1";
 pub const PROOF_AUDIT_PREDICATE_TYPE: &str = "https://counterproof.dev/attestation/proof-audit/v1";
+pub const VERIFY_RECEIPTS_PREDICATE_V2: &str =
+    "https://verify-receipts.org/predicates/mechanical-audit/v2";
+pub const VERIFY_RECEIPTS_BUNDLE_FORMAT_V2: &str = "verify-receipts.bundle/2";
 pub const DSSE_PAYLOAD_TYPE: &str = "application/vnd.in-toto+json";
 
 #[derive(Debug, Error)]
@@ -583,4 +565,137 @@ pub fn base64_decode(input: &str) -> Result<Vec<u8>, ReceiptError> {
         }
     }
     Ok(out)
+}
+
+fn trust_tier_verdict_code(tier: TrustTier) -> &'static str {
+    match tier {
+        TrustTier::T0ParanoidMultiKernel => "T0_PARANOID_MULTI_KERNEL",
+        TrustTier::T1PureKernel => "T1_PURE_KERNEL",
+        TrustTier::T2ConditionalAxioms => "T2_CONDITIONAL_AXIOMS",
+        TrustTier::T3ExtendedTcbNative => "T3_EXTENDED_TCB_NATIVE",
+        TrustTier::T4IncompleteOrVacuous => "T4_INCOMPLETE_OR_VACUOUS",
+        TrustTier::Indeterminate => "INDETERMINATE",
+    }
+}
+
+/// Format current UTC timestamp as `YYYY-MM-DDTHH:MM:SSZ` using stdlib only.
+pub fn utc_now_rfc3339() -> String {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0);
+    let days = secs.div_euclid(86_400);
+    let tod = secs.rem_euclid(86_400);
+    let hour = tod / 3_600;
+    let minute = (tod % 3_600) / 60;
+    let second = tod % 60;
+
+    // Howard Hinnant civil-from-days algorithm
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = (z - era * 146_097) as u64;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe as i64 + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = if m <= 2 { y + 1 } else { y };
+    format!("{year:04}-{m:02}-{d:02}T{hour:02}:{minute:02}:{second:02}Z")
+}
+
+/// Sign a native `verify-receipts.bundle/2` JSON object directly consumable offline
+/// by `verify-receipts/impl-node` (JCS RFC 8785, dual sha256 + sha3_256, DSSE Ed25519).
+pub fn sign_verify_receipts_bundle_v2(
+    report: &ScanReport,
+    sarif_sha256: &str,
+    pkcs8_private_key: &[u8],
+    created_at_utc: &str,
+) -> Result<serde_json::Value, ReceiptError> {
+    let kp = Ed25519KeyPair::from_pkcs8(pkcs8_private_key).map_err(|_| ReceiptError::InvalidKey)?;
+    let pub_bytes = kp.public_key().as_ref();
+    let key_id = key_id_for_public_key(pub_bytes);
+
+    let subject_seed = format!("{}|{}", report.sources_sha256, sarif_sha256);
+    let subject_sha256 = hex::encode(Sha256::digest(subject_seed.as_bytes()));
+    let subject_sha3_256 = sha3_256_hex(subject_seed.as_bytes());
+    let receipt_id = format!("counterproof:{}", &subject_sha256[..16]);
+
+    let verdict_code = trust_tier_verdict_code(report.verdict.trust_tier);
+    let statement = serde_json::json!({
+        "_type": IN_TOTO_STATEMENT_TYPE,
+        "subject": [
+            {
+                "name": "counterproof:lean-audit",
+                "digest": {
+                    "sha256": subject_sha256,
+                    "sha3_256": subject_sha3_256
+                }
+            }
+        ],
+        "predicateType": VERIFY_RECEIPTS_PREDICATE_V2,
+        "predicate": {
+            "spec_version": "verify-receipts/2",
+            "receipt_id": receipt_id,
+            "domain": "formal-verification",
+            "created_at": created_at_utc,
+            "claim_ref": {
+                "id": format!("sources/{}", &report.sources_sha256[..16]),
+                "category": "lean4-audit",
+                "check_type": "counterproof-v2",
+                "verdict_code": verdict_code
+            },
+            "witness": {
+                "kind": "counterproof_mechanical_audit",
+                "inputs": {
+                    "sources_sha256": report.sources_sha256,
+                    "sarif_sha256": sarif_sha256,
+                    "lean_toolchain": report.lean_toolchain,
+                    "policy_profile": report.policy_profile
+                },
+                "expected_output": {
+                    "coverage": report.verdict.coverage,
+                    "execution": report.verdict.execution,
+                    "trust_tier": report.verdict.trust_tier,
+                    "semantic": report.verdict.semantic,
+                    "findings_count": report.findings.len() as u64,
+                    "files_scanned": report.files_scanned as u64,
+                    "declarations_total": report.declarations.total as u64
+                }
+            },
+            "actor": {
+                "kind": "ci_runner",
+                "id": "ci:counterproof-v2",
+                "orcid": null,
+                "agent_meta": null
+            }
+        }
+    });
+
+    let canonical = jcs::to_canonical_string(&statement)?;
+    let payload_bytes = canonical.as_bytes();
+    let payload_sha256 = hex::encode(Sha256::digest(payload_bytes));
+    let payload_sha3_256 = sha3_256_hex(payload_bytes);
+    let pae = dsse_pae(DSSE_PAYLOAD_TYPE, payload_bytes);
+    let sig = kp.sign(&pae);
+
+    Ok(serde_json::json!({
+        "format": VERIFY_RECEIPTS_BUNDLE_FORMAT_V2,
+        "digests": {
+            "canonicalization": "rfc8785-jcs",
+            "sha256": payload_sha256,
+            "sha3_256": payload_sha3_256
+        },
+        "dsse": {
+            "payloadType": DSSE_PAYLOAD_TYPE,
+            "payload": base64_encode(payload_bytes),
+            "signatures": [
+                {
+                    "keyid": key_id,
+                    "alg": "ed25519",
+                    "sig": base64_encode(sig.as_ref())
+                }
+            ]
+        }
+    }))
 }
